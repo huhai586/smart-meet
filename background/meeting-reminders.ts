@@ -112,6 +112,8 @@ async function showMeetingNotification(event: CalendarEvent, minutesBefore: numb
     title,
     message,
     priority: 2,
+    // A reminder stays until the user clicks or closes it, instead of leaving after a few seconds.
+    requireInteraction: true,
   };
 
   if (meetLink) {
