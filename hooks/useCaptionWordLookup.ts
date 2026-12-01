@@ -4,6 +4,7 @@ import { getCurrentTranslationProvider } from '~hooks/useTranslationProvider';
 import { translateWord } from '~utils/unified-translation';
 import { CAPTION_WORD_POPOVER_ID, wordAtPoint, type WordHit } from '~utils/word-lookup';
 import { toggleVocabWord } from '~utils/vocab';
+import { lookupPhonetic } from '~utils/phonetic';
 
 export interface WordLookup {
     word: string;
@@ -17,6 +18,8 @@ export interface WordLookup {
     saved: boolean;
     /** The caption line the word was in. */
     sentence: string;
+    /** Phonetic transcription, once it arrives; '' or absent when there is none (or the setting is off). */
+    phonetic?: string;
 }
 
 /**
@@ -66,6 +69,15 @@ export const useCaptionWordLookup = (enabled: boolean) => {
             const { word, rect, context } = hit;
             const request = ++latest.current;
 
+            // The transcription comes on its own time and never holds the translation back: whichever
+            // arrives first, the card ends up with both.
+            let phonetic: string | undefined;
+            const show = (next: WordLookup) => setLookup({ ...next, phonetic });
+            void lookupPhonetic(word).then((found) => {
+                phonetic = found || undefined;
+                if (found && request === latest.current) setLookup((prev) => (prev?.word === word ? { ...prev, phonetic: found } : prev));
+            });
+
             const key = `${await getCurrentTranslationProvider()}:${word.toLowerCase()}`;
             if (request !== latest.current) return;
 
@@ -77,20 +89,20 @@ export const useCaptionWordLookup = (enabled: boolean) => {
             const cached = cache.current.get(key);
             if (cached !== undefined) {
                 const result = await save(cached);
-                if (request === latest.current) setLookup({ word, rect, status: 'done', translation: cached, sentence: context, ...result });
+                if (request === latest.current) show({ word, rect, status: 'done', translation: cached, sentence: context, ...result });
                 return;
             }
 
-            setLookup({ word, rect, status: 'loading', translation: '', count: 1, saved: true, sentence: context });
+            show({ word, rect, status: 'loading', translation: '', count: 1, saved: true, sentence: context });
             try {
                 const translation = await translateWord(word, { silent: true, context });
                 cache.current.set(key, translation);
                 const result = await save(translation);
-                if (request === latest.current) setLookup({ word, rect, status: 'done', translation, sentence: context, ...result });
+                if (request === latest.current) show({ word, rect, status: 'done', translation, sentence: context, ...result });
             } catch {
                 // The lookup still counts: the user did not know the word, whether or not a translation came back.
                 const result = await save('');
-                if (request === latest.current) setLookup({ word, rect, status: 'error', translation: '', sentence: context, ...result, count: 1 });
+                if (request === latest.current) show({ word, rect, status: 'error', translation: '', sentence: context, ...result, count: 1 });
             }
         };
 

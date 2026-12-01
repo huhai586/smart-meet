@@ -79,6 +79,7 @@ const CaptionWordPopover: React.FC<CaptionWordPopoverProps> = ({ lookup, onDismi
             <div className="cw-text">
                 <span className="cw-word">
                     {lookup.word}
+                    {lookup.phonetic && <span className="cw-phonetic">{lookup.phonetic}</span>}
                     {saved && lookup.count > 1 && <span className="cw-count">{t('word_popover_lookup_count', { n: String(lookup.count) })}</span>}
                 </span>
                 <span className={`cw-translation${lookup.status === 'error' ? ' error' : ''}`}>

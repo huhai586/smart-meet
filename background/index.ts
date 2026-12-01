@@ -8,6 +8,7 @@ import { initVocabDriveSync } from "./vocab-drive-sync";
 import { initCalendarAutoSync } from "./calendar-auto-sync";
 import { initMeetingReminders } from "./meeting-reminders";
 import { initTranslationCenter } from "./translation-center";
+import { initPhoneticLookup } from "./phonetic";
 
 import { migrateToAppConfig, cleanupLegacyFlatKeys } from "../utils/appConfig";
 import { FeedbackSource, getFeedbackUrl } from "../utils/feedback";
@@ -81,6 +82,9 @@ function initBackgroundService() {
 
     // 翻译中心：所有页面的翻译都在这里执行
     initTranslationCenter();
+
+    // 点击单词时的音标（设置里开启后才查）
+    initPhoneticLookup();
 }
 
 // 执行初始化

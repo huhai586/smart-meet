@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import useI18n from '~utils/i18n';
 import { useAutoTranslate } from '~hooks/useAutoTranslate';
 import useCaptionWordTranslateToggle from '~hooks/useCaptionWordTranslateToggle';
+import useConfigField from '~hooks/useConfigField';
 import {
   useTranslationProvider,
   useDeepLConfig,
@@ -212,6 +213,7 @@ const TranslationSettings: React.FC = () => {
   const [language, setLanguage] = useTranslationLanguage();
   const [autoTranslateEnabled, setAutoTranslateEnabled] = useAutoTranslate();
   const [wordTranslateEnabled, setWordTranslateEnabled] = useCaptionWordTranslateToggle();
+  const [wordPhoneticEnabled, setWordPhoneticEnabled] = useConfigField('captionWordPhoneticEnabled', false);
   const [translationProvider, setTranslationProvider] = useTranslationProvider();
   const [translationFrequency, setTranslationFrequency] = useTranslationFrequency();
   const [deepLConfig, setDeepLConfig] = useDeepLConfig();
@@ -250,6 +252,11 @@ const TranslationSettings: React.FC = () => {
   const handleWordTranslateChange = (checked: boolean) => {
     setWordTranslateEnabled(checked);
     messageManager.success(checked ? t('caption_word_translate_enabled') : t('caption_word_translate_disabled'));
+  };
+
+  const handleWordPhoneticChange = (checked: boolean) => {
+    setWordPhoneticEnabled(checked);
+    messageManager.success(checked ? t('caption_word_phonetic_enabled') : t('caption_word_phonetic_disabled'));
   };
 
   const handleSelectProvider = (id: TranslationProvider) => {
@@ -341,6 +348,15 @@ const TranslationSettings: React.FC = () => {
             <RowSubtitle>{t('caption_word_translate_desc')}</RowSubtitle>
           </RowContent>
           <Switch checked={wordTranslateEnabled} onChange={handleWordTranslateChange} />
+        </SettingRow>
+
+        {/* Phonetics of a clicked word, in the Meet card and the side panel */}
+        <SettingRow $last={false}>
+          <RowContent>
+            <RowTitle>{t('caption_word_phonetic')}</RowTitle>
+            <RowSubtitle>{t('caption_word_phonetic_desc')}</RowSubtitle>
+          </RowContent>
+          <Switch checked={wordPhoneticEnabled} onChange={handleWordPhoneticChange} />
         </SettingRow>
 
         {/* Auto Translate */}

@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { translateText, translateWord } from '../../../utils/unified-translation';
 import { toggleVocabWord } from '../../../utils/vocab';
+import { lookupPhonetic } from '../../../utils/phonetic';
 import messageManager from '../../../utils/message-manager';
 
 export const useTranslation = () => {
@@ -70,9 +71,14 @@ export const useTranslation = () => {
                 // (highlighted) word translates it the same way but takes it out of the vocabulary
                 let translatedText = '';
                 try {
-                    translatedText = await translateWord(word, { silent: true, context: fallbackContent });
+                    // The transcription is looked up alongside; it is '' when the setting is off
+                    const [translation, phonetic] = await Promise.all([
+                        translateWord(word, { silent: true, context: fallbackContent }),
+                        lookupPhonetic(word),
+                    ]);
+                    translatedText = translation;
                     // Show only translation result, not original word
-                    success(translatedText);
+                    success(phonetic ? `${phonetic}  ${translatedText}` : translatedText);
                 } finally {
                     // The lookup counts even when no translation came back
                     void toggleVocabWord({ word, translation: translatedText, sentence: fallbackContent, meetingName });

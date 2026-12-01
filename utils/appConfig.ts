@@ -88,6 +88,8 @@ export interface AppConfigData {
   captionToggleEnabled:     Field<boolean>;
   stickerEnabled:           Field<boolean>;
   captionWordTranslateEnabled: Field<boolean>;
+  /** Show the phonetic transcription of a clicked English word (looked up online; off by default). */
+  captionWordPhoneticEnabled: Field<boolean>;
   isExtensionDisabled:      Field<boolean>;
 
   // Words & highlights
@@ -155,6 +157,7 @@ const DEFAULTS: Record<AppConfigKey, unknown> = {
   captionToggleEnabled:        false,
   stickerEnabled:              false,
   captionWordTranslateEnabled: true,
+  captionWordPhoneticEnabled:  false,
   successfulSummaryCount:      0,
   ratingPromptResolved:        false,
   vocabDriveSync:              false,
