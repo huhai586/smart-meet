@@ -26,6 +26,10 @@ export interface GenerateResponseOptions {
 }
 
 export class UnifiedAIService implements IAIService {
+  /**
+   * The questions and answers of each mode, without the meeting. The meeting is read again for every
+   * question (see meetingPreamble), so a meeting still in progress is asked about as it stands now.
+   */
   private conversations: Record<string, ChatMessage[]> = {};
   private providerId: string;
   private config: ModelConfig;
@@ -46,41 +50,27 @@ export class UnifiedAIService implements IAIService {
     return this.initialized;
   }
 
-  async initConversation(mode: string, date: Dayjs): Promise<void> {
-    if (!this.isReady()) return;
-
-    try {
-      const meetingContent = await getMeetingCaptions(date);
-      const currentUILanguage = await getCurrentUILanguage();
-      const langCode = currentUILanguage.code;
-
-      const messages: ChatMessage[] = [
-        {
-          role: 'system',
-          content: getTranslation('ai_system_prompt_meeting', langCode),
-        },
-        {
-          role: 'user',
-          content: `${getTranslation('ai_meeting_content_intro', langCode)}${JSON.stringify(meetingContent)}`,
-        },
-        {
-          role: 'assistant',
-          content: getTranslation('ai_meeting_assistant_ready', langCode),
-        },
-      ];
-
-      this.conversations[mode] = messages;
-      console.log(`Conversation for ${mode} initialized (${this.providerId})`);
-    } catch (error) {
-      console.error(`Error initializing conversation: ${error}`);
-    }
+  /** The opening of every conversation: the instructions and the day's captions as they are right now. */
+  private async meetingPreamble(date: Dayjs): Promise<ChatMessage[]> {
+    const meetingContent = await getMeetingCaptions(date);
+    const langCode = (await getCurrentUILanguage()).code;
+    return [
+      { role: 'system', content: getTranslation('ai_system_prompt_meeting', langCode) },
+      { role: 'user', content: `${getTranslation('ai_meeting_content_intro', langCode)}${JSON.stringify(meetingContent)}` },
+      { role: 'assistant', content: getTranslation('ai_meeting_assistant_ready', langCode) },
+    ];
   }
 
+  /** Starts the mode over: no earlier questions. */
+  async initConversation(mode: string, _date: Dayjs): Promise<void> {
+    if (!this.isReady()) return;
+    this.conversations[mode] = [];
+    console.log(`Conversation for ${mode} initialized (${this.providerId})`);
+  }
+
+  /** The conversation as it would be sent now: the latest captions of the day, then the earlier questions. */
   async getConversation(mode: string, date: Dayjs): Promise<ChatMessage[]> {
-    if (!this.conversations[mode]) {
-      await this.initConversation(mode, date);
-    }
-    return this.conversations[mode] || [];
+    return [...(await this.meetingPreamble(date)), ...(this.conversations[mode] ?? [])];
   }
 
   clearConversation(mode: string): void {
@@ -95,12 +85,13 @@ export class UnifiedAIService implements IAIService {
     }
 
     if (useContext && mode) {
-      const conversation = await this.getConversation(mode, date);
-      conversation.push({ role: 'user', content: prompt });
+      const question: ChatMessage = { role: 'user', content: prompt };
+      const conversation = [...(await this.getConversation(mode, date)), question];
 
       try {
         const text = await generateChatCompletion(this.providerId, this.config, conversation);
-        conversation.push({ role: 'assistant', content: text });
+        // Kept only once answered, so a failed question is not sent again with the next one.
+        this.conversations[mode] = [...(this.conversations[mode] ?? []), question, { role: 'assistant', content: text }];
         return text;
       } catch (error) {
         console.error(`Error with ${this.providerId} conversation:`, error);
