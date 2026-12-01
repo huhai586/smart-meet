@@ -29,13 +29,13 @@ interface CaptionWordPopoverProps {
 const CaptionWordPopover: React.FC<CaptionWordPopoverProps> = ({ lookup, onDismiss }) => {
     // The hook, not the bare t(): it is what loads the user's UI language in this content script.
     const { t } = useI18n();
-    // Looking a word up saves it (see useCaptionWordLookup); the button is the way to take it back.
-    const [saved, setSaved] = useState(true);
+    // A click saves the word, or takes a saved one out (see useCaptionWordLookup); the button flips it back.
+    const [saved, setSaved] = useState(lookup.saved);
     const hovered = useRef(false);
 
     useEffect(() => {
-        setSaved(true);
-    }, [lookup.word]);
+        setSaved(lookup.saved);
+    }, [lookup.word, lookup.saved]);
 
     // Leave on its own, but never while the pointer is on it (or while still loading).
     useEffect(() => {
@@ -79,7 +79,7 @@ const CaptionWordPopover: React.FC<CaptionWordPopoverProps> = ({ lookup, onDismi
             <div className="cw-text">
                 <span className="cw-word">
                     {lookup.word}
-                    {lookup.count > 1 && <span className="cw-count">{t('word_popover_lookup_count', { n: String(lookup.count) })}</span>}
+                    {saved && lookup.count > 1 && <span className="cw-count">{t('word_popover_lookup_count', { n: String(lookup.count) })}</span>}
                 </span>
                 <span className={`cw-translation${lookup.status === 'error' ? ' error' : ''}`}>
                     {lookup.status === 'loading' && <span className="cw-dots" aria-hidden="true"><i /><i /><i /></span>}

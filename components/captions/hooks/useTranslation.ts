@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { translateText, translateWord } from '../../../utils/unified-translation';
-import { recordLookup } from '../../../utils/vocab';
+import { toggleVocabWord } from '../../../utils/vocab';
 import messageManager from '../../../utils/message-manager';
 
 export const useTranslation = () => {
@@ -66,7 +66,8 @@ export const useTranslation = () => {
         if (word && word.trim()) {
             try {
                 console.log(`Clicked word: ${word}`);
-                // Looking a word up saves it with the caption line it was heard in
+                // Looking a word up saves it with the caption line it was heard in; looking up a saved
+                // (highlighted) word translates it the same way but takes it out of the vocabulary
                 let translatedText = '';
                 try {
                     translatedText = await translateWord(word, { silent: true, context: fallbackContent });
@@ -74,7 +75,7 @@ export const useTranslation = () => {
                     success(translatedText);
                 } finally {
                     // The lookup counts even when no translation came back
-                    void recordLookup({ word, translation: translatedText, sentence: fallbackContent, meetingName });
+                    void toggleVocabWord({ word, translation: translatedText, sentence: fallbackContent, meetingName });
                 }
                 
             } catch (err) {

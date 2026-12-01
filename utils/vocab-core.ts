@@ -172,6 +172,20 @@ export const removeWordRecords = (records: LookupRecord[], word: string): Lookup
   return records.filter((record) => !gone.has(record.id));
 };
 
+/**
+ * A click on a caption word: a word that is not saved yet is looked up and saved; a word that is already
+ * saved (and so highlighted, by the same matching rule) is taken out, with every lookup of it.
+ */
+export const toggleLookup = (
+  records: LookupRecord[],
+  input: LookupInput,
+  now: number,
+  id: string,
+): { records: LookupRecord[]; saved: boolean } =>
+  findEntry(groupLookups(records), input.word)
+    ? { records: removeWordRecords(records, input.word), saved: false }
+    : { records: appendLookup(records, input, now, id), saved: true };
+
 /** The shape vocabulary was stored in before the lookup log: one entry per word, with a count. */
 export interface LegacyVocabEntry {
   key: string;

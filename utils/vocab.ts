@@ -6,6 +6,7 @@ import {
   recordsFromLegacyEntries,
   recordsFromLegacyWords,
   removeWordRecords,
+  toggleLookup,
   type LegacyVocabEntry,
   type LookupInput,
   type LookupRecord,
@@ -110,6 +111,23 @@ export const removeVocabWord = (word: string): Promise<void> =>
   serialized(async () => {
     const records = await readRecords();
     await dropRecords(removeWordRecords(records, word), records);
+  });
+
+/**
+ * A click on a caption word: saves it, or, when it is already saved (highlighted), takes it out. Returns
+ * whether it is saved now and, if so, the word as it now stands (so the caller can show the count).
+ */
+export const toggleVocabWord = (input: LookupInput): Promise<{ saved: boolean; entry?: VocabEntry }> =>
+  serialized(async () => {
+    await migrateLegacy();
+    const before = await readRecords();
+    const { records, saved } = toggleLookup(before, input, Date.now(), newLookupId());
+    if (!saved) {
+      await dropRecords(records, before);
+      return { saved };
+    }
+    await writeRecords(records);
+    return { saved, entry: findEntry(groupLookups(records), input.word) };
   });
 
 export const clearVocab = (): Promise<void> =>

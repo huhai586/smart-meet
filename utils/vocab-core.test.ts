@@ -8,6 +8,7 @@ import {
     recordsFromLegacyWords,
     removeWordRecords,
     sortForDisplay,
+    toggleLookup,
     splitAroundWord,
     vocabLookupSet,
     wordCandidates,
@@ -161,6 +162,22 @@ describe('removeWordRecords', () => {
 
     it('leaves the log alone for a word that is not in it', () => {
         expect(removeWordRecords(log, 'table')).toBe(log);
+    });
+});
+
+describe('toggleLookup', () => {
+    const log = [record({ id: 'a', word: 'ship' }), record({ id: 'b', word: 'shipped' }), record({ id: 'c', word: 'budget' })];
+
+    it('saves a word that is not saved yet', () => {
+        const result = toggleLookup(log, { word: 'table' }, 200, 'd');
+        expect(result.saved).toBe(true);
+        expect(result.records.map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+    });
+
+    it('takes out a saved word, through any of its forms', () => {
+        const result = toggleLookup(log, { word: 'shipping' }, 200, 'd');
+        expect(result.saved).toBe(false);
+        expect(result.records.map((r) => r.id)).toEqual(['c']);
     });
 });
 
