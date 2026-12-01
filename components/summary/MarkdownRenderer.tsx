@@ -31,8 +31,10 @@ interface MarkdownRendererProps {
 
 const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
   return (
+    // If Markdown fails to render, show the answer as plain text: it comes from an AI model, so it is
+    // untrusted and must never be parsed as HTML.
     <MarkdownErrorBoundary
-      fallback={<div dangerouslySetInnerHTML={{ __html: content }} />}
+      fallback={<div style={{ whiteSpace: 'pre-wrap' }}>{content}</div>}
     >
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
     </MarkdownErrorBoundary>
