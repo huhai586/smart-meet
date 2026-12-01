@@ -61,7 +61,9 @@ export const useSavedWordHighlight = (enabled: boolean) => {
       observer.disconnect();
       watched = captions;
       if (captions) observer.observe(captions, { childList: true, subtree: true, characterData: true });
-      schedulePaint();
+      // At once, not debounced: when the saved words change, the cleanup of the previous run has just
+      // cleared the highlight, and waiting would leave the other marked words blank for a moment.
+      paint();
     };
 
     watchContainer();
