@@ -11,6 +11,7 @@ import {
   SyncOutlined,
   TranslationOutlined,
   EllipsisOutlined,
+  ExperimentOutlined,
 } from '@ant-design/icons';
 import { OptionsRoute } from '~utils/options-routes';
 import googleDriveIcon from '~images/google/google-drive.svg';
@@ -20,6 +21,7 @@ import InterfaceAppearance from '~components/options/tabs/InterfaceAppearance';
 import AIAndTranslation from '~components/options/tabs/AIAndTranslation';
 import TranslationSettings from '~components/options/TranslationSettings';
 import OtherSettings from '~components/options/tabs/OtherSettings';
+import Labs from '~components/options/tabs/Labs';
 import Vocabulary from '~components/options/vocabulary/Vocabulary';
 import HistoryRecords from '~components/options/tabs/HistoryRecords';
 import DataTransfer from '~components/options/data/DataTransfer';
@@ -58,6 +60,7 @@ export const OPTIONS_PAGES: OptionsPage[] = [
   { route: OptionsRoute.AI_TRANSLATION, icon: <RobotOutlined />, color: '#AF52DE', labelKey: 'tab_ai_models_nav', group: OptionsGroup.SETTINGS, component: AIAndTranslation },
   { route: OptionsRoute.TRANSLATION, icon: <TranslationOutlined />, color: '#32ADE6', labelKey: 'tab_translation', group: OptionsGroup.SETTINGS, component: TranslationSettings },
   { route: OptionsRoute.OTHER, icon: <EllipsisOutlined />, color: '#636366', labelKey: 'tab_other', group: OptionsGroup.SETTINGS, component: OtherSettings },
+  { route: OptionsRoute.LABS, icon: <ExperimentOutlined />, color: '#FF2D55', labelKey: 'tab_labs', group: OptionsGroup.SETTINGS, component: Labs },
   { route: OptionsRoute.VOCABULARY, icon: <BookOutlined />, color: '#FF9500', labelKey: 'tab_vocabulary', group: OptionsGroup.CONTENT, component: Vocabulary },
   { route: OptionsRoute.HISTORY, icon: <SyncOutlined />, color: '#34C759', labelKey: 'tab_data_sync', group: OptionsGroup.CONTENT, component: HistoryRecords },
   { route: OptionsRoute.DATA_TRANSFER, icon: <SwapOutlined />, color: '#30B0C7', labelKey: 'tab_import_export', group: OptionsGroup.CONTENT, component: DataTransfer },

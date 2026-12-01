@@ -1,16 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { SendOutlined, AppstoreOutlined } from '@ant-design/icons';
+import { SendOutlined, AppstoreOutlined, LaptopOutlined } from '@ant-design/icons';
 import { useI18n } from '../../utils/i18n';
-import { Tooltip, Popover } from 'antd';
+import { Tooltip, Popover, Switch } from 'antd';
 import { type CustomPrompt, getCustomPrompts } from '../../utils/customPrompts';
 import { onConfigChanged } from '../../utils/appConfig';
 
 interface QuestionInputProps {
   onSubmit: (question: string) => void;
   loading: boolean;
+  /** The Labs switch for the built-in model is on, so the choice is offered. */
+  localModelAvailable: boolean;
+  /** Questions go to Chrome's built-in model instead of the AI provider. */
+  localModelEnabled: boolean;
+  onLocalModelChange: (enabled: boolean) => void;
 }
 
-const QuestionInput: React.FC<QuestionInputProps> = ({ onSubmit, loading }) => {
+const QuestionInput: React.FC<QuestionInputProps> = ({ onSubmit, loading, localModelAvailable, localModelEnabled, onLocalModelChange }) => {
   const { t } = useI18n();
   const [value, setValue] = useState('');
   const [prompts, setPrompts] = useState<CustomPrompt[]>([]);
@@ -49,6 +54,24 @@ const QuestionInput: React.FC<QuestionInputProps> = ({ onSubmit, loading }) => {
 
   const promptList = (
     <div className="prompt-picker">
+      {/* How questions are answered: only offered once the Labs switch for the built-in model is on */}
+      {localModelAvailable && (
+        <div className="prompt-picker__mode">
+          <div className="prompt-picker__section">{t('summary_answer_mode')}</div>
+          <label className="prompt-picker__mode-row">
+            <LaptopOutlined className="prompt-picker__mode-icon" aria-hidden />
+            <span className="prompt-picker__mode-text">
+              <span className="prompt-picker__mode-title">
+                {t('summary_local_model')}
+                <span className="prompt-picker__badge">{t('labs_experimental_badge')}</span>
+              </span>
+              <span className="prompt-picker__mode-hint">{t('summary_local_model_hint')}</span>
+            </span>
+            <Switch size="small" checked={localModelEnabled} onChange={onLocalModelChange} aria-label={t('summary_local_model')} />
+          </label>
+        </div>
+      )}
+      {localModelAvailable && <div className="prompt-picker__section">{t('summary_prompts_section')}</div>}
       {prompts.length === 0 ? (
         <div className="prompt-picker__empty">
           <div>{t('custom_prompts_empty')}</div>
@@ -92,6 +115,7 @@ const QuestionInput: React.FC<QuestionInputProps> = ({ onSubmit, loading }) => {
               aria-label={t('select_prompt')}
             >
               <AppstoreOutlined />
+              {localModelEnabled && <span className="chat-input-pill__prompt-dot" aria-hidden />}
             </button>
           </Tooltip>
         </Popover>

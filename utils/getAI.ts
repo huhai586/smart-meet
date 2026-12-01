@@ -2,6 +2,7 @@
  * AI service configuration types (now using string-based provider IDs)
  */
 import { getConfigValue, setConfigValue } from '~/utils/appConfig';
+import { providerRegistry } from '~/utils/ai/provider-registry';
 
 // Define the new AI configuration structure
 export interface AIServiceConfig {
@@ -115,5 +116,17 @@ export const getActiveAIServiceConfig = async (): Promise<AIServiceConfig> => {
     }
     throw new Error(`Active service ${aisConfig.active} configuration not found`);
 };
+
+/**
+ * Whether the active provider can answer: it is configured and has an API key, or needs none (a local
+ * server such as Ollama). An unknown provider id counts as needing a key.
+ */
+export const isActiveProviderUsable = (config: AIsConfig, requiresApiKey: (providerId: string) => boolean): boolean => {
+    const active = config.data.find((service) => service.aiName === config.active);
+    return !!active && (!!active.apiKey?.trim() || !requiresApiKey(active.aiName));
+};
+
+export const hasUsableAIProvider = async (): Promise<boolean> =>
+    isActiveProviderUsable(await getAllAIServiceConfigs(), (id) => providerRegistry.getById(id)?.requiresApiKey ?? true);
 
 export default getAPIkey;

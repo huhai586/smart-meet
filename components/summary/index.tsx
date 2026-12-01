@@ -5,6 +5,7 @@ import { useI18n } from '../../utils/i18n';
 import { useDateContext } from '../../contexts/DateContext';
 import SummaryCard from './SummaryCard';
 import QuestionInput from './QuestionInput';
+import AnswerModeDialog from './AnswerModeDialog';
 import RatingPromptCard from './RatingPromptCard';
 import { useSummary } from './useSummary';
 import useFontSizeOffset from '../../hooks/useFontSizeOffset';
@@ -20,7 +21,11 @@ const Summary: React.FC<SummaryProps> = (_props) => {
   const { t } = useI18n();
   const { selectedDate } = useDateContext();
   const rating = useRatingPrompt();
-  const { cardData, requesting, handleQuestion, handleRetry } = useSummary(rating.recordSuccess);
+  const {
+    cardData, requesting, handleQuestion, handleRetry,
+    localModelAvailable, localModelEnabled, setLocalModelEnabled,
+    unansweredQuestion, closeAnswerMode, configureApiKey, chooseBuiltInModel,
+  } = useSummary(rating.recordSuccess);
   const summaryFontOffset = useFontSizeOffset('summaryFontSizeOffset');
   const container = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -73,6 +78,16 @@ const Summary: React.FC<SummaryProps> = (_props) => {
       <QuestionInput
         onSubmit={handleQuestion}
         loading={requesting}
+        localModelAvailable={localModelAvailable}
+        localModelEnabled={localModelEnabled}
+        onLocalModelChange={setLocalModelEnabled}
+      />
+
+      <AnswerModeDialog
+        question={unansweredQuestion}
+        onCancel={closeAnswerMode}
+        onConfigureKey={configureApiKey}
+        onUseLocalModel={chooseBuiltInModel}
       />
     </div>
   );

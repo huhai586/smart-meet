@@ -5,6 +5,7 @@ export const OptionsRoute = {
   AI_TRANSLATION: 'ai-translation',
   TRANSLATION: 'translation',
   OTHER: 'other',
+  LABS: 'labs',
   VOCABULARY: 'vocabulary',
   HISTORY: 'history',
   DATA_TRANSFER: 'import-export',

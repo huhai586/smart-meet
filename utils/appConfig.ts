@@ -99,6 +99,10 @@ export interface AppConfigData {
   translatedWords:             Field<string[]>;
   longmanStarred:              Field<string[]>;
 
+  // Labs: AI summary can answer with Chrome's built-in model; the Labs switch first, then the choice in the panel
+  labLocalModelEnabled:        Field<boolean>;
+  summaryLocalModelEnabled:    Field<boolean>;
+
   // Review prompt
   successfulSummaryCount:      Field<number>;
   ratingPromptResolved:        Field<boolean>;
@@ -159,6 +163,8 @@ const DEFAULTS: Record<AppConfigKey, unknown> = {
   captionWordTranslateEnabled: true,
   captionWordPhoneticEnabled:  false,
   successfulSummaryCount:      0,
+  labLocalModelEnabled:        false,
+  summaryLocalModelEnabled:    false,
   ratingPromptResolved:        false,
   vocabDriveSync:              false,
   isExtensionDisabled:         false,

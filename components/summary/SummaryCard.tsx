@@ -5,6 +5,7 @@ import ProviderIcon from '../common/ProviderIcon';
 import { useI18n } from '../../utils/i18n';
 import { useLanguageDetection } from '../captions/hooks/useLanguageDetection';
 import '../../styles/summary.scss';
+import { LOCAL_MODEL_PROVIDER_ID } from '../../utils/ai/local-language-model';
 
 // ── Per-provider billing URLs ─────────────────────────────────────────────────
 const BILLING_URLS: Record<string, string> = {
@@ -36,6 +37,11 @@ interface ParsedError {
 }
 
 const parseErrorMessage = (error: string, t: (k: string) => string, providerId?: string): ParsedError => {
+  // Already a sentence for the user that says what to do (see LOCAL_MODEL_FAILURE_KEY).
+  if (providerId === LOCAL_MODEL_PROVIDER_ID) {
+    return { title: t('err_title_generic'), description: error };
+  }
+
   const e = error.toLowerCase();
   const billingUrl = providerId ? BILLING_URLS[providerId] : undefined;
 
