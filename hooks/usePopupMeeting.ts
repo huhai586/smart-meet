@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import dayjs, { type Dayjs } from "dayjs"
 import type { CalendarEvent } from "~/components/popup/types"
+import { googleMeetLink } from "~/utils/google-meet-link"
 
 /** A Meet room address (`/abc-defg-hij`, also under `/meet/`); the Meet landing and lookup pages are not a meeting. */
 const MEET_ROOM_PATH = /^\/(?:meet\/)?[a-z]{3}-[a-z]{4}-[a-z]{3}\/?$/
@@ -15,14 +16,14 @@ export interface NextMeeting {
   evt: CalendarEvent
   start: Dayjs
   end: Dayjs
-  joinUrl?: string
+  joinUrl: string
   minsUntil: number
   isOngoing: boolean
 }
 
 /**
- * What the popup's one meeting card shows: the Meet tab the user is in, otherwise the next calendar event,
- * plus how many other meetings are left today.
+ * What the popup's one meeting card shows: the Meet tab the user is in, otherwise the next calendar event
+ * held on Google Meet, plus how many other such meetings are left today.
  */
 export const PopupMeetingStatus = {
   LOADING: "loading",
@@ -58,9 +59,13 @@ export const usePopupMeeting = (): PopupMeeting => {
         chrome.storage.local.get(["calendarConnected", "calendarEvents"]),
       ])
       const now = dayjs()
+      // Only events held on Google Meet: a Zoom call, a room booking or a reminder is not ours to show.
       const upcoming = (Array.isArray(stored.calendarEvents) ? (stored.calendarEvents as CalendarEvent[]) : [])
-        .map((evt) => ({
+        .map((evt) => ({ evt, joinUrl: googleMeetLink(evt) }))
+        .filter((item): item is { evt: CalendarEvent; joinUrl: string } => item.joinUrl !== null)
+        .map(({ evt, joinUrl }) => ({
           evt,
+          joinUrl,
           start: evt.start.dateTime ? dayjs(evt.start.dateTime) : dayjs(evt.start.date),
           end: evt.end.dateTime ? dayjs(evt.end.dateTime) : dayjs(evt.end.date),
         }))
@@ -88,7 +93,6 @@ export const usePopupMeeting = (): PopupMeeting => {
         status: PopupMeetingStatus.NEXT,
         next: {
           ...first,
-          joinUrl: first.evt.conferenceData?.entryPoints?.find((e) => e.entryPointType === "video")?.uri,
           minsUntil: first.start.diff(now, "minute"),
           isOngoing: first.start.isBefore(now),
         },

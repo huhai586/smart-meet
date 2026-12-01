@@ -18,6 +18,7 @@ import dayjs from 'dayjs';
 import useI18n from '~utils/i18n';
 import useGoogleCalendar from '~hooks/useGoogleCalendar';
 import type { CalendarEvent } from '~utils/google-calendar-service';
+import { googleMeetLink } from '~utils/google-meet-link';
 import { getConfigValue, setConfigValue } from '~utils/appConfig';
 import GoogleSignInGate from '~components/options/GoogleSignInGate';
 import PageShell, { PageWidth } from '~components/options/PageShell';
@@ -29,8 +30,6 @@ const MAX_LISTED_EVENTS = 8;
 
 const eventStart = (event: CalendarEvent) => dayjs(event.start?.dateTime ?? event.start?.date);
 const eventEnd = (event: CalendarEvent) => dayjs(event.end?.dateTime ?? event.end?.date);
-const meetLink = (event: CalendarEvent): string | null =>
-  event.hangoutLink ?? event.conferenceData?.entryPoints?.find((e) => e.entryPointType === 'video')?.uri ?? null;
 
 /** The synced meetings, then the few settings that control the sync and the reminders. */
 const CalendarSync: React.FC = () => {
@@ -256,7 +255,7 @@ const CalendarSync: React.FC = () => {
                         </div>
                         <div className="cs-day-events">
                           {dayEvents.map((event) => {
-                            const link = meetLink(event);
+                            const link = googleMeetLink(event);
                             const attendees = event.attendees?.length ?? 0;
                             const time = timeParts(event);
                             const live = isLive(event);

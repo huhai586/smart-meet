@@ -12,6 +12,7 @@
 import { getConfigValue } from '~utils/appConfig';
 import { getTranslation } from '~utils/i18n';
 import type { CalendarEvent } from '~utils/google-calendar-service';
+import { googleMeetLink } from '~utils/google-meet-link';
 
 const ALARM_PREFIX = 'meetingReminder:';
 const EVENTS_KEY = 'calendarEvents';
@@ -82,10 +83,8 @@ async function showMeetingNotification(event: CalendarEvent, minutesBefore: numb
   const tr = (key: string, params?: Record<string, string>) => getTranslation(key, langCode, params);
 
   const title = event.summary ?? tr('notif_reminder_title');
-  const meetLink =
-    event.hangoutLink ??
-    event.conferenceData?.entryPoints?.find(e => e.entryPointType === 'video')?.uri ??
-    null;
+  // Only a Google Meet room gets "click to join"; a Zoom or Teams call is still reminded of, without the button.
+  const meetLink = googleMeetLink(event);
 
   const startRaw = event.start?.dateTime ?? event.start?.date ?? '';
   const startStr = startRaw
