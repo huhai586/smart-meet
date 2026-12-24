@@ -1,7 +1,7 @@
-import { StorageFactory } from "~background/data-persistence/storage-factory";
+import { transcriptStore } from "~background/transcript-store";
 import { GoogleDriveService } from "~utils/google-drive";
 import { createJsonFile, createDateFileName } from "~utils/file-utils";
-import type { Transcript } from "~hooks/useTranscripts";
+import type { Transcript } from "~shared/transcripts/types";
 import dayjs from 'dayjs';
 
 /**
@@ -89,7 +89,6 @@ export const autoSyncService = {
      * @returns 会议数据对象
      */
     getMeetingData: async function (date: string): Promise<Transcript[]> {
-        const storage = StorageFactory.getInstance().getProvider();
-        return storage.getRecords(dayjs(date));
+        return transcriptStore.getDay(dayjs(date));
     },
 };

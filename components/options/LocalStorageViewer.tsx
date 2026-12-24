@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Card, Calendar, Badge, Modal, List, Typography, Empty, Spin, Button, Radio, Space } from 'antd';
 import { DatabaseOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
 import dayjs, { Dayjs } from 'dayjs';
-import { StorageFactory } from "~background/data-persistence/storage-factory";
+import { transcriptReader } from "~shared/transcripts/transcript-reader";
 import type { Captions } from "google-meeting-captions-resolver";
 import type { CalendarMode } from 'antd/es/calendar/generateCalendar';
 
@@ -39,8 +39,7 @@ const LocalStorageViewer = () => {
   const loadDatesWithMessages = async () => {
     try {
       setLoading(true);
-      const storage = StorageFactory.getInstance().getProvider();
-      const dates = await storage.getDaysWithMessages();
+      const dates = await transcriptReader.getDays();
       console.log('Dates with messages:', dates);
       setDatesWithMessages(new Set(dates));
     } catch (error) {
@@ -55,8 +54,7 @@ const LocalStorageViewer = () => {
     if (datesWithMessages.has(dateStr)) {
       try {
         setDayViewLoading(true);
-        const storage = StorageFactory.getInstance().getProvider();
-        const records = await storage.getRecords(date);
+        const records = await transcriptReader.getDay(date);
 
         const validRecords = records.filter(record => {
           const isValid = record &&
@@ -98,8 +96,7 @@ const LocalStorageViewer = () => {
       try {
         setLoading(true);
         setSelectedDate(date);
-        const storage = StorageFactory.getInstance().getProvider();
-        const records = await storage.getRecords(date);
+        const records = await transcriptReader.getDay(date);
         console.log('Retrieved records:', records);
 
         const validRecords = records.filter(record => {

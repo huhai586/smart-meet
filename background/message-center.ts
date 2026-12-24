@@ -1,14 +1,13 @@
 import dayjs, { Dayjs } from "dayjs";
 
-import { StorageFactory } from "~background/data-persistence/storage-factory";
+import { transcriptStore } from "~background/transcript-store";
 import { handleSyncRequest } from './sync-manager';
 import { broadcastLanguageChange } from './utils/language-utils';
 import { openOptions } from '../utils/options-routes';
 import { signInGoogle } from '../utils/google-account';
 import { runCalendarSync, scheduleCalendarAlarm } from './calendar-auto-sync';
 
-import type { Transcript } from "../hooks/useTranscripts";
-import type { StorageProvider } from './data-persistence/types';
+import type { Transcript, TranscriptStore } from "~shared/transcripts/types";
 
 /**
  * 消息类型 - 使用 discriminated union 确保各 action 的参数类型安全
@@ -19,9 +18,9 @@ export type ImportMode = 'merge' | 'replace';
 export type MessageData =
     | { action: 'clear' }
     | { action: 'addOrUpdateRecords'; data: Transcript }
-    | { action: 'get-transcripts'; date: Dayjs | number | string }
     | { action: 'delete-records'; date: string }
-    | { action: 'restoreRecords'; data: Transcript[]; date?: Dayjs | number | string }
+    /** keepView: leave the side panel on the day it shows instead of moving it to the restored one */
+    | { action: 'restoreRecords'; data: Transcript[]; date?: Dayjs | number | string; keepView?: boolean }
     | { action: 'import-records'; data: Transcript[]; mode: ImportMode }
     | { action: 'get-days-with-messages' }
     | { action: 'openSidePanel' }
@@ -31,11 +30,16 @@ export type MessageData =
     | { action: 'sync-to-google-drive';[key: string]: unknown }
     | { action: 'update_meeting_info'; data: unknown };
 
+export interface BackgroundResponse {
+    success: boolean;
+    error?: string;
+}
+
 /**
  * 类型安全的消息发送函数
  */
-export function sendBackgroundMessage(message: MessageData): void {
-    chrome.runtime.sendMessage(message);
+export function sendBackgroundMessage(message: MessageData): Promise<BackgroundResponse | undefined> {
+    return chrome.runtime.sendMessage(message);
 }
 
 const HANDLED_ACTIONS = new Set<MessageData['action']>([
@@ -43,7 +47,6 @@ const HANDLED_ACTIONS = new Set<MessageData['action']>([
     'addOrUpdateRecords',
     'restoreRecords',
     'import-records',
-    'get-transcripts',
     'delete-records',
     'get-days-with-messages',
     'openSidePanel',
@@ -56,7 +59,7 @@ const HANDLED_ACTIONS = new Set<MessageData['action']>([
 
 export class BackgroundMessageHandler {
     constructor(
-        private storage: StorageProvider = StorageFactory.getInstance().getProvider(),
+        private storage: TranscriptStore = transcriptStore,
     ) {}
 
     private async syncTranscripts(record?: Transcript): Promise<void> {
@@ -66,7 +69,7 @@ export class BackgroundMessageHandler {
     /**
      * Merge keeps what is here and writes the imported lines by session (the same line is simply updated).
      * Replace swaps each imported day for the file's version of it. Days the file does not mention are left alone,
-     * which restoreRecords without a date would not do.
+     * which replaceAll would not do.
      */
     private async importRecords(records: Transcript[], mode: ImportMode): Promise<void> {
         if (mode === 'replace') {
@@ -75,14 +78,14 @@ export class BackgroundMessageHandler {
                 const day = dayjs(record.timestamp).format('YYYY-MM-DD');
                 byDay.set(day, [...(byDay.get(day) ?? []), record]);
             }
-            for (const [day, dayRecords] of byDay) await this.storage.restoreRecords(dayRecords, dayjs(day));
+            for (const [day, dayRecords] of byDay) await this.storage.replaceDay(dayjs(day), dayRecords);
             return;
         }
-        for (const record of records) await this.storage.addOrUpdateRecord(record);
+        await this.storage.putMany(records);
     }
 
     private async updateDaysWithMessages(): Promise<void> {
-        const days = await this.storage.getDaysWithMessages();
+        const days = await this.storage.getDays();
         chrome.runtime.sendMessage({ action: 'days-with-messages', data: days });
     }
 
@@ -118,41 +121,31 @@ export class BackgroundMessageHandler {
             switch (message.action) {
                 // ── 数据持久化相关 ──────────────────────────────────────────
                 case 'clear':
-                    await this.storage.deleteRecords();
+                    await this.storage.clear();
                     await this.syncTranscripts(); // 不传 data → UI 全量拉取
                     await this.updateDaysWithMessages();
                     sendResponse({ success: true });
                     break;
 
                 case 'addOrUpdateRecords':
-                    await this.storage.addOrUpdateRecord(message.data);
+                    await this.storage.put(message.data);
                     await this.syncTranscripts(message.data); // 增量推送最新记录
                     sendResponse({ success: true });
                     break;
 
                 case 'restoreRecords': {
                     const restoreDate = message.date ? dayjs(message.date) : undefined;
-                    await this.storage.restoreRecords(message.data, restoreDate);
+                    if (restoreDate) await this.storage.replaceDay(restoreDate, message.data);
+                    else await this.storage.replaceAll(message.data);
                     await this.updateDaysWithMessages();
+                    await this.syncTranscripts();
 
-                    if (restoreDate) {
-                        await this.storage.setCurrentDate(restoreDate);
-                        await this.syncTranscripts();
+                    const lastRecord = message.data[message.data.length - 1];
+                    const dateToShow = restoreDate ?? (lastRecord && dayjs(lastRecord.timestamp));
+                    if (dateToShow && !message.keepView) {
                         setTimeout(() => {
-                            chrome.runtime.sendMessage({ action: 'jump-to-date', date: restoreDate.valueOf() });
+                            chrome.runtime.sendMessage({ action: 'jump-to-date', date: dateToShow.valueOf() });
                         }, 500);
-                    } else {
-                        const records = message.data;
-                        if (records.length > 0) {
-                            const latestDate = dayjs(records[records.length - 1].timestamp);
-                            await this.storage.setCurrentDate(latestDate);
-                            await this.syncTranscripts();
-                            setTimeout(() => {
-                                chrome.runtime.sendMessage({ action: 'jump-to-date', date: latestDate.valueOf() });
-                            }, 500);
-                        } else {
-                            await this.syncTranscripts();
-                        }
                     }
                     sendResponse({ success: true });
                     break;
@@ -166,12 +159,6 @@ export class BackgroundMessageHandler {
                     break;
                 }
 
-                case 'get-transcripts': {
-                    const records = await this.storage.getRecords(dayjs(message.date));
-                    sendResponse(records);
-                    break;
-                }
-
                 case 'get-days-with-messages':
                     await this.updateDaysWithMessages();
                     sendResponse({ success: true });
@@ -179,7 +166,7 @@ export class BackgroundMessageHandler {
 
                 case 'delete-records': {
                     const deleteDate = dayjs(message.date);
-                    await this.storage.deleteRecords(deleteDate);
+                    await this.storage.deleteDay(deleteDate);
                     await this.syncTranscripts(); // no data → sidepanel reloads to empty
                     await this.updateDaysWithMessages();
                     // Signal all extension contexts (including sidepanel) via storage.

@@ -1,7 +1,8 @@
 import { message } from 'antd';
 import dayjs from 'dayjs';
 import { GoogleDriveService } from "~utils/google-drive";
-import { StorageFactory, StorageProvider } from "~background/data-persistence/storage-factory";
+import { transcriptReader } from "~shared/transcripts/transcript-reader";
+import type { Transcript } from "~shared/transcripts/types";
 import type { SyncSummary, RestoreResult, ConflictData } from '../types';
 import type { IGoogleDriveFileContent, IGoogleDriveService } from "~utils/types/google-drive.types"
 import { createJsonFile } from '../../../utils/file-utils';
@@ -13,11 +14,9 @@ import { sendBackgroundMessage } from '~background/message-center';
  */
 export class BackupService {
   private driveService: IGoogleDriveService;
-  private storage: StorageProvider;
 
   constructor() {
     this.driveService = GoogleDriveService.getInstance();
-    this.storage = StorageFactory.getInstance().getProvider();
   }
 
   /**
@@ -31,7 +30,7 @@ export class BackupService {
    * 获取所有有消息的日期
    */
   private async getDatesWithMessages(): Promise<string[]> {
-    return await this.storage.getDaysWithMessages();
+    return await transcriptReader.getDays();
   }
 
   /**
@@ -44,8 +43,8 @@ export class BackupService {
   /**
    * 获取本地内容
    */
-  private async getLocalContent(date: string): Promise<IGoogleDriveFileContent> {
-    return await this.storage.getRecords(dayjs(date));
+  private async getLocalContent(date: string): Promise<Transcript[]> {
+    return await transcriptReader.getDay(dayjs(date));
   }
 
   /**
@@ -58,7 +57,7 @@ export class BackupService {
   /**
    * 更新文件
    */
-  private async updateFile(fileId: string, content: IGoogleDriveFileContent, fileName: string): Promise<void> {
+  private async updateFile(fileId: string, content: Transcript[], fileName: string): Promise<void> {
     const file = createJsonFile(content, fileName);
     await this.driveService.uploadFile(file, fileId);
   }
@@ -66,7 +65,7 @@ export class BackupService {
   /**
    * 创建文件
    */
-  private async createFile(fileName: string, content: IGoogleDriveFileContent): Promise<void> {
+  private async createFile(fileName: string, content: Transcript[]): Promise<void> {
     const file = createJsonFile(content, fileName);
     await this.driveService.uploadFile(file);
   }
@@ -146,6 +145,15 @@ export class BackupService {
   }
 
   /**
+   * 用备份内容替换某一天的记录（写入由后台完成，并由它通知各页面）
+   */
+  private async restoreDay(date: string, fileContent: IGoogleDriveFileContent): Promise<void> {
+    if (!Array.isArray(fileContent)) throw new Error(`Backup of ${date} is not a list of records`);
+    const response = await sendBackgroundMessage({ action: 'restoreRecords', data: fileContent, date, keepView: true });
+    if (!response?.success) throw new Error(response?.error ?? 'No response from the background');
+  }
+
+  /**
    * 恢复单个文件的记录
    */
   async restoreFile(fileId: string, fileName: string): Promise<RestoreResult> {
@@ -157,16 +165,10 @@ export class BackupService {
       }
 
       const dateStr = dateMatch[1];
-      const date = dayjs(dateStr);
       const fileContent = await this.driveService.downloadFile(fileId);
 
-      await this.storage.restoreRecords(fileContent, date);
+      await this.restoreDay(dateStr, fileContent);
       message.success('Records restored successfully');
-
-      // 通知后台更新数据
-      sendBackgroundMessage({
-        action: 'get-days-with-messages'
-      });
 
       return { success: true, date: dateStr };
     } catch (error) {
@@ -196,7 +198,6 @@ export class BackupService {
 
         const dateStr = dateMatch[1];
         console.log(`Restoring file for date: ${dateStr}...`);
-        const date = dayjs(dateStr);
         const fileContent = await this.driveService.downloadFile(file.id);
 
         if (!fileContent || (Array.isArray(fileContent) && fileContent.length === 0)) {
@@ -205,7 +206,7 @@ export class BackupService {
           continue;
         }
 
-        await this.storage.restoreRecords(fileContent, date);
+        await this.restoreDay(dateStr, fileContent);
         restoredCount++;
         console.log(`Successfully restored file: ${file.name}`);
       } catch (error) {
@@ -215,11 +216,6 @@ export class BackupService {
     }
 
     console.log(`Restore complete. Restored: ${restoredCount}, Failed: ${failedFiles.length}`);
-
-    // 通知后台更新数据
-    sendBackgroundMessage({
-      action: 'get-days-with-messages'
-    });
 
     return { restoredCount, failedFiles };
   }

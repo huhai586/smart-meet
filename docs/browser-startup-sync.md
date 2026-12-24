@@ -30,15 +30,13 @@
 
 ### 方法1: 检查特定日期是否有数据
 ```typescript
-const storage = StorageFactory.getInstance().getProvider();
-const records = await storage.getRecords(dayjs('2024-11-28'));
+const records = await transcriptStore.getDay(dayjs('2024-11-28'));
 const hasData = records.length > 0;
 ```
 
 ### 方法2: 获取所有有数据的日期
 ```typescript
-const storage = StorageFactory.getInstance().getProvider();
-const daysWithMessages = await storage.getDaysWithMessages();
+const daysWithMessages = await transcriptStore.getDays();
 // 返回: ['2024-11-26', '2024-11-27', '2024-11-28']
 ```
 
@@ -49,8 +47,7 @@ const driveService = GoogleDriveService.getInstance();
 const driveFiles = await driveService.listBackupFiles();
 
 // 获取本地数据日期
-const storage = StorageFactory.getInstance().getProvider();
-const localDays = await storage.getDaysWithMessages();
+const localDays = await transcriptStore.getDays();
 
 // 找出差异
 const missingDates = driveFiles
@@ -118,8 +115,7 @@ await syncService.manualSync();
 2. **测试数据检查逻辑**
    ```typescript
    // 在 background 控制台中
-   const storage = StorageFactory.getInstance().getProvider();
-   const days = await storage.getDaysWithMessages();
+   const days = await transcriptStore.getDays();
    console.log('本地有数据的日期:', days);
    ```
 

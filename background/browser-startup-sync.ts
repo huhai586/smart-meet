@@ -1,8 +1,8 @@
 import dayjs from "dayjs";
 import { GoogleDriveService } from "~utils/google-drive";
-import { StorageFactory } from "~background/data-persistence/storage-factory";
+import { transcriptStore } from "~background/transcript-store";
 import { messageCenter } from "./message-center";
-import type { Transcript } from "~hooks/useTranscripts";
+import type { Transcript } from "~shared/transcripts/types";
 import { getConfigValue } from "~utils/appConfig";
 
 /**
@@ -12,7 +12,6 @@ import { getConfigValue } from "~utils/appConfig";
  */
 export class BrowserStartupSyncService {
     private static instance: BrowserStartupSyncService;
-    private storage = StorageFactory.getInstance().getProvider();
     private driveService = GoogleDriveService.getInstance();
 
     private constructor() { }
@@ -66,7 +65,7 @@ export class BrowserStartupSyncService {
             }
 
             // 3. 获取本地已有数据的日期
-            const localDays = await this.storage.getDaysWithMessages();
+            const localDays = await transcriptStore.getDays();
             console.log('本地已有数据的日期:', localDays);
 
             // 4. 获取 Google Drive 上的文件列表

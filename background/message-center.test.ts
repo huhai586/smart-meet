@@ -1,29 +1,23 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import dayjs from 'dayjs';
-import type { StorageProvider } from './data-persistence/types';
-import type { Transcript } from '../hooks/useTranscripts';
+import type { Transcript, TranscriptStore } from '~shared/transcripts/types';
 
 const dependencies = vi.hoisted(() => ({
   storage: {
-    addOrUpdateRecord: vi.fn(),
-    getRecords: vi.fn(),
-    deleteRecords: vi.fn(),
-    restoreRecords: vi.fn(),
-    addOrUpdateRecords: vi.fn(),
-    getDaysWithMessages: vi.fn(),
-    setCurrentDate: vi.fn(),
-    getCurrentDate: vi.fn(),
-    onRecordsChanged: vi.fn(),
+    getDay: vi.fn(),
+    getRange: vi.fn(),
+    getDays: vi.fn(),
+    put: vi.fn(),
+    putMany: vi.fn(),
+    replaceDay: vi.fn(),
+    replaceAll: vi.fn(),
+    deleteDay: vi.fn(),
+    clear: vi.fn(),
   },
   handleSyncRequest: vi.fn(),
   broadcastLanguageChange: vi.fn(),
 }));
 
-vi.mock('~background/data-persistence/storage-factory', () => ({
-  StorageFactory: {
-    getInstance: () => ({ getProvider: () => dependencies.storage }),
-  },
-}));
 vi.mock('./sync-manager', () => ({ handleSyncRequest: dependencies.handleSyncRequest }));
 vi.mock('./utils/language-utils', () => ({ broadcastLanguageChange: dependencies.broadcastLanguageChange }));
 
@@ -39,12 +33,7 @@ let localSet: ReturnType<typeof vi.fn>;
 beforeEach(() => {
   vi.useFakeTimers();
   Object.values(dependencies.storage).forEach((mock) => mock.mockReset());
-  dependencies.storage.getDaysWithMessages.mockResolvedValue(['2026-09-01']);
-  dependencies.storage.getRecords.mockResolvedValue([record()]);
-  dependencies.storage.deleteRecords.mockResolvedValue(undefined);
-  dependencies.storage.addOrUpdateRecord.mockResolvedValue(undefined);
-  dependencies.storage.restoreRecords.mockResolvedValue(undefined);
-  dependencies.storage.setCurrentDate.mockResolvedValue(undefined);
+  dependencies.storage.getDays.mockResolvedValue(['2026-09-01']);
   dependencies.handleSyncRequest.mockReset();
   dependencies.broadcastLanguageChange.mockReset();
 
@@ -57,8 +46,11 @@ beforeEach(() => {
 });
 
 function handler(): BackgroundMessageHandler {
-  return new BackgroundMessageHandler(dependencies.storage as unknown as StorageProvider);
+  return new BackgroundMessageHandler(dependencies.storage satisfies TranscriptStore);
 }
+
+/** The day a storage method was called with. */
+const dayOf = (method: ReturnType<typeof vi.fn>) => dayjs(method.mock.calls[0][0]).format('YYYY-MM-DD');
 
 describe('BackgroundMessageHandler', () => {
   it('ignores messages outside the handler contract', async () => {
@@ -73,7 +65,7 @@ describe('BackgroundMessageHandler', () => {
     const respond = vi.fn();
     await handler().handleMessage({ action: 'clear' }, {}, respond);
 
-    expect(dependencies.storage.deleteRecords).toHaveBeenCalledWith();
+    expect(dependencies.storage.clear).toHaveBeenCalled();
     expect(sendMessage).toHaveBeenCalledWith({ action: 'transcripts-updated', data: undefined });
     expect(sendMessage).toHaveBeenCalledWith({ action: 'days-with-messages', data: ['2026-09-01'] });
     expect(respond).toHaveBeenCalledWith({ success: true });
@@ -84,45 +76,53 @@ describe('BackgroundMessageHandler', () => {
     const respond = vi.fn();
     await handler().handleMessage({ action: 'addOrUpdateRecords', data }, {}, respond);
 
-    expect(dependencies.storage.addOrUpdateRecord).toHaveBeenCalledWith(data);
+    expect(dependencies.storage.put).toHaveBeenCalledWith(data);
     expect(sendMessage).toHaveBeenCalledWith({ action: 'transcripts-updated', data });
     expect(respond).toHaveBeenCalledWith({ success: true });
-  });
-
-  it('returns transcripts for the requested date', async () => {
-    const respond = vi.fn();
-    await handler().handleMessage({ action: 'get-transcripts', date: '2026-09-01' }, {}, respond);
-
-    expect(dependencies.storage.getRecords).toHaveBeenCalledWith(expect.objectContaining({
-      format: expect.any(Function),
-    }));
-    expect(respond).toHaveBeenCalledWith([record()]);
   });
 
   it('deletes a day and broadcasts reliable reload signals', async () => {
     const respond = vi.fn();
     await handler().handleMessage({ action: 'delete-records', date: '2026-09-01' }, {}, respond);
 
-    expect(dependencies.storage.deleteRecords).toHaveBeenCalledWith(expect.objectContaining({
-      format: expect.any(Function),
-    }));
+    expect(dayOf(dependencies.storage.deleteDay)).toBe('2026-09-01');
     expect(localSet).toHaveBeenCalledWith(expect.objectContaining({ _recordsDeletedDate: '2026-09-01' }));
     expect(sendMessage).toHaveBeenCalledWith({ action: 'records-deleted', date: '2026-09-01' });
     expect(respond).toHaveBeenCalledWith({ success: true });
   });
 
-  it('restores a selected date, makes it current, and requests navigation', async () => {
+  it('restores a selected date and requests navigation to it', async () => {
     const respond = vi.fn();
     const data = [record()];
     await handler().handleMessage({ action: 'restoreRecords', data, date: '2026-09-01' }, {}, respond);
     await vi.advanceTimersByTimeAsync(500);
 
-    expect(dependencies.storage.restoreRecords).toHaveBeenCalledWith(data, expect.objectContaining({
-      format: expect.any(Function),
-    }));
-    expect(dependencies.storage.setCurrentDate).toHaveBeenCalled();
+    expect(dayOf(dependencies.storage.replaceDay)).toBe('2026-09-01');
+    expect(dependencies.storage.replaceDay).toHaveBeenCalledWith(expect.anything(), data);
+    expect(sendMessage).toHaveBeenCalledWith({ action: 'transcripts-updated', data: undefined });
     expect(sendMessage).toHaveBeenCalledWith(expect.objectContaining({ action: 'jump-to-date' }));
     expect(respond).toHaveBeenCalledWith({ success: true });
+  });
+
+  it('leaves the side panel on its day when asked to', async () => {
+    await handler().handleMessage(
+      { action: 'restoreRecords', data: [record()], date: '2026-09-01', keepView: true }, {}, vi.fn());
+    await vi.advanceTimersByTimeAsync(500);
+
+    expect(sendMessage).toHaveBeenCalledWith({ action: 'transcripts-updated', data: undefined });
+    expect(sendMessage).not.toHaveBeenCalledWith(expect.objectContaining({ action: 'jump-to-date' }));
+  });
+
+  it('imports by adding lines, or by replacing only the days in the file', async () => {
+    const data = [record('a'), record('b')];
+    await handler().handleMessage({ action: 'import-records', data, mode: 'merge' }, {}, vi.fn());
+    expect(dependencies.storage.putMany).toHaveBeenCalledWith(data);
+    expect(dependencies.storage.replaceDay).not.toHaveBeenCalled();
+
+    await handler().handleMessage({ action: 'import-records', data, mode: 'replace' }, {}, vi.fn());
+    expect(dependencies.storage.replaceDay).toHaveBeenCalledOnce();
+    expect(dayOf(dependencies.storage.replaceDay)).toBe('2026-09-01');
+    expect(dependencies.storage.replaceAll).not.toHaveBeenCalled();
   });
 
   it('delegates language and drive-sync messages to their dedicated services', async () => {
@@ -138,7 +138,7 @@ describe('BackgroundMessageHandler', () => {
   });
 
   it('turns storage failures into a safe response', async () => {
-    dependencies.storage.addOrUpdateRecord.mockRejectedValue(new Error('storage unavailable'));
+    dependencies.storage.put.mockRejectedValue(new Error('storage unavailable'));
     const respond = vi.fn();
 
     await handler().handleMessage({ action: 'addOrUpdateRecords', data: record() }, {}, respond);

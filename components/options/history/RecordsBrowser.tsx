@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Popconfirm, Spin } from 'antd';
 import { CloseCircleFilled, DeleteOutlined, LoadingOutlined, SearchOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
-import { StorageFactory } from '~background/data-persistence/storage-factory';
-import type { Transcript } from '~hooks/useTranscripts';
+import { transcriptReader } from '~shared/transcripts/transcript-reader';
+import type { Transcript } from '~shared/transcripts/types';
 import { useI18n } from '~utils/i18n';
 import './records-browser.scss';
 
@@ -53,9 +53,8 @@ const RecordsBrowser: React.FC = () => {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const storage = StorageFactory.getInstance().getProvider();
-      const dates = [...(await storage.getDaysWithMessages())].sort((a, b) => dayjs(b).valueOf() - dayjs(a).valueOf());
-      const entries = await Promise.all(dates.map(async (date) => [date, await storage.getRecords(dayjs(date))] as const));
+      const dates = [...(await transcriptReader.getDays())].sort((a, b) => dayjs(b).valueOf() - dayjs(a).valueOf());
+      const entries = await Promise.all(dates.map(async (date) => [date, await transcriptReader.getDay(dayjs(date))] as const));
       const map = new Map<string, Transcript[]>(entries);
       setRecords(map);
       setDays(

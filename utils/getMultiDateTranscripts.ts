@@ -1,5 +1,6 @@
 import dayjs, { Dayjs } from 'dayjs';
-import type { Transcript } from '~hooks/useTranscripts';
+import { transcriptReader } from '~shared/transcripts/transcript-reader';
+import type { Transcript } from '~shared/transcripts/types';
 
 export interface MultiDateResult {
   transcripts: Transcript[];
@@ -9,7 +10,6 @@ export interface MultiDateResult {
 
 /**
  * Fetch transcripts for a date range (inclusive on both ends).
- * Enumerates each day and calls the background 'get-transcripts' message.
  */
 export async function getMultiDateTranscripts(
   startDate: Dayjs,
@@ -22,25 +22,7 @@ export async function getMultiDateTranscripts(
     return { transcripts: [], dateCount: 0, totalRecords: 0 };
   }
 
-  const all: Transcript[] = [];
-  let current = start;
-
-  while (!current.isAfter(end)) {
-    try {
-      const result = await chrome.runtime.sendMessage({
-        action: 'get-transcripts',
-        date: current,
-      });
-      if (Array.isArray(result)) {
-        all.push(...result);
-      }
-    } catch {
-      // ignore individual day failures
-    }
-    current = current.add(1, 'day');
-  }
-
-  all.sort((a, b) => a.timestamp - b.timestamp);
+  const all = await transcriptReader.getRange(start, end);
 
   return {
     transcripts: all,

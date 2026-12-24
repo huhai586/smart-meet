@@ -1,11 +1,7 @@
-import type { Transcript } from "~hooks/useTranscripts";
 import { Dayjs } from 'dayjs';
+import { transcriptReader } from '~shared/transcripts/transcript-reader';
+import type { Transcript } from '~shared/transcripts/types';
 
-const getMeetingCaptions = async (selectedDate: Dayjs): Promise<Transcript[]> => {
-    const result = await chrome.runtime.sendMessage({ action: 'get-transcripts', date: selectedDate });
-    console.warn({result, selectedDate})
-    return Array.isArray(result) ? result : [];
-}
+const getMeetingCaptions = (selectedDate: Dayjs): Promise<Transcript[]> => transcriptReader.getDay(selectedDate);
 
 export default getMeetingCaptions;
-

@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Card, List, Button, Upload, Spin, message, Modal, Empty, Popconfirm } from 'antd';
 import { FolderOutlined, UploadOutlined, DeleteOutlined, CloudDownloadOutlined } from '@ant-design/icons';
 import { GoogleDriveService as DriveService } from "~utils/google-drive"
-import { StorageFactory } from '~background/data-persistence/storage-factory';
 import dayjs from 'dayjs';
 import openSidePanel from "~utils/open-side-panel";
 import { sendBackgroundMessage } from '~background/message-center';
@@ -93,18 +92,12 @@ const Account = () => {
             // 下载文件内容
             const fileContent = await driveService.downloadFile(fileId);
 
-            // 获取存储提供者
-            const storage = StorageFactory.getInstance().getProvider();
-
             // 确认是否覆盖本地记录
             Modal.confirm({
                 title: 'Restore Backup',
                 content: `This will overwrite any existing chat records for ${dateStr}. Continue?`,
                 onOk: async () => {
                     try {
-                        // 设置当前日期以确保记录被正确存储
-                        await storage.setCurrentDate(date);
-
                         // 只恢复特定日期的记录
                         if (Array.isArray(fileContent)) {
                             // 使用后台消息处理器恢复记录，并传递日期参数
