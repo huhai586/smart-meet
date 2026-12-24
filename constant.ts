@@ -1,5 +1,3 @@
-export const googleMeetCaptionsClassName = '.uYs2ee';
-
 // 翻译提示模板，根据目标语言生成提示
 export const getTranslationPrompt = (targetLanguage: string): string => {
   const languageMap = {
@@ -121,4 +119,3 @@ export const PROMPT = {
   EXPLAIN: '在{option}领域里面，请简洁的解释一下这个名词:',
   DEFAULT: '',
 };
-

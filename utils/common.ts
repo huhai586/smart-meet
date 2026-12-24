@@ -9,7 +9,3 @@ export const getDomainTags = async () => {
   const v = await getConfigValue('highlightWordsByDescriptions');
   return v ?? [];
 };
-
-export const getDomain = async () => {
-  return getConfigValue('domain');
-};

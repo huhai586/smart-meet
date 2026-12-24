@@ -3,8 +3,6 @@
  * Detects the language of given text content
  */
 
-import { supportedLanguages } from './languages';
-
 /**
  * Simple language detection based on character patterns
  * This is a basic implementation that can be enhanced with more sophisticated algorithms
@@ -66,21 +64,6 @@ export const detectLanguage = (text: string): string => {
   // Default to English if no specific language detected
   return 'en';
 };
-
-/**
- * Get language name for display
- */
-export const getLanguageName = (langCode: string): string => {
-  const language = supportedLanguages.find(lang => lang.code === langCode);
-  return language ? language.name : 'Unknown';
-};
-
-/**
- * Check if a language code is supported
- */
-export const isSupportedLanguage = (langCode: string): boolean => {
-  return supportedLanguages.some(lang => lang.code === langCode);
-}; 
 
 /**
  * Check if a language code is RTL (Right-to-Left)

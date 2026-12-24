@@ -21,7 +21,6 @@ import Summary from './components/summary/summary';
 import Longman3000 from "./components/longman/Longman3000";
 import aiServiceManager from './utils/ai';
 import { getAllAIServiceConfigs } from './utils/getAI';
-import googleAITools from './utils/google-AI';
 import { getConfigValue, setConfigValue, onConfigChanged } from './utils/appConfig';
 import dayjs from 'dayjs';
 import { OptionsRoute, openOptions } from './utils/options-routes';
@@ -147,9 +146,6 @@ const SidePanel = () => {
 
             // 初始化 AI 服务
             await initAIService();
-
-            // 重新初始化 googleAITools
-            await googleAITools.reinit();
 
             // 检查初始化后的当前服务类型是否与存储中的匹配
             const currentServiceType = aiServiceManager.getCurrentServiceType();

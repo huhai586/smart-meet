@@ -67,16 +67,6 @@ export const getOrCreateTranslator = async (
 };
 
 /**
- * Destroy all cached translator instances (call when extension is being torn down).
- */
-export const destroyAllTranslators = (): void => {
-  for (const translator of translatorCache.values()) {
-    translator.destroy();
-  }
-  translatorCache.clear();
-};
-
-/**
  * Check if Chrome's built-in Translator API is available in this environment.
  */
 export const isLocalTranslatorSupported = (): boolean => {

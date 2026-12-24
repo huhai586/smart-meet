@@ -113,14 +113,6 @@ export async function getMessageAsync(key: string, substitutions?: string | stri
 }
 
 /**
- * 初始化语言缓存
- */
-export async function initLanguageCache(): Promise<void> {
-    cachedLanguage = await getUserLanguage();
-    console.log('语言缓存已初始化:', cachedLanguage);
-}
-
-/**
  * 同步通知的翻译键
  */
 export const SyncNotificationKeys = {

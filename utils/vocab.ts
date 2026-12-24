@@ -80,9 +80,6 @@ export const getVocabRecords = (): Promise<LookupRecord[]> =>
     return readRecords();
   });
 
-/** The words, worked out from the log. */
-export const getVocab = async (): Promise<VocabEntry[]> => groupLookups(await getVocabRecords());
-
 /** Records one lookup and returns the word as it now stands (so the caller can show the count). */
 export const recordLookup = (input: LookupInput): Promise<VocabEntry | undefined> =>
   serialized(async () => {

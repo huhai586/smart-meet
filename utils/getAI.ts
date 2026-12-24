@@ -84,37 +84,12 @@ export const removeAIServiceConfig = async (aiName: string): Promise<void> => {
 };
 
 /**
- * Set active AI service
- */
-export const setActiveAIService = async (aiName: string): Promise<void> => {
-    const currentConfig = await getAllAIServiceConfigs();
-    const serviceExists = currentConfig.data.some(config => config.aiName === aiName);
-    if (!serviceExists) {
-        throw new Error(`Service ${aiName} not found in configuration`);
-    }
-    currentConfig.active = aiName;
-    await setConfigValue('AIs', currentConfig);
-};
-
-/**
  * Clear active AI service (set active to empty string)
  */
 export const clearActiveAIService = async (): Promise<void> => {
     const currentConfig = await getAllAIServiceConfigs();
     currentConfig.active = '';
     await setConfigValue('AIs', currentConfig);
-};
-
-/**
- * Get active AI service configuration
- */
-export const getActiveAIServiceConfig = async (): Promise<AIServiceConfig> => {
-    const aisConfig = await getAllAIServiceConfigs();
-    const activeConfig = aisConfig.data.find(config => config.aiName === aisConfig.active);
-    if (activeConfig) {
-        return activeConfig;
-    }
-    throw new Error(`Active service ${aisConfig.active} configuration not found`);
 };
 
 /**

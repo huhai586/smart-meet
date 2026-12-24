@@ -64,20 +64,6 @@ export const getCurrentTranslationProvider = async (): Promise<TranslationProvid
 };
 
 /**
- * 获取翻译服务提供商的显示名称
- */
-export const getProviderDisplayName = (provider: TranslationProvider): string => {
-  switch (provider) {
-    case 'google': return 'Google Translate';
-    case 'microsoft': return 'Microsoft Translator';
-    case 'ai': return 'AI Translation';
-    case 'deepl': return 'DeepL';
-    case 'local': return 'Local AI Translation';
-    default: return 'Google Translate';
-  }
-};
-
-/**
  * 管理 DeepL 配置的 Hook
  */
 export const useDeepLConfig = (): [DeepLConfig, (config: DeepLConfig) => void] => {
@@ -124,4 +110,3 @@ export const useLocalTranslatorConfig = (): [LocalTranslatorConfig, (config: Loc
 
   return [config, setConfig];
 };
-
