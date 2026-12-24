@@ -1,5 +1,7 @@
 import { useState, useCallback } from 'react';
-import askAI from '../../../utils/askAI';
+import { AINotConfiguredError } from '~utils/ai/active-service';
+import { showAISetupDialog } from '~utils/ai-setup-dialog';
+import askAI, { type CaptionAIAction } from '../../../utils/askAI';
 import messageManager from '../../../utils/message-manager';
 import { Actions } from '~components/captions/types';
 import type { AIDataItem } from '~components/captions/types';
@@ -9,7 +11,7 @@ export const useAIInteraction = () => {
     const [lastActionType, setLastActionType] = useState<Actions | undefined>(undefined);
 
     // Handle AI requests
-    const handleAskAI = useCallback((action: Actions, content: string) => {
+    const handleAskAI = useCallback((action: CaptionAIAction, content: string) => {
         askAI(action, content).then((res) => {
             setAiData(prevData => {
                 const newData = [...prevData];
@@ -24,13 +26,12 @@ export const useAIInteraction = () => {
             // Set the last action type only after we get the data
             setLastActionType(action);
         }).catch((err) => {
+            if (err instanceof AINotConfiguredError) {
+                void showAISetupDialog();
+                return;
+            }
             console.error(`Error in handleAskAI for action ${action}:`, err);
-            
-            // Display original error message directly
-            const errorMessage = typeof err === 'string' ? err : 
-                               err?.message || 'Unknown error occurred';
-            
-            messageManager.error(errorMessage, 5);
+            messageManager.error(err instanceof Error ? err.message : String(err));
         });
     }, []);
 

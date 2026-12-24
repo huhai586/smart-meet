@@ -4,7 +4,8 @@ import { TranslationSetupError, cleanWord, requestTranslation } from './translat
 import { getCurrentUILanguage } from '../hooks/useUILanguage';
 import { getTranslation } from './i18n';
 import messageManager from './message-manager';
-import { handleAIError } from './ai-error-handler';
+import { showAISetupDialog } from './ai-setup-dialog';
+import { withGlobalLoading } from './global-loading';
 import { LocalModelNotInstalledError, promptLocalModelDownload } from './local-model-prompt';
 
 export interface TranslateOptions {
@@ -13,20 +14,15 @@ export interface TranslateOptions {
   context?: string;
 }
 
-const setLoading = (loading: boolean) =>
-  window.dispatchEvent(new CustomEvent('global-loading-event', { detail: { loading } }));
-
-const translateInCenter = async (text: string, context?: string): Promise<string> => {
-  setLoading(true);
-  try {
-    return await requestTranslation(text, context);
-  } catch (error) {
-    const missing = error instanceof TranslationSetupError ? error.missing : undefined;
-    throw missing === TranslateFailure.LOCAL_MODEL_MISSING ? await promptLocalModelDownload() : error;
-  } finally {
-    setLoading(false);
-  }
-};
+const translateInCenter = (text: string, context?: string): Promise<string> =>
+  withGlobalLoading(async () => {
+    try {
+      return await requestTranslation(text, context);
+    } catch (error) {
+      const missing = error instanceof TranslationSetupError ? error.missing : undefined;
+      throw missing === TranslateFailure.LOCAL_MODEL_MISSING ? await promptLocalModelDownload() : error;
+    }
+  });
 
 /**
  * 统一的自动翻译接口
@@ -85,7 +81,7 @@ export const translateText = async (text: string, options: TranslateOptions = {}
     // 显示错误消息给用户
     // A missing AI service gets a dialog that leads to its settings instead
     const needsAIService = error instanceof TranslationSetupError && error.missing === TranslateFailure.AI_NOT_CONFIGURED;
-    if (needsAIService) handleAIError('AI service not ready');
+    if (needsAIService) void showAISetupDialog();
     else if (!options.silent) messageManager.error(errorMessage);
     
     // 抛出错误以便调用者处理

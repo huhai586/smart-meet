@@ -4,6 +4,7 @@ import TranslationOutlined from '@ant-design/icons/es/icons/TranslationOutlined'
 import CheckCircleOutlined from '@ant-design/icons/es/icons/CheckCircleOutlined';
 import CodeOutlined from '@ant-design/icons/es/icons/CodeOutlined';
 import { Actions } from '~components/captions/types';
+import type { CaptionAIAction } from '~utils/askAI';
 import useI18n from '../../../utils/i18n';
 import { getConfigValue, onConfigChanged } from '~utils/appConfig';
 
@@ -11,7 +12,7 @@ interface CaptionActionButtonsProps {
     /** Whether the row is in use. Otherwise there are no buttons: thousands of rows with three each take most of the page's memory. */
     active: boolean;
     onTranslate: () => void;
-    onAskAI: (action: Actions) => void;
+    onAskAI: (action: CaptionAIAction) => void;
     isTranslating: boolean;
 }
 

@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
 import { getAllAIServiceConfigs, type AIServiceConfig } from '~utils/getAI';
-import { generateChatCompletion } from '~utils/ai/model-factory';
+import { askActiveService } from '~utils/ai/active-service';
 import { getMultiDateTranscripts, buildMeetingContext } from '~utils/getMultiDateTranscripts';
 import { providerRegistry } from '~utils/ai/provider-registry';
 
@@ -123,15 +123,7 @@ export function useAIChat(): UseAIChatReturn {
 
     setLoadPhase('thinking');
     try {
-      const reply = await generateChatCompletion(
-        svc.aiName,
-        {
-          apiKey: svc.apiKey,
-          baseURL: svc.baseUrl,
-          modelName: svc.modelName,
-        },
-        historyRef.current,
-      );
+      const reply = await askActiveService(historyRef.current, svc);
 
       historyRef.current.push({ role: 'assistant', content: reply });
       const aiMsg: ChatMsg = { role: 'assistant', content: reply, id: (Date.now() + 1).toString() };

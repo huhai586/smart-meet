@@ -4,7 +4,7 @@ import { useAutoTranslateContent } from "../../hooks/useAutoTranslateContent";
 import { useTranslation, useAIInteraction, useLanguageDetection } from "./hooks";
 import { CaptionHeader, AutoTranslationSection, CaptionTimestamp, AIAnswerSection } from "./components";
 import { CaptionTextRenderer } from "./components/CaptionTextRenderer";
-import { Actions } from "~components/captions/types";
+import type { CaptionAIAction } from '~utils/askAI';
 import { scrollElementIntoView } from "~components/captions/utils/scrollUtils"
 import { getWordAtPoint } from "~components/captions/utils/wordAtPoint";
 
@@ -72,7 +72,7 @@ const Caption = memo((props: CaptionProps) => {
     };
 
     // Handle AI requests
-    const onAskAI = (action: Actions) => {
+    const onAskAI = (action: CaptionAIAction) => {
         disableAutoScroll(); // Disable auto scroll when user clicks AI actions
         handleAskAI(action, data.talkContent);
     };

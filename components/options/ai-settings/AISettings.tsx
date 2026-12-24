@@ -66,7 +66,6 @@ const AISettings: React.FC<AISettingsProps> = ({ hideHeader = false }) => {
                 return { active: newActive, data: newData };
             });
 
-            chrome.runtime.sendMessage({ type: 'apiKeyUpdated' });
         });
     };
 
@@ -79,14 +78,12 @@ const AISettings: React.FC<AISettingsProps> = ({ hideHeader = false }) => {
                 if (idx >= 0) newData[idx] = serviceConfig; else newData.push(serviceConfig);
                 return { active: serviceConfig.aiName, data: newData };
             });
-            chrome.runtime.sendMessage({ type: 'apiKeyUpdated' });
         });
     };
 
     const handleUnsetActive = () => {
         clearActiveAIService().then(() => {
             setAisConfig(prev => ({ ...prev, active: '' }));
-            chrome.runtime.sendMessage({ type: 'apiKeyUpdated' });
         });
     };
 
@@ -100,7 +97,6 @@ const AISettings: React.FC<AISettingsProps> = ({ hideHeader = false }) => {
                     : prev.active,
                 data: prev.data.filter(d => d.aiName !== providerId),
             }));
-            chrome.runtime.sendMessage({ type: 'apiKeyUpdated' });
         });
     };
 

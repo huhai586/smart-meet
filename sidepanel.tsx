@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import ConfigProvider from "antd/es/config-provider";
-import message from "antd/es/message";
 import Tabs from "antd/es/tabs";
 import theme from "antd/es/theme";
 import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
@@ -16,11 +15,8 @@ import { CaptionsTabIcon, SparklesTabIcon, TranslationTabIcon } from './componen
 import Loading from './components/common/Loading';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import useI18n from './utils/i18n';
-import initAIService from './utils/initAIService';
 import Summary from './components/summary/summary';
 import Longman3000 from "./components/longman/Longman3000";
-import aiServiceManager from './utils/ai';
-import { getAllAIServiceConfigs } from './utils/getAI';
 import { getConfigValue, setConfigValue, onConfigChanged } from './utils/appConfig';
 import dayjs from 'dayjs';
 import { OptionsRoute, openOptions } from './utils/options-routes';
@@ -44,15 +40,6 @@ const PendingNavHandler: React.FC<{ setCurrent: (tab: string) => void }> = ({ se
     return null;
 };
 
-interface CustomErrorEvent extends Event {
-    detail: {
-        error: {
-            errorDetails?: Array<{ message: string }>;
-            message?: string;
-        };
-    };
-}
-
 const SIDEPANEL_ACCENT = { light: '#1a73e8', dark: '#5b9cf5' };
 
 /** Where the settings button leads from each tab: the page that holds what that tab is about. */
@@ -65,11 +52,9 @@ const SETTINGS_ROUTE_FOR_TAB: Record<string, OptionsRoute> = {
 
 const SidePanel = () => {
     const { isDark } = useDarkMode();
-    const [messageApi] = message.useMessage();
     const [current, setCurrent] = useState('captions');
-    const [loading] = useLoading();
+    const loading = useLoading();
     const { t } = useI18n();
-    const [_activeService, setActiveService] = useState<string>('');
     const [extensionDisabled, setExtensionDisabled] = useState(false);
     const [disabledBannerDismissed, setDisabledBannerDismissed] = useState(false);
     const [visibility, setVisibility] = useState({
@@ -136,51 +121,6 @@ const SidePanel = () => {
         setCurrent(key);
     };
 
-    // 初始化和重新加载 AI 服务
-    const loadAIService = async () => {
-        try {
-            // 先获取当前活动的服务
-            const aisConfig = await getAllAIServiceConfigs();
-            console.log('Active AI service from storage:', aisConfig.active);
-            setActiveService(aisConfig.active || 'gemini');
-
-            // 初始化 AI 服务
-            await initAIService();
-
-            // 检查初始化后的当前服务类型是否与存储中的匹配
-            const currentServiceType = aiServiceManager.getCurrentServiceType();
-            console.log('Current AI service after initialization:', currentServiceType);
-
-            if (currentServiceType !== aisConfig.active) {
-                console.warn(`Service mismatch! Storage: ${aisConfig.active}, Current: ${currentServiceType}`);
-                if (aisConfig.active && aiServiceManager.isServiceInitialized(aisConfig.active)) {
-                    // 强制设置为存储中的活动服务
-                    aiServiceManager.setCurrentServiceType(aisConfig.active);
-                    console.log(`Forced service type to: ${aisConfig.active}`);
-                }
-            }
-        } catch (error) {
-            console.error('Failed to initialize AI service:', error);
-        }
-    };
-
-    useEffect(() => {
-        // 初始化AI服务
-        loadAIService();
-
-        const updateApiKey = (request) => {
-            if (request.type === 'apiKeyUpdated') {
-                console.log('Received apiKeyUpdated message, reloading AI service');
-                // 重新初始化AI服务
-                loadAIService();
-            }
-        }
-        chrome.runtime.onMessage.addListener(updateApiKey);
-        return () => {
-            chrome.runtime.onMessage.removeListener(updateApiKey);
-        }
-    }, []);
-
     useEffect(() => {
         const handleMessage = (message) => {
             if (message.action === 'jump-to-date') {
@@ -198,25 +138,6 @@ const SidePanel = () => {
             chrome.runtime.onMessage.removeListener(handleMessage);
         };
     }, [setCurrent]);
-
-    useEffect(() => {
-        window.addEventListener('ajax-error', (e: CustomErrorEvent) => {
-            const errorMsg = e.detail.error;
-            console.log('ajax-error', errorMsg);
-            // 直接显示原始错误信息
-            let message = '';
-            try {
-                message = errorMsg.errorDetails?.[1]?.message || errorMsg.message || 'Unknown error occurred';
-            } catch {
-                console.log({ errorMsg })
-                message = 'Unknown error occurred';
-            }
-            messageApi.open({
-                type: 'error',
-                content: message,
-            });
-        });
-    }, [messageApi]);
 
     const allItems = [
         {

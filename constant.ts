@@ -21,29 +21,6 @@ export const getTranslationPrompt = (targetLanguage: string): string => {
   return languageMap[targetLanguage] || languageMap['zh']; // 默认使用中文
 };
 
-// 摘要提示模板，根据目标语言生成提示
-export const getSummaryPrompt = (targetLanguage: string): string => {
-  const languageMap = {
-    'zh': '后面是一份会议内容的数据，请帮忙用中文总结一下这个会议说了什么:',
-    'en': 'The following is meeting content data. Please summarize what was discussed in this meeting in English:',
-    'es': 'A continuación hay datos de contenido de una reunión. Por favor, resume en español lo que se dijo en esta reunión:',
-    'fr': 'Voici les données du contenu d\'une réunion. Veuillez résumer en français ce qui a été dit lors de cette réunion:',
-    'de': 'Im Folgenden finden Sie Daten zum Inhalt eines Meetings. Bitte fassen Sie auf Deutsch zusammen, was in diesem Meeting besprochen wurde:',
-    'ja': '以下は会議の内容データです。この会議で話されたことを日本語で要約してください:',
-    'ko': '다음은 회의 내용 데이터입니다. 이 회의에서 무엇을 논의했는지 한국어로 요약해 주세요:',
-    'ru': 'Ниже приведены данные содержания встречи. Пожалуйста, подведите итог на русском языке о том, что обсуждалось на этой встрече:',
-    'pt': 'A seguir estão os dados do conteúdo de uma reunião. Por favor, resuma em português o que foi dito nesta reunião:',
-    'it': 'Di seguito sono riportati i dati del contenuto di una riunione. Si prega di riassumere in italiano ciò che è stato detto in questa riunione:',
-    'ar': 'فيما يلي بيانات محتوى الاجتماع. يرجى تلخيص ما تم مناقشته في هذا الاجتماع باللغة العربية:',
-    'hi': 'निम्नलिखित एक बैठक सामग्री डेटा है। कृपया इस बैठक में क्या कहा गया था, इसका सारांश हिंदी में दें:',
-    'th': 'ต่อไปนี้เป็นข้อมูลเนื้อหาการประชุม โปรดสรุปสิ่งที่พูดในการประชุมนี้เป็นภาษาไทย:',
-    'vi': 'Sau đây là dữ liệu nội dung cuộc họp. Vui lòng tóm tắt những gì đã được thảo luận trong cuộc họp này bằng tiếng Việt:',
-    'fa': 'در ادامه داده‌های محتوای جلسه آمده است. لطفاً آنچه در این جلسه مورد بحث قرار گرفته است را به فارسی خلاصه کنید:'
-  };
-
-  return languageMap[targetLanguage] || languageMap['zh']; // 默认使用中文
-};
-
 // Polish提示模板，根据检测到的语言生成提示
 export const getPolishPrompt = (detectedLanguage: string): string => {
   const languageMap = {
@@ -109,13 +86,4 @@ export const getAnalysisPrompt = (detectedLanguage: string, translationLanguage:
   };
 
   return analysisPrompts[translationLanguage] || analysisPrompts['zh']; // 默认使用中文
-};
-
-export const PROMPT = {
-  TRANSLATE: getTranslationPrompt('zh'), // 默认中文，将在运行时更新
-  POLISH: '请帮忙把后面的英文优化成通俗易懂的语句,不需要返回任何的解释性文字，直接回答:', // 默认值，将在运行时更新
-  ANALYSIS: '请检查后面的英文是否有语法或者单词使用上不正确的地方,请简单解释下，字数不要太长:', // 默认值，将在运行时更新
-  ASK: '{option} :',
-  EXPLAIN: '在{option}领域里面，请简洁的解释一下这个名词:',
-  DEFAULT: '',
 };

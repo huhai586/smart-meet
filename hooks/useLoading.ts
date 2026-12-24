@@ -1,19 +1,16 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from 'react';
+import { GLOBAL_LOADING_EVENT } from '~utils/global-loading';
 
-const useLoading = () => {
-    const [loading, setLoading] = useState(false);
+const useLoading = (): boolean => {
+  const [loading, setLoading] = useState(false);
 
-    const handleLoading = (e) => {
-        setLoading(e.detail.loading);
-    }
-    // 接收方
-    useEffect(() => {
-        window.addEventListener('global-loading-event', handleLoading);
-        return () => {
-            window.removeEventListener('global-loading-event', handleLoading);
-        }
-    }, []);
-    return [loading]
+  useEffect(() => {
+    const handleLoading = (event: Event) => setLoading((event as CustomEvent<{ loading: boolean }>).detail.loading);
+    window.addEventListener(GLOBAL_LOADING_EVENT, handleLoading);
+    return () => window.removeEventListener(GLOBAL_LOADING_EVENT, handleLoading);
+  }, []);
+
+  return loading;
 };
 
 export default useLoading;

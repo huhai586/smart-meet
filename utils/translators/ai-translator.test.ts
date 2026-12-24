@@ -5,7 +5,8 @@ const { complete, services } = vi.hoisted(() => ({ complete: vi.fn(), services: 
 vi.mock('../ai/model-factory', () => ({ generateChatCompletion: complete }));
 vi.mock('../getAI', () => ({ getAllAIServiceConfigs: async () => services.current }));
 
-import { AINotConfiguredError, translateByAI } from './ai-translator';
+import { AINotConfiguredError } from '../ai/active-service';
+import { translateByAI } from './ai-translator';
 
 const service = (aiName: string, apiKey = 'key') => ({ aiName, apiKey, modelName: `${aiName}-model`, baseUrl: 'https://proxy' });
 

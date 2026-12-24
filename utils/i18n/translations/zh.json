@@ -80,7 +80,6 @@
   "summary_placeholder": "请总结一下今天的会议内容",
   "summary_empty_state": "暂无摘要，在下方输入问题开始对话",
   "submit_button": "提交",
-  "error_clearing_conversation": "清除AI对话时出错。请重试。",
   "completed": "已完成",
   "specific_highlight_words": "特定高亮词",
   "specific_highlight_desc": "添加您想在会议字幕中高亮显示的特定词语或短语。",

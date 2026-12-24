@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import message from 'antd/es/message';
 import { useI18n } from '../../utils/i18n';
-import getAiSummary from '../../utils/get-ai-summary';
-import aiServiceManager from '../../utils/ai';
+import { AINotConfiguredError, getActiveService } from '~utils/ai/active-service';
+import { askAboutMeeting, clearMeetingChat } from '~utils/ai/meeting-chat';
+import { showAISetupDialog } from '~utils/ai-setup-dialog';
 import { providerRegistry } from '../../utils/ai/provider-registry';
-import { Actions } from '~components/captions/types';
 import { useDateContext } from '../../contexts/DateContext';
 import type { CardItemType } from './SummaryCard';
 import useConfigField from '~hooks/useConfigField';
@@ -42,38 +42,12 @@ export const useSummary = (onSuccess?: () => void) => {
     return releaseLocalModel;
   }, [localModelEnabled]);
 
-  // 处理日期变化
+  // Another day is another conversation
   useEffect(() => {
-    try {
-      console.log('[useSummary] Clearing AI conversation due to date change');
-
-      // 获取当前 AI 服务
-      const currentService = aiServiceManager.getCurrentService();
-      if (currentService) {
-        console.log(`[useSummary] Using service: ${aiServiceManager.getCurrentServiceType()}`);
-
-        // 如果服务支持清除对话，则清除对话
-        if (typeof currentService.clearConversation === 'function') {
-          currentService.clearConversation(Actions.ASK);
-        } else {
-          console.log('[useSummary] Current service does not support clearConversation');
-        }
-      } else {
-        console.warn('[useSummary] No active AI service found');
-      }
-
-      clearLocalModelConversation();
-
-      // 清空当前显示的卡片数据
-      setCardData([]);
-    } catch (error) {
-      console.error('[useSummary] Error clearing AI conversation:', error);
-      messageApi.error({
-        content: t('error_clearing_conversation') || 'Error clearing conversation',
-        duration: 3,
-      });
-    }
-  }, [selectedDate, messageApi, t]);
+    clearMeetingChat();
+    clearLocalModelConversation();
+    setCardData([]);
+  }, [selectedDate]);
 
   // 处理数据请求
   useEffect(() => {
@@ -87,7 +61,7 @@ export const useSummary = (onSuccess?: () => void) => {
 
       const answer = item.providerId === LOCAL_MODEL_PROVIDER_ID
         ? askLocalModel(item.question, selectedDate)
-        : getAiSummary(item.question, selectedDate);
+        : askAboutMeeting(item.question, selectedDate);
 
       answer
         .then((res) => {
@@ -100,23 +74,19 @@ export const useSummary = (onSuccess?: () => void) => {
           console.warn('err', err);
           newCardData[index].fetchComplete = true;
 
-          // getAiSummary内部使用askAI，AI服务错误已经在askAI中处理
-          // 这里只处理其他类型的错误
           // The built-in model says what to do on the card itself, so it needs no extra message.
           if (err instanceof LocalModelError) {
             newCardData[index].error = t(LOCAL_MODEL_FAILURE_KEY[err.reason]);
             return;
           }
-          const errorMessage = typeof err === 'string' ? err : (err?.message || 'Unknown error occurred');
-          newCardData[index].error = errorMessage;
-
-          // 只有非AI服务错误才显示错误消息（AI服务错误已经在askAI中处理）
-          if (!errorMessage.toLowerCase().includes('ai service')) {
-            messageApi.open({
-              type: 'error',
-              content: errorMessage,
-            });
+          if (err instanceof AINotConfiguredError) {
+            newCardData[index].error = t('ai_service_not_configured_message');
+            void showAISetupDialog();
+            return;
           }
+          const errorMessage = err instanceof Error ? err.message : String(err);
+          newCardData[index].error = errorMessage;
+          messageApi.error(errorMessage);
         })
         .finally(() => {
           setRequesting(false);
@@ -148,20 +118,19 @@ export const useSummary = (onSuccess?: () => void) => {
       return;
     }
 
-    const serviceType = aiServiceManager.getCurrentServiceType();
-    const provider = providerRegistry.getById(serviceType);
+    const service = await getActiveService();
+    const provider = providerRegistry.getById(service.aiName);
 
-    const newCardData = [...cardData, {
+    setCardData((cards) => [...cards, {
       question,
       answer: '',
       fetchComplete: false,
       createdAt: Date.now(),
-      providerId: serviceType || '',
-      providerName: provider?.name || serviceType || 'AI',
+      providerId: service.aiName,
+      providerName: provider?.name || service.aiName,
       providerIcon: provider?.icon || '🤖',
-      modelName: provider?.defaultModel || ''
-    }];
-    setCardData(newCardData);
+      modelName: service.modelName || provider?.defaultModel || ''
+    }]);
   };
 
   // 重试指定索引的问题

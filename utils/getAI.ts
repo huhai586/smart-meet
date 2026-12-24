@@ -1,45 +1,13 @@
-/**
- * AI service configuration types (now using string-based provider IDs)
- */
-import { getConfigValue, setConfigValue } from '~/utils/appConfig';
+import { getConfigValue, setConfigValue, type AIServiceConfig, type AIsConfig } from '~/utils/appConfig';
 import { providerRegistry } from '~/utils/ai/provider-registry';
 
-// Define the new AI configuration structure
-export interface AIServiceConfig {
-    apiKey: string;
-    modelName: string;
-    aiName: string; // provider ID from provider-registry, e.g. 'openai', 'google-gemini', 'deepseek'
-    baseUrl?: string; // 自定义API端点URL（用于代理）
-}
-
-export interface AIsConfig {
-    active: string;
-    data: AIServiceConfig[];
-}
-
+export type { AIServiceConfig, AIsConfig };
 
 /**
- * Get API key for specific AI service or active service
- * @param {string} serviceType - AI provider ID, if not provided, use active service
- * @returns {Promise<string>} - Returns API key
- */
-const getAPIkey = async (serviceType?: string): Promise<string> => {
-    const aisConfig = await getAllAIServiceConfigs();
-    if (!aisConfig.data || aisConfig.data.length === 0) {
-        throw new Error('No AI services configured');
-    }
-    const targetService = serviceType || aisConfig.active;
-    const serviceConfig = aisConfig.data.find(config => config.aiName === targetService);
-    if (serviceConfig && serviceConfig.apiKey) {
-        return serviceConfig.apiKey;
-    }
-    throw new Error(`${targetService} API key not found`);
-};
-
-/**
- * Get all AI service configurations
+ * Get all AI service configurations. Loads the providers the user added too, so every id in them is known.
  */
 export const getAllAIServiceConfigs = async (): Promise<AIsConfig> => {
+    await providerRegistry.loadCustomProviders();
     const v = await getConfigValue('AIs');
     if (v && Array.isArray(v.data)) {
         return v;
@@ -103,5 +71,3 @@ export const isActiveProviderUsable = (config: AIsConfig, requiresApiKey: (provi
 
 export const hasUsableAIProvider = async (): Promise<boolean> =>
     isActiveProviderUsable(await getAllAIServiceConfigs(), (id) => providerRegistry.getById(id)?.requiresApiKey ?? true);
-
-export default getAPIkey;

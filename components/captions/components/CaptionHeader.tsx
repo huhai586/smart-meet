@@ -1,13 +1,13 @@
 import React from 'react';
 import CaptionActionButtons from './CaptionActionButtons';
-import { Actions } from '~components/captions/types';
+import type { CaptionAIAction } from '~utils/askAI';
 
 interface CaptionHeaderProps {
     activeSpeaker: string;
     /** The pointer or the keyboard focus is in the row: show its buttons. */
     active: boolean;
     onTranslate: () => void;
-    onAskAI: (action: Actions) => void;
+    onAskAI: (action: CaptionAIAction) => void;
     isTranslating: boolean;
 }
 

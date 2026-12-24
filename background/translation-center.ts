@@ -35,7 +35,8 @@ import {
 import { translateByGoogle } from '~utils/translators/google-translator';
 import { translateByMicrosoft } from '~utils/translators/microsoft-translator';
 import { translateByDeepL } from '~utils/translators/deepl-translator';
-import { AINotConfiguredError, translateByAI } from '~utils/translators/ai-translator';
+import { AINotConfiguredError } from '~utils/ai/active-service';
+import { translateByAI } from '~utils/translators/ai-translator';
 import {
   checkTranslatorAvailability,
   detectLanguage,
