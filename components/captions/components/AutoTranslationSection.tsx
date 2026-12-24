@@ -19,10 +19,9 @@ const AutoTranslationSection: React.FC<AutoTranslationSectionProps> = ({
             <div className={'auto-translation-label'}>
                 {t('auto_translated')}
             </div>
-            <div 
-                className={`auto-translation-content ${isRTL ? 'rtl' : ''}`} 
-                dangerouslySetInnerHTML={{__html: autoTranslatedContent}}
-            />
+            <div className={`auto-translation-content ${isRTL ? 'rtl' : ''}`}>
+                {autoTranslatedContent}
+            </div>
         </div>
     );
 };
