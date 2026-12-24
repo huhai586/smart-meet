@@ -5,12 +5,10 @@ import CalendarOutlined from '@ant-design/icons/es/icons/CalendarOutlined';
 import { useDateContext } from '../../contexts/DateContext';
 import dayjs from 'dayjs';
 import './GlobalDatePicker.scss';
-import useTranscripts from '../../hooks/useTranscripts';
 import { sendBackgroundMessage } from '~background/message-center';
 
 const GlobalDatePicker = () => {
     const { selectedDate, setSelectedDate } = useDateContext();
-    const [] = useTranscripts();
     const [datesWithMessages, setDatesWithMessages] = useState(new Set<string>());
     const [open, setOpen] = useState(false);
 

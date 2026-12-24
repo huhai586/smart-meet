@@ -2,10 +2,11 @@
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react-dom/test-utils';
+import dayjs, { type Dayjs } from 'dayjs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { Transcript } from '~shared/transcripts/types';
 
-const { read, context } = vi.hoisted(() => ({ read: vi.fn(), context: { selectedDate: {} } }));
+const { read, context } = vi.hoisted(() => ({ read: vi.fn(), context: { selectedDate: null as Dayjs | null } }));
 vi.mock('../utils/getCaptions', () => ({ default: read }));
 vi.mock('../contexts/DateContext', () => ({ useDateContext: () => context }));
 
@@ -32,7 +33,7 @@ beforeEach(() => {
     storage: { onChanged: { addListener: vi.fn(), removeListener: vi.fn() } },
   });
   read.mockReset();
-  context.selectedDate = {};
+  context.selectedDate = dayjs(0);
   root = createRoot(document.createElement('div'));
 });
 
@@ -73,9 +74,17 @@ it('ignores a slow read of a day that is no longer selected', async () => {
   let finishFirst: (records: Transcript[]) => void = () => {};
   read.mockReturnValueOnce(new Promise((resolve) => { finishFirst = resolve; })).mockResolvedValueOnce([line('second day')]);
   await render();
-  context.selectedDate = {};
+  context.selectedDate = dayjs(0).add(1, 'day');
   await render();
   await act(async () => finishFirst([line('first day')]));
 
   expect(shown).toEqual([line('second day')]);
+});
+
+it('leaves out a line of today while another day is shown', async () => {
+  read.mockResolvedValue([line('a')]);
+  await render();
+  await send('transcripts-updated', { ...line('today'), timestamp: dayjs(0).add(3, 'day').valueOf() });
+
+  expect(shown).toEqual([line('a')]);
 });

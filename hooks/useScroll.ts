@@ -41,11 +41,12 @@ const scrollToBottom = (lastItem: HTMLDivElement) => {
 
 function useAutoScroll(
     scrollAreaElement: HTMLDivElement,
+    listElement: HTMLDivElement,
     lastItemElement: HTMLDivElement,
     filteredData: Transcript[]
 ) {
     const [autoScroll, setAutoScrollState] = useState(true);
-    // The frame loop below must see a pause immediately, not after React re-renders.
+    // The observer below must see a pause immediately, not after React re-renders.
     const autoScrollRef = useRef(true);
     const setAutoScroll = useCallback((value: boolean) => {
         autoScrollRef.current = value;
@@ -119,13 +120,8 @@ function useAutoScroll(
         setAutoScroll(true);
     }, [lastItemElement, setAutoScroll]);
 
-    // Check if scrolled to bottom and re-enable auto scroll
-    const animationFrameId = useRef<number | null>(null);
-
+    // Follow the list's height while auto scroll is on
     useEffect(() => {
-        if (animationFrameId.current) {
-            cancelAnimationFrame(animationFrameId.current);
-        }
         if (autoScroll === false) {
             return;
         }
@@ -148,36 +144,15 @@ function useAutoScroll(
             }
         }
 
-        const loopCheck = () => {
-            // scrollIntoView forces a layout even when nothing moved. Only call it when the
-            // list's height changed (new caption, translation/AI answer expanded); reading
-            // scrollHeight is free while the layout is clean, which is the idle case.
-            let lastScrollHeight = -1;
+        if (!listElement || !lastItemElement) return;
 
-            const animate = () => {
-                const scrollHeight = lastItemElement?.parentElement?.scrollHeight ?? -1;
-                if (autoScrollRef.current && lastItemElement && scrollHeight !== lastScrollHeight) {
-                    lastScrollHeight = scrollHeight;
-                    scrollToBottom(lastItemElement);
-                }
-                
-                // 继续下一帧
-                if (autoScrollRef.current) {
-                    animationFrameId.current = requestAnimationFrame(animate);
-                }
-            };
-            
-            animationFrameId.current = requestAnimationFrame(animate);
-        };
-        
-        loopCheck();
-        
-        return () => {
-            if (animationFrameId.current) {
-                cancelAnimationFrame(animationFrameId.current);
-            }
-        };
-    }, [autoScroll, lastItemElement, filteredData]);
+        // A new caption, a translation or an AI answer makes the list taller. Also runs once right away.
+        const observer = new ResizeObserver(() => {
+            if (autoScrollRef.current) scrollToBottom(lastItemElement);
+        });
+        observer.observe(listElement);
+        return () => observer.disconnect();
+    }, [autoScroll, listElement, lastItemElement, filteredData]);
 
     return {
         disableAutoScroll,

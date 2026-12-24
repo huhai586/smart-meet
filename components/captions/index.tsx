@@ -100,14 +100,10 @@ const Captions = () => {
     filteredData,
     toggleSpeaker,
     toggleMeeting
-  } = useFilter(transcripts, selectedDate);
+  } = useFilter(transcripts);
 
-  // Compute colors from ALL transcripts (not date-filtered) so the same speaker
-  // always gets the same color regardless of which date is selected.
-  const speakerColorMap = useMemo(() => {
-    const allSpeakers = Array.from(new Set(transcripts.map(t => t.activeSpeaker)));
-    return computeSpeakerColors(allSpeakers);
-  }, [transcripts]);
+  // From all the speakers of the day, so filtering does not change anyone's color
+  const speakerColorMap = useMemo(() => computeSpeakerColors(speakers), [speakers]);
 
 
 

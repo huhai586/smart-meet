@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import dayjs from 'dayjs';
 import { useDateContext } from '../contexts/DateContext';
 import getMeetingCaptions from '../utils/getCaptions';
 import type { Transcript } from '~shared/transcripts/types';
@@ -42,6 +43,8 @@ const useTranscripts = (): [Transcript[], React.Dispatch<React.SetStateAction<Tr
 
             const record = message.data;
             if (record) {
+                // Said today while an earlier day is on screen
+                if (!dayjs(record.timestamp).isSame(selectedDate, 'day')) return;
                 // 增量更新：直接在内存中修改 React State，无需重新读取数据库
                 pendingLoad.current?.live.push(record);
                 setCurrentDayTranscripts(prev => upsertTranscript(prev, record));
@@ -66,7 +69,7 @@ const useTranscripts = (): [Transcript[], React.Dispatch<React.SetStateAction<Tr
             chrome.runtime.onMessage.removeListener(handleUpdate);
             chrome.storage.onChanged.removeListener(handleStorageChange);
         };
-    }, [loadContent]);
+    }, [loadContent, selectedDate]);
 
     return [currentDayTranscripts, setCurrentDayTranscripts];
 };

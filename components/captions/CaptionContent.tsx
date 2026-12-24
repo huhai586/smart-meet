@@ -30,8 +30,9 @@ const CaptionContent: React.FC<CaptionContentProps> = ({
   pauseAutoScroll = false,
 }) => {
   const { t } = useI18n();
+  const listRef = useRef<HTMLDivElement>(null);
   const lastItemInContainer = useRef<HTMLDivElement>(null);
-  const { disableAutoScroll, resumeAutoScroll, showJumpToLatest } = useAutoScroll(containerRef.current, lastItemInContainer.current, filteredData);
+  const { disableAutoScroll, resumeAutoScroll, showJumpToLatest } = useAutoScroll(containerRef.current, listRef.current, lastItemInContainer.current, filteredData);
 
   useEffect(() => {
     if (pauseAutoScroll) disableAutoScroll();
@@ -63,7 +64,7 @@ const CaptionContent: React.FC<CaptionContentProps> = ({
         className={`chat-container ${isNoData ? 'no-data' : ''}`} 
         ref={containerRef}
       >
-        {memoizedCaptionList}
+        <div ref={listRef}>{memoizedCaptionList}</div>
         <div className="last-item" ref={lastItemInContainer}></div>
       </div>
 
