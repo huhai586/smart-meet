@@ -22,24 +22,20 @@ export const useBackupFolder = () => {
   const loadBackupFolder = useCallback(async () => {
     // 如果未认证，不加载文件夹
     if (!isAuthenticated) {
-      console.log('Not authenticated, skipping backup folder loading');
       return;
     }
     
     try {
-      console.log('Loading backup folder...');
       setLoading(true);
       const folder = await driveService.getBackupFolder();
       setBackupFolder(folder);
 
       if (folder) {
-        console.log('Backup folder loaded, loading files...');
         // The vocabulary backup lives in the same folder but is not a day of meeting records
         const all = await driveService.listBackupFiles();
         const files = all.filter((file) => file.name !== VOCAB_DRIVE_FILE_NAME);
         setBackupFiles(files);
         setVocabFile(all.find((file) => file.name === VOCAB_DRIVE_FILE_NAME));
-        console.log(`Loaded ${files.length} backup files`);
       }
     } catch (error) {
       console.error('Error loading backup folder:', error);
@@ -56,10 +52,8 @@ export const useBackupFolder = () => {
   useEffect(() => {
     // 只有当认证完成且已认证时才加载
     if (!authLoading && isAuthenticated) {
-      console.log('Auth state ready and authenticated, loading backup folder');
       loadBackupFolder();
     } else {
-      console.log('Not authenticated or auth loading, skipping initial backup folder load');
       // 如果未认证，清空数据
       setBackupFiles([]);
       setVocabFile(undefined);

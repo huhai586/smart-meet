@@ -8,7 +8,6 @@ const openSidePanel = (): Promise<boolean> => {
             }
             
             if (response && response.success) {
-                console.log('SidePanel opened successfully');
                 resolve(true);
             } else {
                 console.error('Failed to open sidepanel:', response?.error || 'Unknown error');

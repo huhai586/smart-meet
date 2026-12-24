@@ -180,7 +180,6 @@ export function useGoogleCalendar(): UseGoogleCalendarReturn {
     try {
       const fetched = await service.getUpcomingEvents(daysAhead);
       const now = new Date().toISOString();
-      console.log(`[CalendarSync] Manual sync completed — ${fetched.length} events:`, fetched);
       await chrome.storage.local.set({
         calendarEvents: fetched,
         calendarLastSync: now,

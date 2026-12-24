@@ -124,11 +124,9 @@ const SidePanel = () => {
     useEffect(() => {
         const handleMessage = (message) => {
             if (message.action === 'jump-to-date') {
-                console.log('SidePanel: Switching to captions tab');
                 setCurrent('captions');
             }
             if (message.action === 'open-summary') {
-                console.log('SidePanel: Switching to summary tab');
                 setCurrent('summary');
             }
         };

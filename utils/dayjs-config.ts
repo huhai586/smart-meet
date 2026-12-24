@@ -60,7 +60,6 @@ const LOCALE_MAP: Record<string, string> = {
 export const setDayjsLocale = (langCode: string) => {
   const dayjsLocale = LOCALE_MAP[langCode] || 'en';
   dayjs.locale(dayjsLocale);
-  console.log('Dayjs locale set to:', dayjsLocale);
 };
 
 // Export configured dayjs instance

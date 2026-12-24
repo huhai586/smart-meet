@@ -14,7 +14,6 @@ export const getRootContainer = () => {
     tempDiv.id = MEET_TOOLS_CONTAINER_ID;
     tempDiv.className = 'caption-toggle-container';
     document.body.appendChild(tempDiv)
-    console.log('Caption toggle container created')
     return tempDiv
 }
 
@@ -26,10 +25,6 @@ const PlasmoInline = () => {
     const [showSticker, setShowSticker] = useState(false);
     const watcherRef = useRef<(() => void) | null>(null);
     const anchor = useMeetDockAnchor(inMeetingRoom && (captionToggleEnabled || stickerEnabled));
-
-    useEffect(() => {
-        console.log('showSticker state changed:', showSticker);
-    }, [showSticker]);
 
     // ── Detect actual meeting entry via DOM ──────────────────────────────
     // The meeting control bar (with the captions control) only appears once the
@@ -117,13 +112,11 @@ const PlasmoInline = () => {
             captionsContainer.style.height = '0px';
             captionsContainer.style.overflow = 'hidden';
             setIsHidden(true);
-            console.log('Captions hidden');
         } else {
             // 显示字幕：移除我们设置的样式，恢复原始状态
             captionsContainer.style.removeProperty('height');
             captionsContainer.style.removeProperty('overflow');
             setIsHidden(false);
-            console.log('Captions restored');
         }
     };
 

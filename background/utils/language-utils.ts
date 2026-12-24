@@ -14,12 +14,9 @@ import {
  * @returns Promise<Language> - 设置的语言
  */
 export async function detectAndSetBrowserLanguage(): Promise<Language> {
-    console.log('开始检测浏览器语言...');
-    
     try {
         // 使用Chrome的i18n API获取浏览器语言
         const browserLanguage = chrome.i18n.getUILanguage();
-        console.log('浏览器语言:', browserLanguage);
         
         // 获取用户接受的语言列表
         const acceptLanguages = await new Promise<string[]>((resolve) => {
@@ -27,11 +24,9 @@ export async function detectAndSetBrowserLanguage(): Promise<Language> {
                 resolve(languages);
             });
         });
-        console.log('用户接受的语言列表:', acceptLanguages);
         
         // 尝试匹配支持的语言
         const detectedLanguage = findBestMatchLanguage(browserLanguage, acceptLanguages);
-        console.log('匹配到的语言:', detectedLanguage);
         
         // 设置UI语言
         await setUILanguage(detectedLanguage);
@@ -62,7 +57,6 @@ export async function detectAndSetBrowserLanguage(): Promise<Language> {
 async function setUILanguage(language: Language): Promise<void> {
     return new Promise((resolve) => {
         chrome.storage.sync.set({ 'uiLanguage': language.code }, () => {
-            console.log(`UI语言已设置为: ${language.name} (${language.code})`);
             resolve();
         });
     });
@@ -77,7 +71,6 @@ async function setTranslationLanguagePreference(uiLanguage: Language): Promise<v
     
     return new Promise((resolve) => {
         chrome.storage.sync.set({ 'translationLanguage': preferredTranslationLang }, () => {
-            console.log(`翻译语言偏好已设置为: ${preferredTranslationLang}`);
             resolve();
         });
     });
@@ -87,8 +80,6 @@ async function setTranslationLanguagePreference(uiLanguage: Language): Promise<v
  * 将语言变更广播给所有组件
  */
 export function broadcastLanguageChange(languageCode: string): void {
-    console.log('广播语言变更:', languageCode);
-    
     // 获取所有打开的标签页
     chrome.tabs.query({}, function(tabs) {
         // 向所有标签页发送消息
@@ -99,9 +90,8 @@ export function broadcastLanguageChange(languageCode: string): void {
                         action: 'languageChanged',
                         languageCode: languageCode
                     });
-                } catch (error) {
-                    // 忽略无法发送消息的错误（例如，标签页不接受消息）
-                    console.log(`向标签页 ${tab.id} 发送消息时出错:`, error);
+                } catch {
+                    // 标签页不接受消息
                 }
             }
         });
@@ -112,9 +102,8 @@ export function broadcastLanguageChange(languageCode: string): void {
                 action: 'languageChanged',
                 languageCode: languageCode
             });
-        } catch (error) {
-            // 忽略无法发送消息的错误
-            console.log('广播语言变更时出错:', error);
+        } catch {
+            // 没有页面在监听
         }
     });
 }

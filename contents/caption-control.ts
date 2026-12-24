@@ -32,13 +32,11 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message.action !== CaptionsMessage.Enable) return;
 
     if (!isGoogleMeeting()) {
-        console.log('[caption-control] Not a Google Meet page, skipping.');
         sendResponse({ success: false, reason: 'not_google_meet' });
         return true;
     }
 
     enableCaptions().then((result) => {
-        console.log('[caption-control] Enable captions:', result);
         sendResponse({
             success: result === EnableResult.Enabled || result === EnableResult.AlreadyOn,
             reason: result,
@@ -70,7 +68,6 @@ const openSidePanelWhileUserActive = async () => {
     if (await getIsExtensionDisabled()) return;
 
     if (!hasActivation) {
-        console.log('[caption-control] No recent user activation, opening the sidepanel on the next click or key press.');
         openSidePanelOnNextGesture();
         return;
     }
@@ -119,7 +116,6 @@ if (isGoogleMeeting()) {
         },
         onFirstSeen: (state) => {
             if (state !== 'off') return;
-            console.log('[caption-control] Meeting entry detected, enabling captions.');
             // Open right away: the "Join now" click that got the user here is still fresh, the
             // delay below plus the shortcut wait could push us past its ~5s window.
             void openSidePanelWhileUserActive();

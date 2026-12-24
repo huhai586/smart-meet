@@ -16,9 +16,6 @@ import { OptionsRoute } from '~utils/options-routes';
 import useI18n from './utils/i18n';
 import { GoogleAuthProvider } from './contexts/GoogleAuthContext';
 
-// 添加调试信息
-console.log('Options page loaded, GoogleAuthProvider imported:', !!GoogleAuthProvider);
-
 /** The route in the URL hash; a hash that is not a page (and not the welcome page) opens the first page. */
 const routeFromHash = (): string => {
   const hash = window.location.hash.substring(1);
@@ -77,11 +74,6 @@ const Options = () => {
       if (!window.location.hash) {
         window.location.hash = OptionsRoute.GENERAL;
       }
-    }, []);
-
-    // 添加调试信息
-    useEffect(() => {
-        console.log('Options component mounted, GoogleAuthProvider will be used');
     }, []);
 
     const renderContent = () => {

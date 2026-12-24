@@ -82,15 +82,9 @@ export const useAutoTranslateContent = (content: string, timestamp: number) => {
       
       // 检查是否启用自动翻译、有内容、且内容是最近20秒内产生的
       if (autoTranslateEnabled && content && isContentRecent(timestamp)) {
-        console.log('Content is recent, performing auto translation');
         performAutoTranslation(content);
       } else {
         // 如果自动翻译被禁用或内容过旧，清除翻译内容和pending
-        if (!autoTranslateEnabled) {
-          console.log('Auto translate disabled, clearing content');
-        } else if (!isContentRecent(timestamp)) {
-          console.log('Content is too old (>20 seconds), skipping translation');
-        }
         setAutoTranslatedContent('');
         lastTranslatedContentRef.current = '';
         pendingTextRef.current = '';

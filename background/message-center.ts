@@ -107,8 +107,6 @@ export class BackgroundMessageHandler {
     }
 
     async handleMessage(message: MessageData, sender: chrome.runtime.MessageSender, sendResponse: (data?: unknown) => void): Promise<void> {
-        console.log('background.js', 'handleMessage', message);
-
         if (!HANDLED_ACTIONS.has(message.action)) {
             return; // 不处理此消息，让其他监听器处理
         }
@@ -223,8 +221,6 @@ function isHandledAction(action: string | undefined): boolean {
  * 统一消息处理中心初始化
  */
 export function initMessageCenter() {
-    console.log('初始化消息处理中心...');
-
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (isHandledAction(message?.action)) {
             // 这里不使用 await，直接触发异步处理函数

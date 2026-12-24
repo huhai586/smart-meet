@@ -190,37 +190,29 @@ export class BackupService {
     let restoredCount = 0;
     const failedFiles: string[] = [];
 
-    console.log(`Attempting to restore ${files.length} files...`);
-
     for (const file of files) {
       try {
         const dateMatch = file.name.match(/(\d{4}-\d{2}-\d{2})\.json/);
         if (!dateMatch) {
-          console.log(`File ${file.name} does not match date pattern, skipping...`);
           failedFiles.push(file.name);
           continue;
         }
 
         const dateStr = dateMatch[1];
-        console.log(`Restoring file for date: ${dateStr}...`);
         const fileContent = await this.driveService.downloadFile(file.id);
 
         if (!fileContent || (Array.isArray(fileContent) && fileContent.length === 0)) {
-          console.log(`File ${file.name} has no valid content, skipping...`);
           failedFiles.push(file.name);
           continue;
         }
 
         await this.restoreDay(dateStr, fileContent);
         restoredCount++;
-        console.log(`Successfully restored file: ${file.name}`);
       } catch (error) {
         console.error(`Failed to restore ${file.name}:`, error);
         failedFiles.push(file.name);
       }
     }
-
-    console.log(`Restore complete. Restored: ${restoredCount}, Failed: ${failedFiles.length}`);
 
     return { restoredCount, failedFiles };
   }
@@ -237,8 +229,6 @@ export class BackupService {
     initialAlwaysSkip: boolean,
     onConflict: (conflict: ConflictData) => Promise<boolean>
   ): Promise<SyncSummary> {
-    console.log('开始同步，初始状态:', { initialAlwaysOverwrite, initialAlwaysSkip });
-
     const summary: SyncSummary = {
       uploaded: [],
       skipped: [],
@@ -250,16 +240,13 @@ export class BackupService {
 
     // 获取所有有消息的日期
     const datesWithMessages = await this.getDatesWithMessages();
-    console.log('有消息的日期:', datesWithMessages);
 
     if (!datesWithMessages || datesWithMessages.length === 0) {
-      console.log('没有需要同步的日期');
       return summary;
     }
 
     // 获取Google Drive中已存在的文件
     const existingFiles = await this.listBackupFiles();
-    console.log('Google Drive中的文件:', existingFiles);
 
     const existingFilesMap = new Map<string, IGoogleDriveFile>();
     existingFiles.forEach(file => {
@@ -272,7 +259,6 @@ export class BackupService {
     for (const date of datesWithMessages) {
       const fileName = `${date}.json`;
       const fileExists = existingFilesMap.has(fileName);
-      console.log(`处理日期 ${date}, 文件${fileExists ? '存在' : '不存在'}`);
 
       // 如果文件已存在
       if (fileExists) {
@@ -281,7 +267,6 @@ export class BackupService {
         // 获取本地内容
         const localContent = await this.getLocalContent(date);
         if (!Array.isArray(localContent) || localContent.length === 0) {
-          console.log(`日期 ${date} 没有有效内容，跳过`);
           continue;
         }
 
@@ -290,12 +275,6 @@ export class BackupService {
         const localSize = new Blob([localJson]).size;
         const remoteSize = parseInt(existingFile.size || '0');
 
-        console.log(`日期 ${date} 的文件大小比较:`, {
-          localSize,
-          remoteSize,
-          fileName
-        });
-
         if (isSameJsonSize(localContent, remoteSize)) {
           summary.skipped.push(date);
           continue;
@@ -303,7 +282,6 @@ export class BackupService {
 
         // 如果文件大小不同，且不是始终覆盖或始终跳过，则需要处理冲突
         if (!initialAlwaysOverwrite && !initialAlwaysSkip) {
-          console.log(`日期 ${date} 的文件大小不同，显示冲突解决对话框`);
           const shouldOverwrite = await onConflict({
             fileName,
             localDate: date,
@@ -313,22 +291,16 @@ export class BackupService {
             remoteCount: 0, // 由于我们不再下载远程内容，这里设为0
             contentEqual: false
           });
-
-          console.log(`用户选择${shouldOverwrite ? '覆盖' : '跳过'}`);
           if (!shouldOverwrite) {
             summary.skipped.push(date);
             continue;
           }
         } else if (initialAlwaysSkip) {
-          console.log(`日期 ${date} 的文件存在且用户选择始终跳过`);
           summary.skipped.push(date);
           continue;
-        } else if (initialAlwaysOverwrite) {
-          console.log(`日期 ${date} 的文件存在且用户选择始终覆盖`);
         }
 
         // 更新现有文件
-        console.log(`更新日期 ${date} 的文件`);
         await this.updateFile(existingFile.id!, localContent, fileName);
         summary.uploaded.push(date);
         summary.totalMessages += localContent.length;
@@ -336,18 +308,13 @@ export class BackupService {
         // 文件不存在，创建新文件
         const content = await this.getLocalContent(date);
         if (!Array.isArray(content) || content.length === 0) {
-          console.log(`日期 ${date} 没有有效内容，跳过`);
           continue;
         }
-
-        console.log(`创建日期 ${date} 的文件`);
         await this.createFile(fileName, content);
         summary.uploaded.push(date);
         summary.totalMessages += content.length;
       }
     }
-
-    console.log('同步完成，摘要:', summary);
     return summary;
   }
 }

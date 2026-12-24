@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Segmented from 'antd/es/segmented';
 import CloudSyncOutlined from '@ant-design/icons/es/icons/CloudSyncOutlined';
 import BackupSection from './BackupSection';
@@ -47,14 +47,6 @@ const GoogleDriveIntegration: React.FC = () => {
     showConflictModal,
     resetConflictState
   } = useConflictResolution();
-
-  // 添加调试日志，监控冲突解决状态
-  useEffect(() => {
-    console.log('GoogleDriveIntegration - 冲突解决状态:', {
-      conflictModalVisible,
-      currentConflict
-    });
-  }, [conflictModalVisible, currentConflict]);
 
   const {
     syncing,

@@ -21,13 +21,10 @@ import { OptionsRoute, openOptions } from "../utils/options-routes";
 
 // 监听插件安装事件
 chrome.runtime.onInstalled.addListener(async (details) => {
-    console.log('插件安装事件触发:', details.reason);
-
     if (details.reason === 'install') {
         // 首次安装时检测并设置浏览器语言
         try {
-            const detectedLanguage = await detectAndSetBrowserLanguage();
-            console.log('已根据浏览器语言自动设置插件语言:', detectedLanguage.name);
+            await detectAndSetBrowserLanguage();
         } catch (error) {
             console.error('设置浏览器语言时出错:', error);
         }
@@ -35,17 +32,11 @@ chrome.runtime.onInstalled.addListener(async (details) => {
         // 首次安装时打开欢迎页面
         // 由于Plasmo的限制，我们使用options页面并导航到欢迎部分
         openOptions(OptionsRoute.WELCOME);
-        console.log('首次安装，打开欢迎页面');
-    } else if (details.reason === 'update') {
-        // 更新时的处理逻辑（可选）
-        console.log('插件已更新到版本:', chrome.runtime.getManifest().version);
     }
 });
 
 // 后台服务初始化函数
 function initBackgroundService() {
-    console.log('初始化背景页服务...');
-
     // 迁移旧存储键到统一 appConfig
     migrateToAppConfig().catch((err) => console.error('appConfig migration error:', err));
     // 清理遗留的旧扁平键（对已完成迁移的用户同样执行一次）
@@ -90,7 +81,5 @@ function initBackgroundService() {
 // 执行初始化
 initBackgroundService();
 export { }
-
-console.log("Background service worker initialized successfully.");
 
 

@@ -13,11 +13,6 @@ type CaptionListProps = {
 };
 
 const CaptionList = (props: CaptionListProps) => {
-  // 只在开发环境打印日志
-  if (process.env.NODE_ENV === 'development') {
-    console.log('CaptionList renders', props.listData.length);
-  }
-  
   return (
       <React.Fragment>
             {props.listData.map((item: Transcript) => (

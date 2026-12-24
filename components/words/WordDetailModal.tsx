@@ -95,12 +95,8 @@ const WordDetailModal: React.FC<WordDetailModalProps> = ({
       const currentLanguage = await getCurrentLanguage();
       const targetLangCode = currentLanguage.code;
 
-      console.log(`[WordDetailModal] Target language: ${targetLangCode} (${currentLanguage.name})`);
-
       // 直接调用API，不依赖其他useCallback函数
       if (isLanguageSupportedByDictionary(targetLangCode)) {
-        console.log(`[WordDetailModal] Using dictionary API for ${targetLangCode}`);
-        
         const apiLang = DICTIONARY_API_LANGUAGES[targetLangCode];
         const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/${apiLang}/${searchWord}`);
         
@@ -129,8 +125,6 @@ const WordDetailModal: React.FC<WordDetailModalProps> = ({
         
         setWordDetail(detail);
       } else {
-        console.log(`[WordDetailModal] Dictionary API not supported for ${targetLangCode}, using English fallback`);
-        
         // 使用英文词典作为后备方案
         const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${searchWord}`);
         
@@ -184,12 +178,8 @@ const WordDetailModal: React.FC<WordDetailModalProps> = ({
         const currentLanguage = await getCurrentLanguage();
         const targetLangCode = currentLanguage.code;
 
-        console.log(`[WordDetailModal] Target language: ${targetLangCode} (${currentLanguage.name})`);
-
         // 直接调用API，不依赖useCallback函数
         if (isLanguageSupportedByDictionary(targetLangCode)) {
-          console.log(`[WordDetailModal] Using dictionary API for ${targetLangCode}`);
-          
           const apiLang = DICTIONARY_API_LANGUAGES[targetLangCode];
           const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/${apiLang}/${word}`);
           
@@ -220,8 +210,6 @@ const WordDetailModal: React.FC<WordDetailModalProps> = ({
             setWordDetail(detail);
           }
         } else {
-          console.log(`[WordDetailModal] Dictionary API not supported for ${targetLangCode}, using English fallback`);
-          
           // 使用英文词典作为后备方案
           const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
           

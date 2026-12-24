@@ -18,7 +18,6 @@ export const useConflictResolution = () => {
    * 重置冲突解决状态
    */
   const resetConflictState = useCallback(() => {
-    console.log('重置冲突解决状态');
     setAlwaysOverwrite(false);
     setAlwaysSkip(false);
     setConflictModalVisible(false);
@@ -31,38 +30,24 @@ export const useConflictResolution = () => {
     resetConflictState();
   }, [resetConflictState]);
 
-  // 添加调试日志，监控状态变化
-  useEffect(() => {
-    console.log('冲突解决状态变化:', { 
-      conflictModalVisible, 
-      currentConflict, 
-      alwaysOverwrite, 
-      alwaysSkip 
-    });
-  }, [conflictModalVisible, currentConflict, alwaysOverwrite, alwaysSkip]);
-
 
 
   /**
    * 处理冲突解决
    */
   const handleConflictResolution = useCallback(async (result: ConflictResolutionResult) => {
-    console.log('处理冲突解决:', result);
     setConflictModalVisible(false);
 
     // 更新全局状态
     if (result.alwaysOverwrite) {
-      console.log('设置始终覆盖');
       setAlwaysOverwrite(true);
     }
     if (result.alwaysSkip) {
-      console.log('设置始终跳过');
       setAlwaysSkip(true);
     }
 
     // 调用回调函数
     if (resolveConflict) {
-      console.log('调用回调函数');
       resolveConflict(result);
       setResolveConflict(null);
     }
@@ -75,7 +60,6 @@ export const useConflictResolution = () => {
     conflict: ConflictData,
     onResolve: (result: ConflictResolutionResult) => void
   ) => {
-    console.log('显示冲突解决对话框:', conflict);
     setCurrentConflict(conflict);
     setConflictModalVisible(true);
     setResolveConflict(() => onResolve);

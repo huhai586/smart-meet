@@ -15,19 +15,12 @@ export const autoSyncService = {
      */
     autoSync: async function (date: string): Promise<boolean> {
         try {
-            console.log(`开始同步 ${date} 的会议数据到Google Drive`);
-
             // 1. 获取需要同步的会议数据（直接调用storage，无需走message通道）
             const meetingData = await this.getMeetingData(date);
             if (!meetingData || (Array.isArray(meetingData) && meetingData.length === 0)) {
                 console.warn(`没有找到 ${date} 的会议数据或数据为空`);
                 return false;
             }
-
-            // 记录消息数量（用于日志）
-            const messageCount = Array.isArray(meetingData) ? meetingData.length :
-                (typeof meetingData === 'object' ? Object.keys(meetingData).length : 0);
-            console.log(`需要同步 ${messageCount} 条消息记录`);
 
             // 2. 获取 Google Drive 服务实例
             const driveService = GoogleDriveService.getInstance();
@@ -58,17 +51,13 @@ export const autoSyncService = {
 
                 // 上传文件（如果存在，则更新；否则新建）
                 const isUpdate = !!existingFile;
-                console.log(`${isUpdate ? '更新' : '创建'}文件: ${fileName}`);
 
                 const uploadResult = await driveService.uploadFile(
                     file,
                     isUpdate ? existingFile.id : undefined
                 );
 
-                if (uploadResult) {
-                    console.log(`${date} 的会议数据同步成功，${messageCount} 条消息已保存`);
-
-                } else {
+                if (!uploadResult) {
                     console.error(`${date} 的会议数据同步失败`);
                 }
 

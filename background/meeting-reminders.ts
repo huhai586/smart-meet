@@ -51,7 +51,6 @@ export async function scheduleReminderAlarms(): Promise<void> {
   );
 
   if (!enabled) {
-    console.log('[MeetingReminders] Reminders disabled, alarms cleared.');
     return;
   }
 
@@ -60,7 +59,6 @@ export async function scheduleReminderAlarms(): Promise<void> {
 
   const now = Date.now();
   const offsetMs = (minutesBefore as number) * 60 * 1000;
-  let scheduled = 0;
 
   for (const event of events) {
     if (!event.id) continue;
@@ -71,10 +69,7 @@ export async function scheduleReminderAlarms(): Promise<void> {
     if (fireAt <= now) continue; // already passed
 
     chrome.alarms.create(alarmName(event.id), { when: fireAt });
-    scheduled++;
   }
-
-  console.log(`[MeetingReminders] Scheduled ${scheduled} reminder alarm(s).`);
 }
 
 /** Show a system notification for the given event. */
@@ -243,6 +238,4 @@ export function initMeetingReminders(): void {
       return true;
     }
   });
-
-  console.log('[MeetingReminders] Service initialized.');
 }

@@ -404,7 +404,6 @@ async function migrateLegacyAIServicesFormat(): Promise<void> {
 
   await setConfigValue('AIs', { active, data });
   await markDone();
-  console.log('[appConfig] Migrated legacy aiServices → appConfig.AIs', { active, count: data.length });
 }
 
 /**
@@ -514,8 +513,6 @@ export async function migrateToAppConfig(): Promise<void> {
 
   // Remove the now-redundant flat keys
   await cleanupLegacyFlatKeys();
-
-  console.log('[appConfig] Migration from old keys completed.');
 }
 
 /**
@@ -585,6 +582,4 @@ export async function cleanupLegacyFlatKeys(force = false): Promise<void> {
   await new Promise<void>((resolve) =>
     chrome.storage.sync.set({ [CLEANUP_FLAG]: true }, resolve),
   );
-
-  console.log('[appConfig] Legacy flat keys removed from storage.');
 }

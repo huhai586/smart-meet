@@ -41,7 +41,6 @@ const GlobalDatePicker = () => {
         const handleMessage = (message: { action: string, data: string[] }) => {
             const { action, data } = message;
             if (action === 'days-with-messages') {
-                console.log('GlobalDatePicker.js', 'days-with-messages', data);
                 setDatesWithMessages(new Set(data));
             }
         }

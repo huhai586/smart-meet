@@ -37,11 +37,8 @@ const Captions = () => {
       if (!tabId) return;
       chrome.tabs.sendMessage(tabId, { action: CaptionsMessage.Enable }, (response) => {
         if (chrome.runtime.lastError) {
-          // Content script may not be injected yet (e.g. non-Meet tab) — non-fatal
-          console.debug('[Captions] enable captions:', chrome.runtime.lastError.message);
           return;
         }
-        console.log('[Captions] enable captions response:', response);
         // Auto-enable tried everything and failed: let the user turn captions on themselves
         if (response?.reason === EnableResult.Failed) {
           setShowCaptionsWarning(true);

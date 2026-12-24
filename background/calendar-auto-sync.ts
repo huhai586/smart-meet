@@ -35,15 +35,12 @@ const RANGE_DAYS: Record<string, number> = {
 
 /** Perform one calendar sync – fetch events and persist them. */
 export async function runCalendarSync(): Promise<void> {
-  console.log('[CalendarSync] Starting sync...');
-
   const [autoSync, range] = await Promise.all([
     getConfigValue('calendarAutoSync'),
     getConfigValue('calendarSyncRange'),
   ]);
 
   if (!autoSync) {
-    console.log('[CalendarSync] Auto-sync disabled, skipping.');
     return;
   }
 
@@ -65,7 +62,6 @@ export async function runCalendarSync(): Promise<void> {
       [LAST_SYNC_KEY]: new Date().toISOString(),
       [SYNC_ERROR_KEY]: null,
     });
-    console.log(`[CalendarSync] Synced ${events.length} events.`);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error('[CalendarSync] Sync failed:', msg);
@@ -84,7 +80,6 @@ export async function scheduleCalendarAlarm(): Promise<void> {
   await chrome.alarms.clear(ALARM_NAME);
 
   if (!autoSync) {
-    console.log('[CalendarSync] Auto-sync off, alarm cleared.');
     return;
   }
 
@@ -94,14 +89,11 @@ export async function scheduleCalendarAlarm(): Promise<void> {
     delayInMinutes: periodInMinutes, // first fire after one period
     periodInMinutes,
   });
-
-  console.log(`[CalendarSync] Alarm set: every ${periodInMinutes} minutes.`);
 }
 
 /** Cancel the alarm (called on disconnect or when auto-sync is toggled off). */
 export async function clearCalendarAlarm(): Promise<void> {
   await chrome.alarms.clear(ALARM_NAME);
-  console.log('[CalendarSync] Alarm cleared.');
 }
 
 /** Hook into chrome.alarms.onAlarm – must be called from background/index.ts. */
@@ -131,6 +123,4 @@ export function initCalendarAutoSync(): void {
       return true;
     }
   });
-
-  console.log('[CalendarSync] Auto-sync service initialized.');
 }

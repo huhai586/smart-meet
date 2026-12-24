@@ -15,13 +15,13 @@ This project follows Apple Human Interface Guidelines principles:
 
 ## Multi-Language (i18n)
 
-**Every visible string must be localised.** The system supports 16 languages:
+**Every visible string must be localised.** The system supports 15 languages:
 
 `en`, `zh`, `ar`, `de`, `es`, `fa`, `fr`, `hi`, `it`, `ja`, `ko`, `pt`, `ru`, `th`, `vi`
 
 Rules:
 - Never hardcode display text in TSX/TS. Always use `t('key')` from `useI18n()`.
-- When adding a new key, add it to **all 16** files under `utils/i18n/translations/`.
+- When adding a new key, add it to **all 15** JSON files under `utils/i18n/translations/`.
 - Prefer the Python script pattern (see previous commits) for bulk additions to avoid control-character corruption — write raw bytes carefully.
 - Key naming convention: `snake_case`, prefixed by feature area (e.g. `calendar_`, `live_`, `meetings_`, `settings_`).
 - Use `{param}` interpolation for dynamic values: `t('key', { n: String(count) })`.
@@ -33,15 +33,18 @@ Rules:
 - **Config access**: always use `getConfigValue` / `setConfigValue` from `~/utils/appConfig`. Never read `chrome.storage` directly for app config fields.
 - **Storage keys**: `calendarEvents`, `calendarLastSync`, `calendarConnected` live in `chrome.storage.local`. App settings live in `chrome.storage.sync` under key `"appConfig"` (lazy-write pattern — fields only appear after first explicit set).
 - **Avoid over-engineering**: don't add abstractions for one-off operations. Keep components readable at a glance.
+- **AI service**: ask through `utils/ai/active-service.ts`; it reads the settings at each call. Nothing to start or refresh.
+- **Errors**: tell them apart by class, `status` or `reason` (`RequestError`, `TranslationError`), never by the text of the message.
+- **Console**: only `console.warn` / `console.error` (ESLint enforces it), and never meeting content, keys or tokens.
 - **Types**: define types in `components/popup/types.ts` (for popup) or co-locate with the component for options-only types.
 
 ## Checklist Before Every Change
 
-1. Does any new visible text need a translation key? → Add to all 16 language files.
+1. Does any new visible text need a translation key? → Add to all 15 language files.
 2. Does the UI match Apple style (radius, spacing, color, motion)?
 3. Is the change scoped — no unrelated refactors in the same diff?
 4. Are storage reads/writes using the correct helper (appConfig vs. direct local storage)?
-5. After editing, run `get_errors` to confirm no new TypeScript errors were introduced.
+5. After editing, run `yarn typecheck`, `yarn lint` and `yarn test`; all three are at zero problems and the Check workflow keeps them there.
 6. **Does the new UI support both light AND dark mode?** Every new component, screen, or modal must work in both modes. Use `var(--opt-*)` CSS variables for all backgrounds, text, and borders in styled-components. Add `:root.dark-mode` overrides in SCSS files. Never ship hardcoded `#fff`, `#1C1C1E`, `rgba(60,60,67,…)`, or `#F2F2F7` in new code without a corresponding dark mode value.
 
 ## Dark Mode System

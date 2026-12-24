@@ -26,8 +26,6 @@ const stop = () => {
  * 使用事件委托，简单高效
  */
 const setupLeaveCallListener = () => {
-    console.log('设置退出通话按钮监听器');
-
     // 使用事件委托监听所有点击事件
     document.addEventListener('click', (event) => {
         if (!isExtensionEnabled) return;
@@ -49,8 +47,6 @@ const setupLeaveCallListener = () => {
             const isLeaveCallButton = leaveCallKeywords.some(keyword => ariaLabel.includes(keyword));
 
             if (isLeaveCallButton) {
-                console.log('检测到退出通话按钮被点击');
-
                 // 停止字幕捕获
                 stop();
 
@@ -58,19 +54,15 @@ const setupLeaveCallListener = () => {
                 setTimeout(() => {
                     chrome.runtime.sendMessage({
                         action: 'sync-on-leave-call'
-                    }, (response) => {
+                    }, () => {
                         if (chrome.runtime.lastError) {
                             console.error('发送同步请求失败:', chrome.runtime.lastError);
-                        } else {
-                            console.log('同步请求已发送', response);
                         }
                     });
                 }, 1000); // 延迟1秒
             }
         }
     }, true); // 使用捕获阶段，确保能捕获到事件
-
-    console.log('退出通话按钮监听器已设置（使用事件委托）');
 };
 
 /** @param skipExisting - 不记录当前已在屏幕上的字幕 */
@@ -80,8 +72,6 @@ const start = (skipExisting = false) => {
         if (!disabled) startCapture(addOrUpdateRecords, { skipExisting });
     });
 }
-
-console.log('content.ts', 'loaded')
 chrome.runtime.onMessage.addListener((message, _sender, _sendResponse) => {
     if (message.action === 'toggleSwitch') {
         start()
@@ -95,11 +85,9 @@ onConfigChanged((changes) => {
     if (disabled) {
         isExtensionEnabled = false;
         stop();
-        console.log('content.ts', 'extension disabled via options');
     } else {
         // What is on screen was said while the extension was off
         start(true);
-        console.log('content.ts', 'extension enabled via options');
     }
 });
 

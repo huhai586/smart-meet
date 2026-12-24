@@ -8,9 +8,6 @@ import type {
 
 const BACKUP_FOLDER_NAME = 'smartMeetbackup';
 
-// 添加调试信息
-console.log('GoogleDriveService loaded, chrome.identity available:', !!chrome?.identity);
-
 // 创建元数据的辅助函数
 function createMetadataBlob(metadata: object): Blob {
     return new Blob([JSON.stringify(metadata)], { type: 'application/json' });
@@ -21,7 +18,6 @@ export class GoogleDriveService implements IGoogleDriveService {
     private accessToken: string | null = null;
 
     private constructor() {
-        console.log('GoogleDriveService instance created');
     }
 
     static getInstance(): IGoogleDriveService {
@@ -32,8 +28,6 @@ export class GoogleDriveService implements IGoogleDriveService {
     }
 
     async authenticate(interactive: boolean = true): Promise<boolean> {
-        console.log('GoogleDriveService.authenticate called, interactive:', interactive);
-
         if (!chrome?.identity) {
             console.error('Chrome identity API not available');
             return false;
@@ -54,13 +48,9 @@ export class GoogleDriveService implements IGoogleDriveService {
     }
 
     private async getAuthToken(interactive: boolean = true): Promise<string | null> {
-        console.log('GoogleDriveService.getAuthToken called, interactive:', interactive);
-
         return new Promise((resolve, reject) => {
             // The same scopes as the Calendar sign-in, so both share one token
             const scopes = GOOGLE_SCOPES;
-
-            console.log('Requesting auth token with scopes:', scopes.join(', '));
 
             chrome.identity.getAuthToken({
                 interactive: interactive,
@@ -81,7 +71,6 @@ export class GoogleDriveService implements IGoogleDriveService {
                         reject(new Error(`Authentication failed: ${errorMessage}`));
                     }
                 } else {
-                    console.log('Auth token obtained successfully');
                     resolve(token || null);
                 }
             });
@@ -89,20 +78,15 @@ export class GoogleDriveService implements IGoogleDriveService {
     }
 
     async getBackupFolder(): Promise<IGoogleDriveFolder | null> {
-        console.log('GoogleDriveService.getBackupFolder called, checking authentication...');
-
         if (!this.accessToken) {
-            console.log('No access token, attempting to authenticate...');
             const authenticated = await this.authenticate(false); // 非交互式
             if (!authenticated) {
                 console.error('Authentication failed, cannot get backup folder');
                 throw new Error('Not authenticated');
             }
-            console.log('Authentication successful');
         }
 
         try {
-            console.log('Querying backup folder...');
             // 查询备份文件夹
             const response = await fetch(
                 `https://www.googleapis.com/drive/v3/files?q=name='${BACKUP_FOLDER_NAME}' and mimeType='application/vnd.google-apps.folder' and trashed=false&fields=files(id,name,mimeType,modifiedTime)`,
@@ -121,12 +105,8 @@ export class GoogleDriveService implements IGoogleDriveService {
 
             const data = await response.json();
             if (data.files && data.files.length > 0) {
-                console.log('Backup folder found:', data.files[0].id);
                 return data.files[0];
             }
-
-            // 如果文件夹不存在，创建一个
-            console.log('Backup folder not found, creating new one...');
             return await this.createBackupFolder();
         } catch (error) {
             console.error('Error getting backup folder:', error);

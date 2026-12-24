@@ -152,5 +152,10 @@ export default tseslint.config(
             "import/no-useless-path-segments": "warn",
         },
     },
+    {
+        // Content scripts write into Meet's own console, and what they handle is meeting content
+        files: ["**/*.{ts,tsx}"],
+        rules: { "no-console": ["error", { allow: ["warn", "error"] }] },
+    },
     prettier,
 );

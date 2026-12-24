@@ -66,7 +66,6 @@ async function getUserLanguage(): Promise<string> {
     return new Promise((resolve) => {
         chrome.storage.sync.get(['uiLanguage'], (result) => {
             const lang = result.uiLanguage || 'en';
-            console.log('用户设置的 UI 语言:', lang);
             resolve(lang);
         });
     });
@@ -80,7 +79,6 @@ let cachedLanguage: string | null = null;
 export function getMessage(key: string, substitutions?: string | string[]): string {
     // 使用缓存的语言或默认英文
     const lang = cachedLanguage || 'en';
-    console.log(`i18n getMessage: key="${key}", lang="${lang}"`);
     
     // 获取对应语言的文本
     const texts = allTexts[lang] || allTexts['en'];
