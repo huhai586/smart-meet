@@ -36,18 +36,11 @@ const ProviderSelector: React.FC<ProviderSelectorProps> = ({
   onAddCustom,
   t,
 }) => {
-  const filteredProviders = useMemo(() => {
-    return providerRegistry.search(searchQuery);
-  }, [searchQuery]);
+  // Not memoized: the registry changes on its own, when the user's own providers load or one is added
+  const filteredProviders = providerRegistry.search(searchQuery);
 
-  const groupedProviders = useMemo(() => {
-    const groups: Record<string, ProviderDefinition[]> = {};
-    for (const p of filteredProviders) {
-      if (!groups[p.category]) groups[p.category] = [];
-      groups[p.category].push(p);
-    }
-    return groups;
-  }, [filteredProviders]);
+  const groupedProviders: Record<string, ProviderDefinition[]> = {};
+  for (const provider of filteredProviders) (groupedProviders[provider.category] ??= []).push(provider);
 
   const configuredSet = useMemo(() => {
     return new Set(aisConfig.data.filter(d => d.apiKey).map(d => d.aiName));
