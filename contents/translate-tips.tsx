@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { PlasmoCSConfig } from "plasmo";
 import { getCaptionsContainer } from "~utils/meet-captions/container";
-import { t } from "~utils/i18n";
 import "./translate-tips.scss";
 import StickerNote from "~components/StickerNote";
 import MeetDockMenu from "~components/meet-dock/MeetDockMenu";

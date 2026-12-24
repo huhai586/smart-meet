@@ -1,39 +1,29 @@
-import {useEffect, useState, useMemo} from "react";
-import {getDomainTags, getSpecificTags} from "../utils/common";
-import { onConfigChanged } from "~/utils/appConfig";
+import { useEffect, useState } from 'react';
+import { onConfigChanged } from '~/utils/appConfig';
+import { getDomainTags, getSpecificTags } from '../utils/common';
 
-const useHighLightWords = () => {
-    const [domainKeyWords, setDomainKeyWords] = useState([]);
-    const [specificWords, setSpecificWords] = useState([]);
+const useHighLightWords = (): [domainKeyWords: string[], specificWords: string[]] => {
+    const [domainKeyWords, setDomainKeyWords] = useState<string[]>([]);
+    const [specificWords, setSpecificWords] = useState<string[]>([]);
 
     useEffect(() => {
-        // 初始加载数据；没有配置时保留原来的空数组，避免整个字幕列表白白重渲染一次
-        getSpecificTags().then((res: string[]) => {
-            if (res.length > 0) setSpecificWords(res);
+        const addDomainKeyWords = (words: string[]) => setDomainKeyWords((prev) => [...new Set([...prev, ...words])]);
+
+        // 没有配置时保留原来的空数组，避免整个字幕列表白白重渲染一次
+        getSpecificTags().then((words) => {
+            if (words.length > 0) setSpecificWords(words);
         });
-        
-        getDomainTags().then((res: string[]) => {
-            if (res.length > 0) setDomainKeyWords((prev) => [...new Set(prev.concat(res))]);
+        getDomainTags().then((words) => {
+            if (words.length > 0) addDomainKeyWords(words);
         });
 
-        // 监听 appConfig 变化
-        const unsubscribe = onConfigChanged((changes) => {
-            if (changes.specificHighlightWords) {
-                setSpecificWords(changes.specificHighlightWords.value);
-            }
-            if (changes.highlightWordsByDescriptions) {
-                setDomainKeyWords((prev) => [...new Set(prev.concat(changes.highlightWordsByDescriptions.value))]);
-            }
+        return onConfigChanged((changes) => {
+            if (changes.specificHighlightWords) setSpecificWords(changes.specificHighlightWords.value);
+            if (changes.highlightWordsByDescriptions) addDomainKeyWords(changes.highlightWordsByDescriptions.value);
         });
-        
-        return unsubscribe;
     }, []);
 
-    // 使用useMemo稳定数组引用
-    const memoizedDomainKeyWords = useMemo(() => domainKeyWords, [domainKeyWords]);
-    const memoizedSpecificWords = useMemo(() => specificWords, [specificWords]);
-    
-    return [memoizedDomainKeyWords, memoizedSpecificWords];
-}
+    return [domainKeyWords, specificWords];
+};
 
 export default useHighLightWords;

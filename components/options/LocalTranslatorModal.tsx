@@ -3,7 +3,6 @@ import Modal from 'antd/es/modal';
 import Select from 'antd/es/select';
 import Progress from 'antd/es/progress';
 import CheckCircleFilled from '@ant-design/icons/es/icons/CheckCircleFilled';
-import ExclamationCircleFilled from '@ant-design/icons/es/icons/ExclamationCircleFilled';
 import LoadingOutlined from '@ant-design/icons/es/icons/LoadingOutlined';
 import SwapOutlined from '@ant-design/icons/es/icons/SwapOutlined';
 import styled, { keyframes } from 'styled-components';
@@ -380,14 +379,14 @@ const LocalTranslatorModal: React.FC<LocalTranslatorModalProps> = ({
     setDownloadPercent(0);
     setStatus('downloading');
     try {
-      await (Translator as any).create({
+      await Translator!.create({
         sourceLanguage: config.sourceLanguage || 'en',
         targetLanguage: targetLanguage.code,
         signal: controller.signal,
-        monitor(m: EventTarget) {
-          m.addEventListener('downloadprogress', (e: any) => {
+        monitor(m) {
+          m.addEventListener('downloadprogress', (e) => {
             if (controller.signal.aborted) return;
-            setDownloadPercent(Math.round((e.loaded ?? 0) * 100));
+            setDownloadPercent(Math.round((e as ProgressEvent).loaded * 100));
           });
         },
       });

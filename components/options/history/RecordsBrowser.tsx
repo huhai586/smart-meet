@@ -147,7 +147,8 @@ const RecordsBrowser: React.FC = () => {
       await new Promise<void>((resolve, reject) => {
         chrome.runtime.sendMessage({ action: 'delete-records', date }, (res) => {
           void chrome.runtime.lastError;
-          res?.success ? resolve() : reject();
+          if (res?.success) resolve();
+          else reject();
         });
       });
       removeDay(date);
@@ -177,7 +178,7 @@ const RecordsBrowser: React.FC = () => {
     if (!selectedDate && visibleDays.length > 0) setSelectedDate(visibleDays[0].date);
   }, [selectedDate, visibleDays]);
 
-  const dayRecords = selectedDate ? records.get(selectedDate) ?? [] : [];
+  const dayRecords = useMemo(() => (selectedDate ? records.get(selectedDate) ?? [] : []), [records, selectedDate]);
 
   // The day's records, grouped by the meeting they belong to
   const meetings = useMemo(() => {

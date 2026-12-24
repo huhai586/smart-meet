@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import dayjs, { Dayjs } from 'dayjs';
+import { Dayjs } from 'dayjs';
 import { getAllAIServiceConfigs, type AIServiceConfig } from '~utils/getAI';
 import { askActiveService } from '~utils/ai/active-service';
 import { getMultiDateTranscripts, buildMeetingContext } from '~utils/getMultiDateTranscripts';

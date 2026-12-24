@@ -13,6 +13,7 @@ declare global {
   class Highlight {
     constructor(...ranges: Range[]);
   }
+  // eslint-disable-next-line @typescript-eslint/no-namespace -- adds to the DOM's own CSS namespace
   namespace CSS {
     const highlights: HighlightRegistry | undefined;
   }

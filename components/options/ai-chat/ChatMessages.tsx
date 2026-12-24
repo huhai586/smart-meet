@@ -69,7 +69,7 @@ const ChatMessages: React.FC<Props> = ({ messages, loadPhase, recordCount }) => 
         <div className="ai-chat__context-card">
           <Spin indicator={<LoadingOutlined style={{ fontSize: 16 }} spin />} />
           <span className="ai-chat__context-card-text">
-            {t('ai_reading_records')}（{recordCount > 0 ? t('ai_found_records', { count: recordCount }) : t('loading') + '...'}）
+            {t('ai_reading_records')}（{recordCount > 0 ? t('ai_found_records', { count: String(recordCount) }) : t('loading') + '...'}）
           </span>
         </div>
       )}

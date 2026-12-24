@@ -45,7 +45,7 @@ export const findAndHighlightMatches = (
   }
 
   if (results.length > 0) {
-    CSS.highlights.set(SEARCH_HIGHLIGHT, new Highlight(...results));
+    CSS.highlights?.set(SEARCH_HIGHLIGHT, new Highlight(...results));
   }
   return results;
 };
@@ -54,8 +54,8 @@ export const findAndHighlightMatches = (
  * 清除所有搜索高亮
  */
 export const clearHighlights = (): void => {
-  CSS.highlights.delete(SEARCH_HIGHLIGHT);
-  CSS.highlights.delete(SEARCH_HIGHLIGHT_ACTIVE);
+  CSS.highlights?.delete(SEARCH_HIGHLIGHT);
+  CSS.highlights?.delete(SEARCH_HIGHLIGHT_ACTIVE);
 };
 
 /**
@@ -79,5 +79,5 @@ export const scrollToMatch = (range: Range): void => {
   const active = new Highlight(range);
   // `priority` is missing from the bundled DOM typings.
   (active as Highlight & { priority: number }).priority = 1;
-  CSS.highlights.set(SEARCH_HIGHLIGHT_ACTIVE, active);
+  CSS.highlights?.set(SEARCH_HIGHLIGHT_ACTIVE, active);
 };

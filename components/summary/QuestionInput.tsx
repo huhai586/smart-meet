@@ -41,8 +41,6 @@ const QuestionInput: React.FC<QuestionInputProps> = ({ onSubmit, loading, localM
     setPopoverOpen(false);
   };
 
-  const applyPrompts = selectPrompt; // keep reference for any future use
-
   const handleSubmit = () => {
     const trimmed = value.trim();
     onSubmit(trimmed === '' ? t('summary_question') : trimmed);

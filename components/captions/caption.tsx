@@ -1,4 +1,4 @@
-import React, { useEffect, useState, memo, useRef, useCallback } from "react";
+import React, { useEffect, useState, memo, useRef } from "react";
 import type { Transcript } from "../../hooks/useTranscripts";
 import { useAutoTranslateContent } from "../../hooks/useAutoTranslateContent";
 import { useTranslation, useAIInteraction, useLanguageDetection } from "./hooks";
@@ -93,27 +93,6 @@ const Caption = memo((props: CaptionProps) => {
         handleWordClick(event, data.talkContent, undefined, data.meetingName);
     };
 
-    // Handle sentence translation from hover - use same message style as word click
-    const handleSentenceTranslation = useCallback(async (sentence: string): Promise<void> => {
-        const messageManager = (await import('../../utils/message-manager')).default;
-        const { translateText } = await import('../../utils/unified-translation');
-        
-        try {
-            disableAutoScroll();
-            
-            const translatedText = await translateText(sentence, { silent: true });
-            
-            // Show only the translation result, not the original text
-            messageManager.success(translatedText, 5);
-            
-        } catch (error) {
-            console.error('Sentence translation error:', error);
-            const errorMessage = typeof error === 'string' ? error : 
-                               (error as any)?.message || 'Translation failed';
-            messageManager.error(errorMessage, 5);
-        }
-    }, [disableAutoScroll]);
-
     const onBlur = (event: React.FocusEvent) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
     };
@@ -153,7 +132,6 @@ const Caption = memo((props: CaptionProps) => {
                                 specificWords={specificWords}
                                 savedWords={savedWords}
                                 isRTL={isRTL}
-                                onTranslateSentence={handleSentenceTranslation}
                             />
                         </div>
                         

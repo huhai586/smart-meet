@@ -14,8 +14,7 @@ interface CaptionTextRendererProps {
     specificWords: string[];
     /** Lookup set of the words the user has looked up before (see vocabLookupSet). */
     savedWords: Set<string>;
-    isRTL: boolean;
-    onTranslateSentence?: (sentence: string) => Promise<void>;
+    isRTL: boolean | null;
 }
 
 // Parse text into segments (words and spaces)
@@ -54,7 +53,6 @@ const shouldHighlight = (word: string, keywords: string[]): boolean => {
     );
 };
 
-const noop = () => {};
 
 /** How long the pointer must stay away before a caption goes back to plain text. */
 const REVERT_DELAY_MS = 1500;
@@ -64,20 +62,14 @@ const ClickableWord = memo(({
     word,
     isHighlighted,
     isSaved,
-    wordIndex,
-    isSentenceHighlighted,
-    onHoverStart,
-    onHoverEnd
+    wordIndex
 }: {
     word: string;
     isHighlighted: boolean;
     isSaved: boolean;
     wordIndex: number;
-    isSentenceHighlighted: boolean;
-    onHoverStart: (wordIndex: number) => void;
-    onHoverEnd: () => void;
 }) => {
-    const className = `clickable-word${isSentenceHighlighted ? ' sentence-highlighted' : ''}${isSaved ? ' saved-word' : ''}`;
+    const className = `clickable-word${isSaved ? ' saved-word' : ''}`;
 
     if (isHighlighted) {
         return (
@@ -85,8 +77,6 @@ const ClickableWord = memo(({
                 className={className}
                 data-word={word}
                 data-word-index={wordIndex}
-                onMouseEnter={() => onHoverStart(wordIndex)}
-                onMouseLeave={onHoverEnd}
             >
                 <b className="highlight">{word}</b>
             </span>
@@ -98,8 +88,6 @@ const ClickableWord = memo(({
             className={className}
             data-word={word}
             data-word-index={wordIndex}
-            onMouseEnter={() => onHoverStart(wordIndex)}
-            onMouseLeave={onHoverEnd}
         >
             {word}
         </span>
@@ -107,8 +95,7 @@ const ClickableWord = memo(({
 }, (prev, next) => {
     return prev.word === next.word &&
            prev.isHighlighted === next.isHighlighted &&
-           prev.isSaved === next.isSaved &&
-           prev.isSentenceHighlighted === next.isSentenceHighlighted;
+           prev.isSaved === next.isSaved;
 });
 
 ClickableWord.displayName = 'ClickableWord';
@@ -118,8 +105,7 @@ export const CaptionTextRenderer = memo(({
     domainKeyWords,
     specificWords,
     savedWords,
-    isRTL,
-    onTranslateSentence
+    isRTL
 }: CaptionTextRendererProps) => {
     // Every word as its own <span> (plus a React component each) is about half of the sidepanel's
     // DOM. Captions start as plain text and only get per-word spans once the pointer enters them,
@@ -156,9 +142,6 @@ export const CaptionTextRenderer = memo(({
             wordIndex={segment.wordIndex}
             isHighlighted={isHighlighted}
             isSaved={matchesVocab(segment.content, savedWords)}
-            isSentenceHighlighted={false}
-            onHoverStart={noop}
-            onHoverEnd={noop}
         />
     );
 

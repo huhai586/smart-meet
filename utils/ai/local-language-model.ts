@@ -50,7 +50,6 @@ declare global {
     create(options?: LanguageModelCreateOptions): Promise<LanguageModelSession>;
   }
 
-  // eslint-disable-next-line no-var
   var LanguageModel: LanguageModelConstructor | undefined;
 }
 

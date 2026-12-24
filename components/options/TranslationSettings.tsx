@@ -302,8 +302,6 @@ const TranslationSettings: React.FC = () => {
     });
   };
 
-  const currentLangDisplay = getLanguageDisplay(language);
-
   return (
     <PageShell route={OptionsRoute.TRANSLATION} subtitle={t('tab_translation_desc')}>
 

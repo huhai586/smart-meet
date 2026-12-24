@@ -12,6 +12,7 @@ declare global {
     sourceLanguage: string;
     targetLanguage: string;
     monitor?: (monitor: EventTarget) => void;
+    signal?: AbortSignal;
   }
 
   interface ChromeTranslator {
@@ -25,7 +26,8 @@ declare global {
     create(options: TranslatorCreateOptions): Promise<ChromeTranslator>;
   }
 
-  const Translator: TranslatorConstructor;
+  // `var`, so that globalThis has them and a missing one can be checked for
+  var Translator: TranslatorConstructor | undefined;
 
   interface ChromeLanguageDetector {
     detect(text: string): Promise<{ detectedLanguage: string; confidence: number }[]>;
@@ -36,7 +38,7 @@ declare global {
     create(): Promise<ChromeLanguageDetector>;
   }
 
-  const LanguageDetector: LanguageDetectorConstructor | undefined;
+  var LanguageDetector: LanguageDetectorConstructor | undefined;
 }
 
 // Cache translator instances per language pair to avoid unnecessary re-creation
@@ -70,7 +72,7 @@ export const getOrCreateTranslator = async (
  * Check if Chrome's built-in Translator API is available in this environment.
  */
 export const isLocalTranslatorSupported = (): boolean => {
-  return typeof (globalThis as any).Translator !== 'undefined';
+  return typeof globalThis.Translator !== 'undefined';
 };
 
 /**
@@ -100,7 +102,7 @@ let languageDetector: ChromeLanguageDetector | null = null;
 export const detectLanguage = async (text: string): Promise<LanguageDetection | null> => {
   try {
     if (!languageDetector) {
-      const Detector = (globalThis as any).LanguageDetector as LanguageDetectorConstructor | undefined;
+      const Detector = globalThis.LanguageDetector;
       if (!Detector || (await Detector.availability()) !== 'available') return null;
       languageDetector = await Detector.create();
     }

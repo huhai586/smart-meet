@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import type { RefObject, ChangeEvent } from 'react';
 import type { Dayjs } from 'dayjs';
+import type { InputRef } from 'antd/es/input/Input';
 import { findAndHighlightMatches, clearHighlights, scrollToMatch } from '../searchUtils';
 import { useSearchUpdate } from './useSearchUpdate';
 
@@ -13,7 +14,7 @@ export const useSearch = (containerRef: RefObject<HTMLElement>, selectedDate?: D
   const [currentMatch, setCurrentMatch] = useState(0);
   const [isSearchActive, setIsSearchActive] = useState(false);
   const [searchVisible, setSearchVisible] = useState(false);
-  const searchInputRef = useRef<any>(null);
+  const searchInputRef = useRef<InputRef>(null);
 
   // 清除搜索
   const clearSearch = useCallback(() => {
@@ -28,7 +29,7 @@ export const useSearch = (containerRef: RefObject<HTMLElement>, selectedDate?: D
     if (searchInputRef.current) {
       searchInputRef.current.focus();
     }
-  }, [containerRef]);
+  }, []);
 
   // 切换搜索框显示状态
   const toggleSearch = useCallback(() => {

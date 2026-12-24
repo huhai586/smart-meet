@@ -37,9 +37,8 @@ const RANGE_DAYS: Record<string, number> = {
 export async function runCalendarSync(): Promise<void> {
   console.log('[CalendarSync] Starting sync...');
 
-  const [autoSync, freq, range] = await Promise.all([
+  const [autoSync, range] = await Promise.all([
     getConfigValue('calendarAutoSync'),
-    getConfigValue('calendarSyncFrequency'),
     getConfigValue('calendarSyncRange'),
   ]);
 
@@ -67,8 +66,8 @@ export async function runCalendarSync(): Promise<void> {
       [SYNC_ERROR_KEY]: null,
     });
     console.log(`[CalendarSync] Synced ${events.length} events.`);
-  } catch (err: any) {
-    const msg = err?.message ?? String(err);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
     console.error('[CalendarSync] Sync failed:', msg);
     await chrome.storage.local.set({ [SYNC_ERROR_KEY]: msg });
   }

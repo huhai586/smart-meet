@@ -1,4 +1,4 @@
-import initialDataPersistence from "./message-center";
+import { initMessageCenter } from "./message-center";
 import { updateBadgeText } from "./set-badge-text";
 import { detectAndSetBrowserLanguage } from "./utils/language-utils";
 import { initLeaveCallSync } from "./sync-on-leave";
@@ -60,7 +60,7 @@ function initBackgroundService() {
     updateBadgeText();
 
     // 初始化统一消息处理中心（含数据持久化与系统消息）
-    initialDataPersistence();
+    initMessageCenter();
 
     // 初始化退出通话同步
     initLeaveCallSync();

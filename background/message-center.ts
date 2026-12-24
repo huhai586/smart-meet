@@ -1,7 +1,6 @@
 import dayjs, { Dayjs } from "dayjs";
 
 import { transcriptStore } from "~background/transcript-store";
-import { handleSyncRequest } from './sync-manager';
 import { markUnsynced } from './sync-on-tab-close';
 import { broadcastLanguageChange } from './utils/language-utils';
 import { openOptions } from '../utils/options-routes';
@@ -27,8 +26,7 @@ export type MessageData =
     | { action: 'openSidePanel' }
     | { action: 'openOptionsPage'; route: string }
     | { action: 'googleSignIn' }
-    | { action: 'languageChanged'; languageCode: string }
-    | { action: 'sync-to-google-drive';[key: string]: unknown };
+    | { action: 'languageChanged'; languageCode: string };
 
 export interface BackgroundResponse {
     success: boolean;
@@ -53,7 +51,6 @@ const HANDLED_ACTIONS = new Set<MessageData['action']>([
     'openOptionsPage',
     'googleSignIn',
     'languageChanged',
-    'sync-to-google-drive',
 ]);
 
 export class BackgroundMessageHandler {
@@ -109,11 +106,11 @@ export class BackgroundMessageHandler {
         });
     }
 
-    async handleMessage(message: MessageData, sender: chrome.runtime.MessageSender, sendResponse: (data?: unknown) => void): Promise<boolean> {
+    async handleMessage(message: MessageData, sender: chrome.runtime.MessageSender, sendResponse: (data?: unknown) => void): Promise<void> {
         console.log('background.js', 'handleMessage', message);
 
         if (!HANDLED_ACTIONS.has(message.action)) {
-            return false; // 不处理此消息，让其他监听器处理
+            return; // 不处理此消息，让其他监听器处理
         }
 
         try {
@@ -205,10 +202,6 @@ export class BackgroundMessageHandler {
                     broadcastLanguageChange(message.languageCode);
                     sendResponse({ success: true, action: '' });
                     break;
-
-                case 'sync-to-google-drive':
-                    handleSyncRequest(message, sendResponse);
-                    break;
             }
         } catch (error) {
             console.error('Error handling message:', error);
@@ -228,7 +221,6 @@ function isHandledAction(action: string | undefined): boolean {
 
 /**
  * 统一消息处理中心初始化
- * 取代原来分散的 initDataPersistence + initMessageHandlers
  */
 export function initMessageCenter() {
     console.log('初始化消息处理中心...');
@@ -245,5 +237,3 @@ export function initMessageCenter() {
     });
 }
 
-export { initMessageCenter as initDataPersistence };
-export default initMessageCenter;

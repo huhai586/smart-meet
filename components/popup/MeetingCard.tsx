@@ -9,7 +9,6 @@ import useI18n from "~/utils/i18n"
 import { getConfigValue } from "~/utils/appConfig"
 import { getLanguageByCode } from "~/utils/languages"
 import openSidePanel from "~utils/open-side-panel"
-import { OptionsRoute, openOptions } from "~/utils/options-routes"
 import { PopupMeetingStatus, usePopupMeeting, type LiveMeeting } from "~/hooks/usePopupMeeting"
 
 const GOOGLE_CALENDAR_URL = {
@@ -19,12 +18,6 @@ const GOOGLE_CALENDAR_URL = {
 
 const openCalendarWeb = (url: string) => {
   chrome.tabs.create({ url })
-  window.close()
-}
-
-/** Opens an extension page from the popup and gets the popup out of the way. */
-const openAndClose = (route: Parameters<typeof openOptions>[0]) => {
-  openOptions(route)
   window.close()
 }
 

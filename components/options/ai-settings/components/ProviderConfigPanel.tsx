@@ -17,7 +17,7 @@ import LoadingOutlined from '@ant-design/icons/es/icons/LoadingOutlined';
 import ReloadOutlined from '@ant-design/icons/es/icons/ReloadOutlined';
 import MoreOutlined from '@ant-design/icons/es/icons/MoreOutlined';
 import type { MenuProps } from 'antd';
-import { providerRegistry, type ProviderDefinition } from '~/utils/ai/provider-registry';
+import { providerRegistry } from '~/utils/ai/provider-registry';
 import ProviderIcon from '~/components/common/ProviderIcon';
 import { fetchAvailableModels, testConnection, type ModelConfig } from '~/utils/ai/model-factory';
 import type { AIServiceConfig, AIsConfig } from '~/utils/getAI';

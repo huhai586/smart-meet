@@ -120,7 +120,7 @@ interface JsonValueProps {
 const JsonValue: React.FC<JsonValueProps> = ({ value, depth, path, isLast, label, collapsed, onToggle }) => {
   const comma = isLast ? null : <ColPunct>,</ColPunct>;
   const keyNode = label !== undefined
-    ? <><ColKey>"{label}"</ColKey><ColPunct>: </ColPunct></>
+    ? <><ColKey>&quot;{label}&quot;</ColKey><ColPunct>: </ColPunct></>
     : null;
   const isOpen = !collapsed.has(path);
 
@@ -316,11 +316,6 @@ const EditError = styled.div`
 `;
 
 // ─── Sync section ──────────────────────────────────────────────────────────────
-
-const spin = keyframes`
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-`;
 
 const SyncRow = styled.div`
   display: flex;

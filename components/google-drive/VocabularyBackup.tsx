@@ -5,6 +5,7 @@ import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
 import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
 import styled from 'styled-components';
 import dayjs from 'dayjs';
+import { formatFileSize } from '~utils/file-utils';
 import type { DriveFile } from './types';
 import useI18n from '~utils/i18n';
 import useVocabDriveSync from '~hooks/useVocabDriveSync';
@@ -92,12 +93,6 @@ const DeleteButton = styled.button`
     color: #ff3b30;
   }
 `;
-
-const formatFileSize = (size?: number) => {
-  if (!size) return '';
-  const kb = Number(size) / 1024;
-  return kb < 1024 ? `${kb.toFixed(1)} KB` : `${(kb / 1024).toFixed(2)} MB`;
-};
 
 /** The vocabulary backup on Drive: its switch, and the one file it keeps there. */
 const VocabularyBackup: React.FC<VocabularyBackupProps> = ({ file, onRefresh }) => {

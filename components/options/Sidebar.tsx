@@ -45,6 +45,11 @@ const Sidebar: React.FC<SidebarProps> = ({ activeKey, devMode, onDevUnlock }) =>
     }
   }, [tapCount, tapTimer, devMode, onDevUnlock]);
 
+  const groupTitle = (group: OptionsGroup) => {
+    const title = GROUP_TITLES[group];
+    return 'key' in title ? t(title.key) : title.text;
+  };
+
   const groups = Object.values(OptionsGroup)
     .filter((group) => group !== OptionsGroup.DEVELOPER || devMode)
     .map((group) => ({ group, pages: OPTIONS_PAGES.filter((page) => page.group === group) }));
@@ -61,7 +66,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeKey, devMode, onDevUnlock }) =>
       <div className="sidebar-menu">
         {groups.map(({ group, pages }) => (
           <div key={group} className="menu-category">
-            <div className="category-title">{GROUP_TITLES[group].key ? t(GROUP_TITLES[group].key) : GROUP_TITLES[group].text}</div>
+            <div className="category-title">{groupTitle(group)}</div>
             {pages.map((page) => (
               <a
                 key={page.route}

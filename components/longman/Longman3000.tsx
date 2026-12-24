@@ -3,7 +3,6 @@ import Input from 'antd/es/input';
 import Empty from 'antd/es/empty';
 import Typography from 'antd/es/typography';
 import Button from 'antd/es/button';
-import Space from 'antd/es/space';
 import Card from 'antd/es/card';
 import Progress from 'antd/es/progress';
 import Statistic from 'antd/es/statistic';
@@ -27,7 +26,7 @@ import { getConfigValue, setConfigValue } from '~/utils/appConfig';
 import messageManager from '~utils/message-manager';
 import './Longman3000.scss';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 // 自定义单词项组件，更加轻量且紧凑
 const LongmanWordItem: React.FC<{

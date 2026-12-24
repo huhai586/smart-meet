@@ -106,3 +106,10 @@ export function createDateFileName(
  */
 export const isSameJsonSize = (data: unknown, size: number): boolean =>
   [JSON.stringify(data), JSON.stringify(data, null, 2)].some((json) => new Blob([json]).size === size);
+
+/** A size in bytes, as Drive gives it (a string), for people. */
+export const formatFileSize = (size?: string): string => {
+  const kb = Number(size ?? 0) / 1024;
+  if (!kb) return '';
+  return kb < 1024 ? `${kb.toFixed(1)} KB` : `${(kb / 1024).toFixed(2)} MB`;
+};

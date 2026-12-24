@@ -1,5 +1,3 @@
-import type gapi from 'gapi';
-
 /**
  * Google Drive 文件夹接口
  */
@@ -8,14 +6,6 @@ export interface IGoogleDriveFolder {
     name: string;
     mimeType: string;
     modifiedTime: string;
-}
-
-export interface DriveFile extends gapi.client.drive.File {
-  id: string;
-  name: string;
-  mimeType: string;
-  modifiedTime: string;
-  size?: string;
 }
 
 /**

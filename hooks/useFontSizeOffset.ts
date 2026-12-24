@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getConfigValue, setConfigValue, onConfigChanged, type AppConfigKey } from '~/utils/appConfig';
+import { getConfigValue, onConfigChanged } from '~/utils/appConfig';
 
 /**
  * Reads a numeric font-size offset from appConfig and re-syncs when

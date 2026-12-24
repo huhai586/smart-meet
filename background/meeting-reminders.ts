@@ -156,10 +156,12 @@ export async function sendTestNotification(): Promise<void> {
   await loadTranslations(lang);
   const testTitle = getTranslation('notif_test_title', lang);
 
+  const start = new Date(Date.now() + (minutesBefore as number) * 60 * 1000).toISOString();
   const fakeEvent: CalendarEvent = {
     id: 'test-event',
     summary: testTitle,
-    start: { dateTime: new Date(Date.now() + (minutesBefore as number) * 60 * 1000).toISOString() },
+    start: { dateTime: start },
+    end: { dateTime: start },
     hangoutLink: 'https://meet.google.com/niz-frpv-jry?authuser=0',
   };
 

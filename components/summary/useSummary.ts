@@ -21,7 +21,7 @@ import {
   releaseLocalModel,
 } from '~utils/ai/local-language-model';
 
-/** `onSuccess` runs each time an answer comes back without an error. */
+/** `onSuccess` runs each time an answer comes back without an error; it must be stable (useCallback). */
 export const useSummary = (onSuccess?: () => void) => {
   const { t } = useI18n();
   const [requesting, setRequesting] = useState(false);
@@ -93,7 +93,7 @@ export const useSummary = (onSuccess?: () => void) => {
           setCardData(newCardData);
         });
     });
-  }, [cardData, messageApi, t, selectedDate]);
+  }, [cardData, messageApi, onSuccess, t, selectedDate]);
 
   // 添加新问题
   const askBuiltInModel = (question: string) => {

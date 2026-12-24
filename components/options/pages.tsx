@@ -68,7 +68,7 @@ export const OPTIONS_PAGES: OptionsPage[] = [
 ];
 
 /** Sidebar group titles: a translation key, or plain text for the developer group. */
-export const GROUP_TITLES: Record<OptionsGroup, { key?: string; text?: string }> = {
+export const GROUP_TITLES: Record<OptionsGroup, { key: string } | { text: string }> = {
   [OptionsGroup.SETTINGS]: { key: 'sidebar_category_general' },
   [OptionsGroup.CONTENT]: { key: 'sidebar_category_content' },
   [OptionsGroup.INTEGRATIONS]: { key: 'sidebar_category_integration' },

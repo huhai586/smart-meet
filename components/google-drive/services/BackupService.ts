@@ -4,9 +4,8 @@ import { GoogleDriveService } from "~utils/google-drive";
 import { transcriptReader } from "~shared/transcripts/transcript-reader";
 import type { Transcript } from "~shared/transcripts/types";
 import type { SyncSummary, RestoreResult, ConflictData } from '../types';
-import type { IGoogleDriveFileContent, IGoogleDriveService } from "~utils/types/google-drive.types"
+import type { IGoogleDriveFile, IGoogleDriveFileContent, IGoogleDriveService } from "~utils/types/google-drive.types"
 import { createJsonFile, isSameJsonSize } from '../../../utils/file-utils';
-import type gapi from 'gapi';
 import { sendBackgroundMessage } from '~background/message-center';
 
 /**
@@ -36,7 +35,7 @@ export class BackupService {
   /**
    * 获取备份文件列表
    */
-  private async listBackupFiles(): Promise<gapi.client.drive.File[]> {
+  private async listBackupFiles(): Promise<IGoogleDriveFile[]> {
     try {
       return await this.driveService.listBackupFiles();
     } catch (error) {
@@ -187,7 +186,7 @@ export class BackupService {
   /**
    * 恢复所有文件的记录
    */
-  async restoreAllFiles(files: gapi.client.drive.File[]): Promise<{ restoredCount: number, failedFiles: string[] }> {
+  async restoreAllFiles(files: IGoogleDriveFile[]): Promise<{ restoredCount: number, failedFiles: string[] }> {
     let restoredCount = 0;
     const failedFiles: string[] = [];
 
@@ -262,7 +261,7 @@ export class BackupService {
     const existingFiles = await this.listBackupFiles();
     console.log('Google Drive中的文件:', existingFiles);
 
-    const existingFilesMap = new Map<string, gapi.client.drive.File>();
+    const existingFilesMap = new Map<string, IGoogleDriveFile>();
     existingFiles.forEach(file => {
       if (file.name) {
         existingFilesMap.set(file.name, file);

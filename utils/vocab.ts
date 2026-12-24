@@ -132,13 +132,6 @@ export const clearVocab = (): Promise<void> =>
     await dropRecords([], await readRecords());
   });
 
-/** The log and the deletions, as they are kept on Drive. */
-export const getVocabSnapshot = (): Promise<VocabSnapshot> =>
-  serialized(async () => {
-    await migrateLegacy();
-    return { version: 1, records: await readRecords(), deleted: await readDeleted() };
-  });
-
 /**
  * Merges what is on Drive into the local log and returns the result. Everything runs in the write queue, so a
  * lookup made while a sync is in flight is not lost.

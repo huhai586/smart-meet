@@ -8,8 +8,6 @@ const tablerIcon = (paths: string[]): React.FC<{ className?: string }> => {
     const Svg: React.FC<CustomIconComponentProps> = (props) => (
         <svg
             viewBox="0 0 24 24"
-            width="1em"
-            height="1em"
             {...props}
             fill="none"
             stroke="currentColor"
@@ -20,7 +18,8 @@ const tablerIcon = (paths: string[]): React.FC<{ className?: string }> => {
             {paths.map((d) => <path key={d} d={d} />)}
         </svg>
     );
-    return (props) => <Icon component={Svg} {...props} />;
+    const TabIcon: React.FC<{ className?: string }> = (props) => <Icon component={Svg} {...props} />;
+    return TabIcon;
 };
 
 export const CaptionsTabIcon = tablerIcon([

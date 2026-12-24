@@ -13,6 +13,7 @@ import EllipsisOutlined from '@ant-design/icons/es/icons/EllipsisOutlined';
 import FileTextOutlined from '@ant-design/icons/es/icons/FileTextOutlined';
 import styled from 'styled-components';
 import dayjs from 'dayjs';
+import { formatFileSize } from '~utils/file-utils';
 import type { DriveFile } from './types';
 import ChatRecordsModal from './ChatRecordsModal';
 import useI18n from '~utils/i18n';
@@ -125,12 +126,6 @@ const SpinWrapper = styled.div`
 const getDateFromFilename = (filename: string) => {
   const match = filename.match(/(\d{4}-\d{2}-\d{2})\.json/);
   return match ? match[1] : filename.replace('.json', '');
-};
-
-const formatFileSize = (size?: number) => {
-  if (!size) return '';
-  const kb = size / 1024;
-  return kb < 1024 ? `${kb.toFixed(1)} KB` : `${(kb / 1024).toFixed(2)} MB`;
 };
 
 /* ── Component ── */

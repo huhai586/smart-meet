@@ -87,15 +87,6 @@ const RowSubtitle = styled.div`
   line-height: 1.4;
 `;
 
-const RowValue = styled.div`
-  font-size: 15px;
-  color: #8E8E93;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-`;
-
 const SectionFooter = styled.p`
   font-size: 12px;
   color: #8E8E93;
@@ -117,9 +108,6 @@ interface CaptionButtonsVisibility {
   polish: boolean;
   analysis: boolean;
 }
-
-const SIDEPANEL_STORAGE_KEY = 'sidepanelVisibility';
-const BUTTONS_STORAGE_KEY = 'captionButtonsVisibility';
 
 /* ── Component ── */
 

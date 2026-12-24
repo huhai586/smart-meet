@@ -40,9 +40,9 @@ const scrollToBottom = (lastItem: HTMLDivElement) => {
 };
 
 function useAutoScroll(
-    scrollAreaElement: HTMLDivElement,
-    listElement: HTMLDivElement,
-    lastItemElement: HTMLDivElement,
+    scrollAreaElement: HTMLDivElement | null,
+    listElement: HTMLDivElement | null,
+    lastItemElement: HTMLDivElement | null,
     filteredData: Transcript[]
 ) {
     const [autoScroll, setAutoScrollState] = useState(true);
@@ -56,7 +56,7 @@ function useAutoScroll(
     // Disable auto scroll when user clicks action buttons
     const disableAutoScroll = useCallback(() => {
       setAutoScroll(false)
-    }, []);
+    }, [setAutoScroll]);
 
     // Scrolling up pauses auto scroll. The list's own auto scrolling only ever moves down, but layout
     // changes (translations expanding, placeholders resizing) can nudge scrollTop up as well, so an

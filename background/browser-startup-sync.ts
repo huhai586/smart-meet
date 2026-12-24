@@ -3,6 +3,7 @@ import { GoogleDriveService } from "~utils/google-drive";
 import { transcriptStore } from "~background/transcript-store";
 import { messageCenter } from "./message-center";
 import type { Transcript } from "~shared/transcripts/types";
+import type { IGoogleDriveFile } from "~utils/types/google-drive.types";
 import { getConfigValue } from "~utils/appConfig";
 
 /**
@@ -90,7 +91,7 @@ export class BrowserStartupSyncService {
     private async syncDateIfNeeded(
         date: string,
         localDays: string[],
-        driveFiles: any[]
+        driveFiles: IGoogleDriveFile[]
     ): Promise<void> {
         try {
             // 1. 检查本地是否已有该日期的数据

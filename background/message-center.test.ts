@@ -14,12 +14,10 @@ const dependencies = vi.hoisted(() => ({
     deleteDay: vi.fn(),
     clear: vi.fn(),
   },
-  handleSyncRequest: vi.fn(),
   broadcastLanguageChange: vi.fn(),
   markUnsynced: vi.fn(),
 }));
 
-vi.mock('./sync-manager', () => ({ handleSyncRequest: dependencies.handleSyncRequest }));
 vi.mock('./sync-on-tab-close', () => ({ markUnsynced: dependencies.markUnsynced }));
 vi.mock('./utils/language-utils', () => ({ broadcastLanguageChange: dependencies.broadcastLanguageChange }));
 
@@ -36,7 +34,6 @@ beforeEach(() => {
   vi.useFakeTimers();
   Object.values(dependencies.storage).forEach((mock) => mock.mockReset());
   dependencies.storage.getDays.mockResolvedValue(['2026-09-01']);
-  dependencies.handleSyncRequest.mockReset();
   dependencies.broadcastLanguageChange.mockReset();
 
   sendMessage = vi.fn();
@@ -56,11 +53,13 @@ const dayOf = (method: ReturnType<typeof vi.fn>) => dayjs(method.mock.calls[0][0
 
 describe('BackgroundMessageHandler', () => {
   it('ignores messages outside the handler contract', async () => {
-    await expect(handler().handleMessage(
+    const respond = vi.fn();
+    await handler().handleMessage(
       { action: 'unknown' } as unknown as Parameters<BackgroundMessageHandler['handleMessage']>[0],
       {},
-      vi.fn(),
-    )).resolves.toBe(false);
+      respond,
+    );
+    expect(respond).not.toHaveBeenCalled();
   });
 
   it('clears storage and notifies transcript and calendar consumers', async () => {
@@ -127,16 +126,11 @@ describe('BackgroundMessageHandler', () => {
     expect(dependencies.storage.replaceAll).not.toHaveBeenCalled();
   });
 
-  it('delegates language and drive-sync messages to their dedicated services', async () => {
+  it('broadcasts a changed language', async () => {
     const respond = vi.fn();
     await handler().handleMessage({ action: 'languageChanged', languageCode: 'ja' }, {}, respond);
-    await handler().handleMessage({ action: 'sync-to-google-drive', date: '2026-09-01' }, {}, respond);
 
     expect(dependencies.broadcastLanguageChange).toHaveBeenCalledWith('ja');
-    expect(dependencies.handleSyncRequest).toHaveBeenCalledWith(
-      { action: 'sync-to-google-drive', date: '2026-09-01' },
-      respond,
-    );
   });
 
   it('turns storage failures into a safe response', async () => {

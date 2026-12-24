@@ -32,34 +32,29 @@ const ChatRecordsModal: React.FC<ChatRecordsModalProps> = ({
 
   // Load chat records when modal opens
   useEffect(() => {
-    if (visible && file) {
-      loadChatRecords();
-    }
-  }, [visible, file]);
+    if (!visible || !file) return;
+    const loadChatRecords = async () => {
+      setLoading(true);
+      try {
+        const content = await GoogleDriveService.getInstance().downloadFile(file.id);
 
-  const loadChatRecords = async () => {
-    setLoading(true);
-    try {
-      const driveService = GoogleDriveService.getInstance();
-      const content = await driveService.downloadFile(file.id);
-      
-      // content should be an array of Transcript objects
-      if (Array.isArray(content)) {
-        // Sort by timestamp
-        const sortedRecords = content.sort((a, b) => a.timestamp - b.timestamp);
-        setRecords(sortedRecords);
-      } else {
-        console.error('Invalid file format:', content);
+        // content should be an array of Transcript objects
+        if (Array.isArray(content)) {
+          setRecords(content.sort((a, b) => a.timestamp - b.timestamp));
+        } else {
+          console.error('Invalid file format');
+          setRecords([]);
+        }
+      } catch (error) {
+        console.error('Failed to load chat records:', error);
+        message.error('Failed to download file from Google Drive');
         setRecords([]);
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.error('Failed to load chat records:', error);
-      message.error('Failed to download file from Google Drive');
-      setRecords([]);
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+    void loadChatRecords();
+  }, [visible, file]);
 
   // Format timestamp
   const formatTime = (timestamp: number) => {

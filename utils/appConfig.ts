@@ -237,7 +237,7 @@ function readRaw(): Promise<Partial<AppConfigData>> {
   if (cacheLoading) return cacheLoading;
 
   const versionAtStart = cacheVersion;
-  const loading: Promise<Partial<AppConfigData>> = new Promise((resolve) => {
+  const loading: Promise<Partial<AppConfigData>> = new Promise<Partial<AppConfigData>>((resolve) => {
     chrome.storage.sync.get([STORAGE_KEY], (result) => {
       const stored = (result[STORAGE_KEY] as Partial<AppConfigData>) ?? {};
       if (cacheVersion === versionAtStart) cache = stored;

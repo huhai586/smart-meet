@@ -38,8 +38,7 @@ export const useBackupFolder = () => {
         const all = await driveService.listBackupFiles();
         const files = all.filter((file) => file.name !== VOCAB_DRIVE_FILE_NAME);
         setBackupFiles(files);
-        const vocab = all.find((file) => file.name === VOCAB_DRIVE_FILE_NAME);
-        setVocabFile(vocab && { ...vocab, size: vocab.size ? Number(vocab.size) : undefined });
+        setVocabFile(all.find((file) => file.name === VOCAB_DRIVE_FILE_NAME));
         console.log(`Loaded ${files.length} backup files`);
       }
     } catch (error) {

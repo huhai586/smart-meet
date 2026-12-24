@@ -1,11 +1,7 @@
+import type { IGoogleDriveFile } from '~utils/types/google-drive.types';
 
-export interface DriveFile {
-  id: string;
-  name: string;
-  modifiedTime: string;
-  size?: number;
-  mimeType?: string;
-}
+/** A backup as Drive lists it; `size` is a string of bytes there. */
+export type DriveFile = IGoogleDriveFile;
 
 export interface DriveFolder {
   id: string;

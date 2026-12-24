@@ -189,8 +189,8 @@ export function useGoogleCalendar(): UseGoogleCalendarReturn {
       setEvents(fetched);
       setLastSync(now);
       setSyncStatus('success');
-    } catch (err: any) {
-      const errMsg = err?.message ?? String(err);
+    } catch (err) {
+      const errMsg = err instanceof Error ? err.message : String(err);
       console.error('[CalendarSync] Manual sync failed:', errMsg);
       await chrome.storage.local.set({ calendarSyncError: errMsg });
       setSyncError(errMsg);

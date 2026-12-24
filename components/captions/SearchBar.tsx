@@ -5,7 +5,7 @@ import SearchOutlined from '@ant-design/icons/es/icons/SearchOutlined';
 import UpOutlined from '@ant-design/icons/es/icons/UpOutlined';
 import DownOutlined from '@ant-design/icons/es/icons/DownOutlined';
 import CloseOutlined from '@ant-design/icons/es/icons/CloseOutlined';
-import { InputRef } from "antd/es/input/Input";
+import type { InputRef } from "antd/es/input/Input";
 
 interface SearchBarProps {
   searchText: string;

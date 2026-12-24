@@ -184,7 +184,7 @@ const SidePanel = () => {
                 Tabs: {
                     horizontalItemGutter: 20,
                     horizontalItemPadding: '14px 0',
-                    horizontalMargin: 0,
+                    horizontalMargin: '0',
                     titleFontSize: 13.5,
                     itemColor: 'var(--opt-text-secondary)',
                     itemHoverColor: 'var(--opt-text-tertiary)',

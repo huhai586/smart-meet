@@ -1,7 +1,7 @@
 import { GoogleDriveService } from "~utils/google-drive";
 import { createJsonFile } from "~utils/file-utils";
 import { getConfigValue } from "~utils/appConfig";
-import { getVocabSnapshot, mergeRemoteVocab } from "~utils/vocab";
+import { mergeRemoteVocab } from "~utils/vocab";
 import { VOCAB_DRIVE_FILE_NAME } from "~utils/vocab-sync";
 
 /** Message actions for the vocabulary backup. */
