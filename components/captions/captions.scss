@@ -248,7 +248,16 @@
 
       &:hover {
         background: #F9FAFB;
+      }
 
+      &:focus-visible {
+        outline: 2px solid #1a73e8;
+        outline-offset: -2px;
+      }
+
+      &:hover,
+      &:focus-visible,
+      &:has(:focus-visible) {
         .caption-tools {
           opacity: 1;
           pointer-events: auto;
@@ -275,7 +284,7 @@
         min-width: 0;
       }
 
-      // Default hidden — shown on .caption-container:hover
+      // Default hidden — shown while the row is hovered or has keyboard focus
       .caption-tools {
         opacity: 0;
         pointer-events: none;
@@ -310,6 +319,7 @@
           gap: 3px;
           align-items: center;
           overflow: hidden;
+          min-height: 28px; // the buttons' height, so the row does not grow when they appear
           
           button {
             padding: 0;

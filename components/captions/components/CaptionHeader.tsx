@@ -4,6 +4,8 @@ import { Actions } from '~components/captions/types';
 
 interface CaptionHeaderProps {
     activeSpeaker: string;
+    /** The pointer or the keyboard focus is in the row: show its buttons. */
+    active: boolean;
     onTranslate: () => void;
     onAskAI: (action: Actions) => void;
     isTranslating: boolean;
@@ -11,6 +13,7 @@ interface CaptionHeaderProps {
 
 const CaptionHeader: React.FC<CaptionHeaderProps> = ({
     activeSpeaker,
+    active,
     onTranslate,
     onAskAI,
     isTranslating
@@ -21,6 +24,7 @@ const CaptionHeader: React.FC<CaptionHeaderProps> = ({
                 {activeSpeaker}
             </div>
             <CaptionActionButtons
+                active={active}
                 onTranslate={onTranslate}
                 onAskAI={onAskAI}
                 isTranslating={isTranslating}

@@ -8,6 +8,8 @@ import useI18n from '../../../utils/i18n';
 import { getConfigValue, onConfigChanged } from '~utils/appConfig';
 
 interface CaptionActionButtonsProps {
+    /** Whether the row is in use. Otherwise there are no buttons: thousands of rows with three each take most of the page's memory. */
+    active: boolean;
     onTranslate: () => void;
     onAskAI: (action: Actions) => void;
     isTranslating: boolean;
@@ -20,6 +22,7 @@ interface CaptionButtonsVisibility {
 }
 
 const CaptionActionButtons: React.FC<CaptionActionButtonsProps> = ({
+    active,
     onTranslate,
     onAskAI,
     isTranslating
@@ -59,7 +62,7 @@ const CaptionActionButtons: React.FC<CaptionActionButtonsProps> = ({
 
     return (
         <div className="caption-tools">
-            {buttonsVisibility.translate && (
+            {active && buttonsVisibility.translate && (
                 <Button
                     size={'small'}
                     icon={<TranslationOutlined />}
@@ -70,7 +73,7 @@ const CaptionActionButtons: React.FC<CaptionActionButtonsProps> = ({
                 </Button>
             )}
 
-            {buttonsVisibility.polish && (
+            {active && buttonsVisibility.polish && (
                 <Button
                     size={'small'}
                     icon={<CheckCircleOutlined />}
@@ -80,7 +83,7 @@ const CaptionActionButtons: React.FC<CaptionActionButtonsProps> = ({
                 </Button>
             )}
 
-            {buttonsVisibility.analysis && (
+            {active && buttonsVisibility.analysis && (
                 <Button
                     size={'small'}
                     icon={<CodeOutlined />}

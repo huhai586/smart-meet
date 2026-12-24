@@ -22,6 +22,8 @@ type CaptionProps = {
 const Caption = memo((props: CaptionProps) => {
     const { data, disableAutoScroll, color } = props;
     const [isTranslating, setIsTranslating] = useState(false);
+    const [isHovered, setIsHovered] = useState(false);
+    const [isFocused, setIsFocused] = useState(false);
     const captionRef = useRef<HTMLDivElement>(null);
     
     // Custom hooks
@@ -112,8 +114,21 @@ const Caption = memo((props: CaptionProps) => {
         }
     }, [disableAutoScroll]);
 
+    const onBlur = (event: React.FocusEvent) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
+    };
+
     return (
-        <div className={'caption-container'} ref={captionRef}>
+        <div
+            className={'caption-container'}
+            ref={captionRef}
+            role="group"
+            tabIndex={0} // its buttons only exist while it is in use, so the keyboard has to reach the row first
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={onBlur}
+        >
             <div
                 className="caption-avatar"
                 style={{ background: color }}
@@ -125,6 +140,7 @@ const Caption = memo((props: CaptionProps) => {
                     <div className={'caption-text-container'}>
                         <CaptionHeader
                             activeSpeaker={data.activeSpeaker}
+                            active={isHovered || isFocused}
                             onTranslate={handleTranslate}
                             onAskAI={onAskAI}
                             isTranslating={isTranslating}
