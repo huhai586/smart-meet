@@ -96,7 +96,7 @@ export const vocabLookupSet = (entries: Pick<VocabEntry, 'word'>[]): Set<string>
 
 /** True when the caption word is a saved word, in the same form or a common inflection of it. */
 export const matchesVocab = (word: string, lookupSet: Set<string>): boolean =>
-  wordCandidates(word).some((candidate) => lookupSet.has(candidate));
+  lookupSet.size > 0 && wordCandidates(word).some((candidate) => lookupSet.has(candidate));
 
 const trimEdges = (word: string) => word.replace(EDGE_NON_WORD, '');
 

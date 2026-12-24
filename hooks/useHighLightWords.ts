@@ -7,13 +7,13 @@ const useHighLightWords = () => {
     const [specificWords, setSpecificWords] = useState([]);
 
     useEffect(() => {
-        // 初始加载数据
+        // 初始加载数据；没有配置时保留原来的空数组，避免整个字幕列表白白重渲染一次
         getSpecificTags().then((res: string[]) => {
-            setSpecificWords(res);
+            if (res.length > 0) setSpecificWords(res);
         });
         
         getDomainTags().then((res: string[]) => {
-            setDomainKeyWords((prev) => [...new Set(prev.concat(res))]);
+            if (res.length > 0) setDomainKeyWords((prev) => [...new Set(prev.concat(res))]);
         });
 
         // 监听 appConfig 变化

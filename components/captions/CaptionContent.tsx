@@ -6,6 +6,8 @@ import CaptionList from './captionList';
 import type { Dayjs } from 'dayjs';
 import type { Transcript } from '../../hooks/useTranscripts';
 import useAutoScroll from "~hooks/useScroll"
+import useHighLightWords from '~hooks/useHighLightWords';
+import { useVocabLookupSet } from '~hooks/useVocab';
 import { useI18n } from '../../utils/i18n';
 import { useCaptionIntrinsicHeight } from './hooks/useCaptionIntrinsicHeight';
 import '../../styles/empty-states.scss';
@@ -34,6 +36,9 @@ const CaptionContent: React.FC<CaptionContentProps> = ({
   const lastItemInContainer = useRef<HTMLDivElement>(null);
   const { disableAutoScroll, resumeAutoScroll, showJumpToLatest } = useAutoScroll(containerRef.current, listRef.current, lastItemInContainer.current, filteredData);
 
+  const [domainKeyWords, specificWords] = useHighLightWords();
+  const savedWords = useVocabLookupSet();
+
   useEffect(() => {
     if (pauseAutoScroll) disableAutoScroll();
   }, [pauseAutoScroll, disableAutoScroll]);
@@ -45,7 +50,14 @@ const CaptionContent: React.FC<CaptionContentProps> = ({
   // 使用useMemo包装CaptionList的渲染，减少重新渲染次数
   const memoizedCaptionList = useMemo(() => {
     return filteredData.length > 0 ? (
-      <CaptionList listData={filteredData} disableAutoScroll={disableAutoScroll} speakerColorMap={speakerColorMap} />
+      <CaptionList
+        listData={filteredData}
+        disableAutoScroll={disableAutoScroll}
+        speakerColorMap={speakerColorMap}
+        domainKeyWords={domainKeyWords}
+        specificWords={specificWords}
+        savedWords={savedWords}
+      />
     ) : (
       <Empty 
         image={<EmptyIllustration kind={EmptyKind.CAPTIONS} />}
@@ -56,7 +68,7 @@ const CaptionContent: React.FC<CaptionContentProps> = ({
         }
       />
     );
-  }, [filteredData, selectedDate, disableAutoScroll, speakerColorMap, t]);
+  }, [filteredData, selectedDate, disableAutoScroll, speakerColorMap, domainKeyWords, specificWords, savedWords, t]);
 
   return (
     <>

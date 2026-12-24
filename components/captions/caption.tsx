@@ -1,11 +1,9 @@
 import React, { useEffect, useState, memo, useRef, useCallback } from "react";
 import type { Transcript } from "../../hooks/useTranscripts";
-import useHighLightWords from "../../hooks/useHighLightWords";
 import { useAutoTranslateContent } from "../../hooks/useAutoTranslateContent";
 import { useTranslation, useAIInteraction, useLanguageDetection } from "./hooks";
 import { CaptionHeader, AutoTranslationSection, CaptionTimestamp, AIAnswerSection } from "./components";
 import { CaptionTextRenderer } from "./components/CaptionTextRenderer";
-import { useVocabLookupSet } from "../../hooks/useVocab";
 import { Actions } from "~components/captions/types";
 import { scrollElementIntoView } from "~components/captions/utils/scrollUtils"
 import { getWordAtPoint } from "~components/captions/utils/wordAtPoint";
@@ -16,19 +14,21 @@ type CaptionProps = {
     data: Transcript;
     disableAutoScroll: () => void;
     color: string;
+    /** Read once for the whole list: a row that loaded them itself would be drawn again once they arrive. */
+    domainKeyWords: string[];
+    specificWords: string[];
+    savedWords: Set<string>;
 };
 
 // Main component extracted to external to avoid recreating internal functions on each re-render
 const Caption = memo((props: CaptionProps) => {
-    const { data, disableAutoScroll, color } = props;
+    const { data, disableAutoScroll, color, domainKeyWords, specificWords, savedWords } = props;
     const [isTranslating, setIsTranslating] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
     const captionRef = useRef<HTMLDivElement>(null);
     
     // Custom hooks
-    const [domainKeyWords, specificWords] = useHighLightWords();
-    const savedWords = useVocabLookupSet();
     const { autoTranslatedContent, cleanup } = useAutoTranslateContent(data.talkContent, data.timestamp);
     
     // Translation functionality
@@ -178,7 +178,10 @@ const Caption = memo((props: CaptionProps) => {
     const propsEqual =
         prevProps.data.session === nextProps.data.session &&
         prevProps.data.timestamp === nextProps.data.timestamp &&
-        prevProps.data.talkContent === nextProps.data.talkContent;
+        prevProps.data.talkContent === nextProps.data.talkContent &&
+        prevProps.domainKeyWords === nextProps.domainKeyWords &&
+        prevProps.specificWords === nextProps.specificWords &&
+        prevProps.savedWords === nextProps.savedWords;
 
     return propsEqual;
 });
