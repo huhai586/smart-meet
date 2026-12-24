@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getCaptionsContainer } from '~node_modules/google-meeting-captions-resolver';
+import { getCaptionsContainer } from '~utils/meet-captions/container';
 import { getCurrentTranslationProvider } from '~hooks/useTranslationProvider';
 import { LocalModelMissingError, cleanWord, requestTranslation } from '~utils/translation-client';
 import { CAPTION_WORD_POPOVER_ID, wordAtPoint, type WordHit } from '~utils/word-lookup';

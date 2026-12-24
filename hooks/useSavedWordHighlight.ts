@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getCaptionsContainer } from '~node_modules/google-meeting-captions-resolver';
+import { getCaptionsContainer } from '~utils/meet-captions/container';
 import { useVocabLookupSet } from '~hooks/useVocab';
 import { matchesVocab } from '~utils/vocab-core';
 import { wordRangesIn } from '~utils/word-lookup';

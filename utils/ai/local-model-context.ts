@@ -1,4 +1,4 @@
-import type { Captions } from '~node_modules/google-meeting-captions-resolver';
+import type { Captions } from '~shared/transcripts/types';
 
 /**
  * What Chrome's built-in model reads of a meeting: one caption per line, "speaker: words". Far fewer

@@ -15,7 +15,7 @@ import LeftOutlined from '@ant-design/icons/es/icons/LeftOutlined';
 import RightOutlined from '@ant-design/icons/es/icons/RightOutlined';
 import dayjs, { Dayjs } from 'dayjs';
 import { transcriptReader } from "~shared/transcripts/transcript-reader";
-import type { Captions } from "google-meeting-captions-resolver";
+import type { Captions } from "~shared/transcripts/types";
 import type { CalendarMode } from 'antd/es/calendar/generateCalendar';
 
 const { Title, Text } = Typography;

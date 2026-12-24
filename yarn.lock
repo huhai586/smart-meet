@@ -6921,13 +6921,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"google-meeting-captions-resolver@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "google-meeting-captions-resolver@npm:2.0.0"
-  checksum: 10c0/9d6ab670989636dac8d4cc0265cdc74bf39fe25d1bc38f23ca361647098ec643bee494027b19a3f948486b8878933d6ac674a9716c561f12569b9dc814cf5c38
-  languageName: node
-  linkType: hard
-
 "gopd@npm:^1.0.1, gopd@npm:^1.2.0":
   version: 1.2.0
   resolution: "gopd@npm:1.2.0"
@@ -11380,7 +11373,6 @@ __metadata:
     eslint-plugin-unused-imports: "npm:^4.1.4"
     fake-indexeddb: "npm:^6.2.5"
     globals: "npm:^16.3.0"
-    google-meeting-captions-resolver: "npm:^2.0.0"
     happy-dom: "npm:^21.0.4"
     microsoft-translate-api: "npm:^1.1.0"
     openai: "npm:^4.98.0"

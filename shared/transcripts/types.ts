@@ -1,5 +1,11 @@
-import type { Captions } from '~node_modules/google-meeting-captions-resolver';
 import type { Dayjs } from 'dayjs';
+
+/** A caption line as read from Meet. */
+export interface Captions {
+  session: string;
+  activeSpeaker: string;
+  talkContent: string;
+}
 
 /** One caption line. `session` identifies the line, `timestamp` is when it was last updated. */
 export type Transcript = Captions & { timestamp: number; meetingName: string };

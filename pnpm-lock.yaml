@@ -32,9 +32,6 @@ importers:
       dayjs:
         specifier: ^1.11.13
         version: 1.11.13
-      google-meeting-captions-resolver:
-        specifier: ^2.0.0
-        version: 2.0.0
       microsoft-translate-api:
         specifier: ^1.1.0
         version: 1.1.0
@@ -2999,9 +2996,6 @@ packages:
   globby@11.1.0:
     resolution: {integrity: sha512-jhIXaOzy1sb8IyocaruWSn1TjmnBVs8Ayhcy83rmxNJ8q2uWKCAj3CnJY+KpGSXCueAPc0i05kVvVKtP1t9S3g==}
     engines: {node: '>=10'}
-
-  google-meeting-captions-resolver@2.0.0:
-    resolution: {integrity: sha512-QRRR5dpTlCtU8q3BFUo+tROpBEtE6pn9BesjGSAcPIcUwnqd+OD2uvrtxLOzxWyzej2BmQoh2Q7Gmm+xLYzAug==}
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -8517,8 +8511,6 @@ snapshots:
       ignore: 5.2.4
       merge2: 1.4.1
       slash: 3.0.0
-
-  google-meeting-captions-resolver@2.0.0: {}
 
   gopd@1.2.0: {}
 

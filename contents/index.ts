@@ -1,20 +1,24 @@
-import getCaptions, { stopCaptionsFetching } from 'google-meeting-captions-resolver';
 import type { PlasmoCSConfig } from "plasmo"
-import type { Captions } from "~node_modules/google-meeting-captions-resolver";
+import type { Captions, Transcript } from '~shared/transcripts/types';
+import { startCapture, stopCapture } from '~utils/meet-captions/capture';
+import { createLineSender } from '~utils/meet-captions/line-sender';
 import getIsExtensionDisabled from '../utils/get-is-extension-disabled';
 import { onConfigChanged } from '../utils/appConfig';
 
 let isExtensionEnabled = true;
 
+const lines = createLineSender<Transcript>((data) => {
+    chrome.runtime.sendMessage({ data, action: 'addOrUpdateRecords' });
+});
 
 const addOrUpdateRecords = (incomingData: Captions) => {
-    if (!isExtensionEnabled) { return }
-    // 从content script发送消息
-    console.log('context.js', 'addOrUpdateRecords', incomingData)
-    chrome.runtime.sendMessage({
-        data: { ...incomingData, timestamp: new Date().getTime(), meetingName: document.title },
-        action: 'addOrUpdateRecords'
-    });
+    lines.push({ ...incomingData, timestamp: Date.now(), meetingName: document.title });
+};
+
+/** 停止采集，并立刻发送还没发出的字幕 */
+const stop = () => {
+    stopCapture();
+    lines.flush();
 };
 
 /**
@@ -26,6 +30,7 @@ const setupLeaveCallListener = () => {
 
     // 使用事件委托监听所有点击事件
     document.addEventListener('click', (event) => {
+        if (!isExtensionEnabled) return;
         const target = event.target as Element;
 
         // 使用 closest 查找最近的按钮元素
@@ -47,7 +52,7 @@ const setupLeaveCallListener = () => {
                 console.log('检测到退出通话按钮被点击');
 
                 // 停止字幕捕获
-                stopCaptionsFetching();
+                stop();
 
                 // 延迟一小段时间再同步，确保最后的记录已保存
                 setTimeout(() => {
@@ -68,18 +73,11 @@ const setupLeaveCallListener = () => {
     console.log('退出通话按钮监听器已设置（使用事件委托）');
 };
 
-const start = () => {
+/** @param skipExisting - 不记录当前已在屏幕上的字幕 */
+const start = (skipExisting = false) => {
     getIsExtensionDisabled().then((disabled: boolean) => {
         isExtensionEnabled = !disabled;
-        if (!disabled) {
-            getCaptions((v) => {
-                console.log('captions', v);
-                addOrUpdateRecords(v);
-            });
-
-            // 设置退出通话监听器
-            setupLeaveCallListener();
-        }
+        if (!disabled) startCapture(addOrUpdateRecords, { skipExisting });
     });
 }
 
@@ -96,15 +94,17 @@ onConfigChanged((changes) => {
     const disabled = !!(changes.isExtensionDisabled as { value: boolean } | undefined)?.value;
     if (disabled) {
         isExtensionEnabled = false;
-        stopCaptionsFetching();
+        stop();
         console.log('content.ts', 'extension disabled via options');
     } else {
-        isExtensionEnabled = true;
-        start();
+        // What is on screen was said while the extension was off
+        start(true);
         console.log('content.ts', 'extension enabled via options');
     }
 });
 
+setupLeaveCallListener();
+window.addEventListener('pagehide', lines.flush);
 start();
 
 export const config: PlasmoCSConfig = {
