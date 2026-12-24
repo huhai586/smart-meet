@@ -41,7 +41,6 @@ export class GoogleDriveService implements IGoogleDriveService {
 
         try {
             const token = await this.getAuthToken(interactive);
-            console.log('Got auth token:', token ? `${token.substring(0, 5)}...` : 'null');
 
             if (token) {
                 this.accessToken = token;
@@ -179,7 +178,7 @@ export class GoogleDriveService implements IGoogleDriveService {
             }
 
             const response = await fetch(
-                `https://www.googleapis.com/drive/v3/files?q='${folder.id}' in parents and trashed=false&fields=files(id,name,mimeType,modifiedTime,size)`,
+                `https://www.googleapis.com/drive/v3/files?q='${folder.id}' in parents and trashed=false&fields=files(id,name,mimeType,modifiedTime,size)&pageSize=1000`,
                 {
                     headers: {
                         'Authorization': `Bearer ${this.accessToken}`

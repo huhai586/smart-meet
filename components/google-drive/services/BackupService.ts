@@ -5,7 +5,7 @@ import { transcriptReader } from "~shared/transcripts/transcript-reader";
 import type { Transcript } from "~shared/transcripts/types";
 import type { SyncSummary, RestoreResult, ConflictData } from '../types';
 import type { IGoogleDriveFileContent, IGoogleDriveService } from "~utils/types/google-drive.types"
-import { createJsonFile } from '../../../utils/file-utils';
+import { createJsonFile, isSameJsonSize } from '../../../utils/file-utils';
 import type gapi from 'gapi';
 import { sendBackgroundMessage } from '~background/message-center';
 
@@ -64,7 +64,7 @@ export class BackupService {
    */
   private async updateFile(fileId: string, content: Transcript[], fileName: string): Promise<void> {
     const file = createJsonFile(content, fileName);
-    await this.driveService.uploadFile(file, fileId);
+    if (!(await this.driveService.uploadFile(file, fileId))) throw new Error(`Failed to update ${fileName}`);
   }
 
   /**
@@ -72,7 +72,7 @@ export class BackupService {
    */
   private async createFile(fileName: string, content: Transcript[]): Promise<void> {
     const file = createJsonFile(content, fileName);
-    await this.driveService.uploadFile(file);
+    if (!(await this.driveService.uploadFile(file))) throw new Error(`Failed to upload ${fileName}`);
   }
 
   /**
@@ -288,7 +288,7 @@ export class BackupService {
 
         // 计算本地文件大小
         const localJson = JSON.stringify(localContent);
-        const localSize = localJson.length;
+        const localSize = new Blob([localJson]).size;
         const remoteSize = parseInt(existingFile.size || '0');
 
         console.log(`日期 ${date} 的文件大小比较:`, {
@@ -297,12 +297,7 @@ export class BackupService {
           fileName
         });
 
-        // 如果文件大小差异在1KB以内，认为是相同的
-        const sizeDiff = Math.abs(localSize - remoteSize);
-        const isSizeEqual = sizeDiff <= 1024; // 1KB = 1024 bytes
-
-        if (isSizeEqual) {
-          console.log(`日期 ${date} 的文件大小差异在1KB以内，视为相同，跳过`);
+        if (isSameJsonSize(localContent, remoteSize)) {
           summary.skipped.push(date);
           continue;
         }

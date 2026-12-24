@@ -98,4 +98,11 @@ export function createDateFileName(
   }
   
   return `${fileName}.${extension}`;
-} 
+}
+
+/**
+ * Whether a backup of `size` bytes is this very data. A byte count, since a Chinese character is three bytes,
+ * and in either layout: the automatic backup writes indented JSON, the manual one does not.
+ */
+export const isSameJsonSize = (data: unknown, size: number): boolean =>
+  [JSON.stringify(data), JSON.stringify(data, null, 2)].some((json) => new Blob([json]).size === size);

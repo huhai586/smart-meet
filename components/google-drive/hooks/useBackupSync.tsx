@@ -1,5 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
+import message from 'antd/es/message';
 import Modal from 'antd/es/modal';
+import useI18n from '~utils/i18n';
 import backupService from '../services/BackupService';
 import type { SyncSummary, ConflictData } from '../types';
 import type { ConflictResolutionResult } from '../ConflictModal';
@@ -43,6 +45,7 @@ export const useBackupSync = (
   refreshFiles: () => void,
   resetConflictState?: () => void
 ) => {
+  const { t } = useI18n();
   const [syncing, setSyncing] = useState(false);
 
   // 添加调试日志，监控props变化
@@ -132,10 +135,11 @@ export const useBackupSync = (
       refreshFiles(); // 刷新文件列表
     } catch (error) {
       console.error("Sync failed:", error);
+      message.error(t('calendar_sync_error_default'));
     } finally {
       setSyncing(false);
     }
-  }, [alwaysOverwrite, alwaysSkip, refreshFiles, resetConflictState, showConflictModal, showSyncSummary]);
+  }, [alwaysOverwrite, alwaysSkip, refreshFiles, resetConflictState, showConflictModal, showSyncSummary, t]);
 
   return {
     syncing,

@@ -15,8 +15,6 @@ import Welcome from '~pages/welcome';
 import { OptionsRoute } from '~utils/options-routes';
 import useI18n from './utils/i18n';
 import { GoogleAuthProvider } from './contexts/GoogleAuthContext';
-import aiServiceManager from './utils/ai';
-import { getAllAIServiceConfigs } from './utils/getAI';
 
 // 添加调试信息
 console.log('Options page loaded, GoogleAuthProvider imported:', !!GoogleAuthProvider);
@@ -56,47 +54,6 @@ const Options = () => {
     useEffect(() => {
         setDayjsLocale(langCode);
     }, [langCode]);
-
-    // Initialize AI service on mount
-    useEffect(() => {
-        const loadAIService = async () => {
-            try {
-                console.log('[Options] Loading AI service...');
-                const aisConfig = await getAllAIServiceConfigs();
-                console.log('[Options] AI config loaded:', aisConfig);
-                
-                const activeService = aisConfig.data.find(svc => svc.aiName === aisConfig.active);
-                console.log('[Options] Active service:', activeService);
-                
-                if (activeService && activeService.apiKey) {
-                    console.log('[Options] Initializing AI service:', activeService.aiName);
-                    await aiServiceManager.initService(activeService.aiName, activeService);
-                    aiServiceManager.setCurrentServiceType(activeService.aiName);
-                    console.log('[Options] AI service initialized successfully:', activeService.aiName);
-                } else {
-                    console.warn('[Options] No active AI service with API key found');
-                }
-            } catch (error) {
-                console.error('[Options] Failed to initialize AI service:', error);
-            }
-        };
-
-        loadAIService();
-
-        // Listen for AI service updates
-        const handleMessage = (request: any) => {
-            if (request.type === 'apiKeyUpdated') {
-                console.log('[Options] Received apiKeyUpdated message, reloading AI service');
-                loadAIService();
-            }
-        };
-
-        chrome.runtime.onMessage.addListener(handleMessage);
-
-        return () => {
-            chrome.runtime.onMessage.removeListener(handleMessage);
-        };
-    }, []);
 
     const contentAreaRef = useRef<HTMLDivElement>(null);
 
