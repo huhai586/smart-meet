@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "~utils/i18n";
 import { recordLookup, removeVocabWord } from "~utils/vocab";
 import { OptionsRoute } from "~utils/options-routes";
-import { TranslateFailure } from "~utils/translation-center";
-import type { MissingSetup } from "~utils/translation-client";
+import { TranslateFailure, type TranslateFailureReason } from "~utils/translation-center";
 import type { WordLookup } from "~hooks/useCaptionWordLookup";
 
 const AUTO_DISMISS_MS = 2000;
@@ -11,7 +10,7 @@ const AUTO_DISMISS_MS = 2000;
 const SETUP_DISMISS_MS = 8000;
 
 /** What to tell about a missing setup, and the settings page that has it. */
-const SETUP: Record<MissingSetup, { message: string; route: OptionsRoute }> = {
+const SETUP: Partial<Record<TranslateFailureReason, { message: string; route: OptionsRoute }>> = {
     [TranslateFailure.LOCAL_MODEL_MISSING]: { message: 'local_model_missing_message', route: OptionsRoute.TRANSLATION },
     [TranslateFailure.AI_NOT_CONFIGURED]: { message: 'ai_service_not_configured_message', route: OptionsRoute.AI_TRANSLATION },
 };
@@ -42,7 +41,7 @@ const CaptionWordPopover: React.FC<CaptionWordPopoverProps> = ({ lookup, onDismi
     const { t } = useI18n();
     // A click saves the word, or takes a saved one out (see useCaptionWordLookup); the button flips it back.
     const [saved, setSaved] = useState(lookup.saved);
-    const setup = lookup.missing && SETUP[lookup.missing];
+    const setup = lookup.failure && SETUP[lookup.failure];
     const hovered = useRef(false);
 
     useEffect(() => {

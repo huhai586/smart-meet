@@ -1,5 +1,6 @@
 import { translate } from '@vitalets/google-translate-api';
 import { getCurrentLanguage } from '../../hooks/useTranslationLanguage';
+import { RequestError } from '../request';
 
 /**
  * Google翻译服务工具函数. Runs in the background translation center, so it shows nothing itself:
@@ -12,10 +13,8 @@ export const translateByGoogle = async (text: string): Promise<string> => {
     const result = await translate(text, { from: 'auto', to: targetLanguage.code });
     return result.text;
   } catch (error) {
-    console.error('Google翻译错误:', error);
-    if (error.name === 'TooManyRequestsError' || error.code === 429) {
-      throw new Error('Google翻译请求过于频繁，请稍后再试');
-    }
-    throw new Error('Google翻译服务出现问题，请稍后再试');
+    // The library puts the HTTP status on its errors; without one no answer came back.
+    const { status, message } = error as Error & { status?: number };
+    throw new RequestError(message, status);
   }
 };

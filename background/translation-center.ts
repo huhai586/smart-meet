@@ -29,9 +29,11 @@ import {
   TranslationCenterAction,
   type MeetLanguageMessage,
   type ResolvedMeetingLanguage,
+  type TranslateFailureReason,
   type TranslateRequest,
   type TranslateResponse,
 } from '~utils/translation-center';
+import { RequestError } from '~utils/request';
 import { translateByGoogle } from '~utils/translators/google-translator';
 import { translateByMicrosoft } from '~utils/translators/microsoft-translator';
 import { translateByDeepL } from '~utils/translators/deepl-translator';
@@ -48,6 +50,10 @@ import {
 const MEETING_STATE_KEY = 'meetingLanguageState';
 /** chrome.storage.local: the language the last meeting settled on, the best guess for the next one. */
 const LAST_MEETING_LANGUAGE_KEY = 'lastMeetingLanguage';
+
+const HTTP_TOO_MANY_REQUESTS = 429;
+/** DeepL's own status for a used up quota. */
+const DEEPL_QUOTA_EXCEEDED = 456;
 
 interface MeetingState {
   /** The Meet tab of the meeting, to forget it when the tab closes. */
@@ -144,6 +150,16 @@ const resolveSourceLanguage = async (
   return last ?? (provider === 'local' ? DEFAULT_MEETING_LANGUAGE : undefined);
 };
 
+/** The AI libraries put the HTTP status on their errors too, so it is read from any error. */
+export const failureReason = (error: unknown): TranslateFailureReason => {
+  if (error instanceof AINotConfiguredError) return TranslateFailure.AI_NOT_CONFIGURED;
+  const status = (error as { status?: number } | undefined)?.status;
+  if (status === HTTP_TOO_MANY_REQUESTS || status === DEEPL_QUOTA_EXCEEDED) return TranslateFailure.RATE_LIMITED;
+  if (status === 401 || status === 403) return TranslateFailure.UNAUTHORIZED;
+  if (error instanceof RequestError && status === undefined) return TranslateFailure.NETWORK;
+  return TranslateFailure.FAILED;
+};
+
 const translate = async (
   request: TranslateRequest,
   sender: chrome.runtime.MessageSender,
@@ -173,8 +189,7 @@ const translate = async (
     }
   } catch (error) {
     console.error('[translation-center] Translation failed:', error);
-    const reason = error instanceof AINotConfiguredError ? TranslateFailure.AI_NOT_CONFIGURED : TranslateFailure.FAILED;
-    return { ok: false, reason, message: (error as Error)?.message ?? String(error) };
+    return { ok: false, reason: failureReason(error), message: (error as Error)?.message ?? String(error) };
   }
 };
 

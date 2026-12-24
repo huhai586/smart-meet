@@ -1,14 +1,14 @@
 /// <reference types="chrome"/>
 /**
  * AI Caller
- * 使用原生 SDK 直接调用各 AI 服务商，无需 Vercel AI SDK
- * - openai@4.x：OpenAI / 所有 OpenAI-compatible（DeepSeek、Grok、Qwen 等）/ Ollama
+ * - fetch：OpenAI / 所有 OpenAI-compatible（DeepSeek、Grok、Qwen 等）/ Ollama
  * - @google/generative-ai：Google Gemini
  * - @anthropic-ai/sdk：Anthropic Claude
  */
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import Anthropic from '@anthropic-ai/sdk';
-import { providerRegistry } from './provider-registry';
+import { postJson } from '../request';
+import { providerRegistry, type ProviderDefinition } from './provider-registry';
 import { filterChatModelIds } from './model-utils';
 
 export interface ModelConfig {
@@ -26,6 +26,18 @@ export interface ChatMessage {
 // 核心调用函数
 // ============================================================
 
+const serverURL = (provider: ProviderDefinition, config: ModelConfig): string =>
+  (config.baseURL || provider.defaultBaseURL).replace(/\/$/, '');
+
+const completeOpenAIStyle = async (
+  baseURL: string,
+  body: { model: string; messages: ChatMessage[] },
+  headers?: Record<string, string>,
+): Promise<string> => {
+  const answer = await postJson<{ choices?: { message?: { content?: string } }[] }>(`${baseURL}/chat/completions`, body, headers);
+  return answer.choices?.[0]?.message?.content || '';
+};
+
 /**
  * 根据 provider 类型调用相应 SDK，返回文本响应
  */
@@ -41,45 +53,12 @@ export async function generateChatCompletion(
 
   switch (provider.type) {
     case 'openai-compatible': {
-      const baseURL = (config.baseURL || provider.defaultBaseURL).replace(/\/$/, '');
-      const resp = await fetch(`${baseURL}/chat/completions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${config.apiKey || 'no-key'}`,
-        },
-        body: JSON.stringify({ model: modelName, messages }),
-      });
-      if (!resp.ok) {
-        let errMsg = `HTTP ${resp.status}`;
-        try {
-          const errData = await resp.json();
-          errMsg = errData?.error?.message || errData?.message || errMsg;
-        } catch { /* ignore */ }
-        throw new Error(errMsg);
-      }
-      const data = await resp.json();
-      return data.choices?.[0]?.message?.content || '';
+      const headers = { Authorization: `Bearer ${config.apiKey || 'no-key'}` };
+      return completeOpenAIStyle(serverURL(provider, config), { model: modelName, messages }, headers);
     }
 
-    case 'ollama': {
-      const baseURL = (config.baseURL || provider.defaultBaseURL).replace(/\/$/, '') + '/v1';
-      const resp = await fetch(`${baseURL}/chat/completions`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: modelName, messages }),
-      });
-      if (!resp.ok) {
-        let errMsg = `HTTP ${resp.status}`;
-        try {
-          const errData = await resp.json();
-          errMsg = errData?.error?.message || errData?.message || errMsg;
-        } catch { /* ignore */ }
-        throw new Error(errMsg);
-      }
-      const data = await resp.json();
-      return data.choices?.[0]?.message?.content || '';
-    }
+    case 'ollama':
+      return completeOpenAIStyle(`${serverURL(provider, config)}/v1`, { model: modelName, messages });
 
     case 'google': {
       const genAI = new GoogleGenerativeAI(config.apiKey || '');
@@ -141,7 +120,7 @@ export async function testConnection(
 
   try {
     if (provider.type === 'ollama') {
-      const baseURL = (config.baseURL || provider.defaultBaseURL).replace(/\/$/, '');
+      const baseURL = serverURL(provider, config);
       const resp = await fetch(`${baseURL}/api/tags`);
       if (!resp.ok) return { success: false, error: `Ollama not reachable at ${baseURL}` };
       return { success: true };
@@ -165,7 +144,7 @@ export async function testConnection(
       return { success: true };
     }
 
-    const baseURL = (config.baseURL || provider.defaultBaseURL).replace(/\/$/, '');
+    const baseURL = serverURL(provider, config);
     const resp = await fetch(`${baseURL}/models`, {
       headers: { 'Authorization': `Bearer ${config.apiKey}` },
     });
@@ -230,7 +209,7 @@ export async function fetchAvailableModels(
   // Ollama：不缓存，每次实时拉取本地列表
   if (provider.type === 'ollama') {
     try {
-      const baseURL = (config.baseURL || provider.defaultBaseURL).replace(/\/$/, '');
+      const baseURL = serverURL(provider, config);
       const resp = await fetch(`${baseURL}/api/tags`);
       if (resp.ok) {
         const data = await resp.json();
@@ -298,7 +277,7 @@ export async function fetchAvailableModels(
   // （浏览器扩展环境中 OpenAI SDK 有时不正确地附加鉴权头，故统一用 fetch）
   if (provider.type === 'openai-compatible') {
     try {
-      const baseURL = (config.baseURL || provider.defaultBaseURL).replace(/\/$/, '');
+      const baseURL = serverURL(provider, config);
       const resp = await fetch(`${baseURL}/models`, {
         headers: { 'Authorization': `Bearer ${config.apiKey || 'no-key'}` },
       });

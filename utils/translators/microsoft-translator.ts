@@ -1,4 +1,5 @@
 import { getCurrentLanguage } from '../../hooks/useTranslationLanguage';
+import { postJson } from '../request';
 
 /** What the Edge browser's own page translation uses: no key or sign-in. Not a documented API, so it can change. */
 const TRANSLATE_URL = 'https://edge.microsoft.com/translate/translatetext';
@@ -178,21 +179,6 @@ export const translateByMicrosoft = async (text: string, sourceLanguage?: string
   const targetLangCode = mapToMicrosoftLangCode(targetLanguage.code);
   const params = new URLSearchParams({ from: toMicrosoftSourceCode(sourceLanguage) ?? '', to: targetLangCode });
 
-  let response: Response;
-  try {
-    response = await fetch(`${TRANSLATE_URL}?${params}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify([text]),
-    });
-  } catch (error) {
-    console.error('Microsoft翻译错误:', error);
-    throw new Error('网络错误，请检查您的网络连接');
-  }
-
-  if (response.status === 429) throw new Error('Microsoft翻译请求过于频繁，请稍后再试');
-  if (!response.ok) throw new Error(`Microsoft翻译服务暂时不可用 (${response.status})`);
-
-  const [result] = await response.json();
+  const [result] = await postJson<{ translations: { text: string }[] }[]>(`${TRANSLATE_URL}?${params}`, [text]);
   return result.translations[0].text;
 };

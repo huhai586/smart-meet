@@ -1,5 +1,6 @@
 import { getCurrentLanguage } from '../../hooks/useTranslationLanguage';
 import { getDeepLAuthKey } from '../../hooks/useTranslationProvider';
+import { RequestError, postJson } from '../request';
 
 // DeepL target language code mapping
 // See: https://developers.deepl.com/docs/resources/supported-languages
@@ -30,7 +31,7 @@ const toDeepLSourceCode = (langCode: string): string => langCode.split('-')[0].t
 export const translateByDeepL = async (text: string, sourceLanguage?: string): Promise<string> => {
   const authKey = await getDeepLAuthKey();
   if (!authKey) {
-    throw new Error('DeepL auth key not configured');
+    throw new RequestError('DeepL auth key not configured', 401);
   }
 
   const targetLanguage = await getCurrentLanguage();
@@ -42,31 +43,14 @@ export const translateByDeepL = async (text: string, sourceLanguage?: string): P
     ? 'https://api-free.deepl.com/v2/translate'
     : 'https://api.deepl.com/v2/translate';
 
-  const response = await fetch(baseUrl, {
-    method: 'POST',
-    headers: {
-      Authorization: `DeepL-Auth-Key ${authKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
+  const { translations } = await postJson<{ translations: { text: string }[] }>(
+    baseUrl,
+    {
       text: [text],
       target_lang: targetLangCode,
       ...(sourceLanguage ? { source_lang: toDeepLSourceCode(sourceLanguage) } : {}),
-    }),
-  });
-
-  if (!response.ok) {
-    if (response.status === 403) {
-      throw new Error('DeepL auth key is invalid or unauthorized');
-    } else if (response.status === 429) {
-      throw new Error('DeepL rate limit exceeded, please try again later');
-    } else if (response.status === 456) {
-      throw new Error('DeepL translation quota exceeded');
-    }
-    throw new Error(`DeepL API error: ${response.status}`);
-  }
-
-  const data = await response.json();
-  const translatedText: string = data.translations[0].text;
-  return translatedText;
+    },
+    { Authorization: `DeepL-Auth-Key ${authKey}` },
+  );
+  return translations[0].text;
 };

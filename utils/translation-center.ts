@@ -28,12 +28,19 @@ export const TranslateFailure = {
   LOCAL_MODEL_MISSING: 'local_model_missing',
   /** AI translation is chosen, but no AI service is set up. */
   AI_NOT_CONFIGURED: 'ai_not_configured',
+  /** Asked too often, or the quota of the service is used up. */
+  RATE_LIMITED: 'rate_limited',
+  /** No answer came back. */
+  NETWORK: 'network',
+  /** The service refuses the API key, or there is none. */
+  UNAUTHORIZED: 'unauthorized',
   FAILED: 'failed',
 } as const;
+export type TranslateFailureReason = (typeof TranslateFailure)[keyof typeof TranslateFailure];
 
 export type TranslateResponse =
   | { ok: true; text: string }
-  | { ok: false; reason: (typeof TranslateFailure)[keyof typeof TranslateFailure]; message: string };
+  | { ok: false; reason: TranslateFailureReason; message: string };
 
 /** How auto mode found the meeting language. */
 export const MeetingLanguageSource = {

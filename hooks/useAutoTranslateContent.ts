@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { translateText } from '../utils/unified-translation';
 import { getTranslationFrequency, frequencyToMs } from './useTranslationFrequency';
-import useI18n from "../utils/i18n";
 import { getConfigValue } from '../utils/appConfig';
 
 // 只自动翻译最近这段时间内产生的内容（打开侧边栏时不会批量翻译历史字幕）
@@ -14,12 +13,10 @@ const AUTO_TRANSLATE_WINDOW_MS = 20 * 1000;
  * @returns 翻译相关的状态和方法
  */
 export const useAutoTranslateContent = (content: string, timestamp: number) => {
-  const { t } = useI18n();
   const [autoTranslatedContent, setAutoTranslatedContent] = useState<string>('');
   const [isAutoTranslating, setIsAutoTranslating] = useState(false);
   
   // 用于管理翻译逻辑的refs
-  const autoTranslateTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const lastTranslatedContentRef = useRef<string>('');
   const pendingTextRef = useRef<string>('');
 
@@ -37,15 +34,7 @@ export const useAutoTranslateContent = (content: string, timestamp: number) => {
       // Errors stay in the console: auto translation runs on every caption and must not toast each failure.
       const translatedText = await translateText(textToTranslate, { silent: true });
       
-      // 检查是否是错误消息
-      const isErrorMessage = translatedText.includes(t('translation_failed')) || 
-                            translatedText.includes(t('translation_service_not_configured')) ||
-                            translatedText.includes(t('translation_network_error')) ||
-                            translatedText.includes(t('translation_service_unavailable'));
-      
-      if (!isErrorMessage) {
-        setAutoTranslatedContent(translatedText);
-      }
+      setAutoTranslatedContent(translatedText);
     } catch (error) {
       console.error('Auto translation error:', error);
     } finally {
@@ -63,7 +52,7 @@ export const useAutoTranslateContent = (content: string, timestamp: number) => {
       }, delayMs);      
       // 翻译完成后检查是否有pending的文本需要处理
     }
-  }, [t]);
+  }, []);
 
   // 自动翻译函数 - 带pending机制
   const performAutoTranslation = useCallback(async (textToTranslate: string) => {
@@ -109,18 +98,10 @@ export const useAutoTranslateContent = (content: string, timestamp: number) => {
     };
 
     checkAutoTranslate();
-
-    // 清理函数
-    return () => {
-       
-    };
   }, [content, timestamp, performAutoTranslation, isContentRecent]);
 
   // 清理函数 - 当组件卸载时清理所有状态
   const cleanup = useCallback(() => {
-    if (autoTranslateTimeoutRef.current) {
-      clearTimeout(autoTranslateTimeoutRef.current);
-    }
     setAutoTranslatedContent('');
     lastTranslatedContentRef.current = '';
     pendingTextRef.current = '';
@@ -128,7 +109,6 @@ export const useAutoTranslateContent = (content: string, timestamp: number) => {
 
   return {
     autoTranslatedContent,
-    isAutoTranslating,
     cleanup
   };
 };

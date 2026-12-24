@@ -31,9 +31,9 @@ it('lets Microsoft detect the language when it is not known', async () => {
 
 it('tells rate limiting, a refusal and a network failure apart', async () => {
   fetchMock.mockResolvedValueOnce(new Response('', { status: 429 }));
-  await expect(translateByMicrosoft('a')).rejects.toThrow('频繁');
+  await expect(translateByMicrosoft('a')).rejects.toMatchObject({ status: 429 });
   fetchMock.mockResolvedValueOnce(new Response('', { status: 404 }));
-  await expect(translateByMicrosoft('a')).rejects.toThrow('404');
+  await expect(translateByMicrosoft('a')).rejects.toMatchObject({ status: 404 });
   fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
-  await expect(translateByMicrosoft('a')).rejects.toThrow('网络');
+  await expect(translateByMicrosoft('a')).rejects.toMatchObject({ name: 'RequestError', status: undefined });
 });
