@@ -10,6 +10,8 @@ type Receiver = (line: Captions) => void;
 const CONTAINER_POLL_MS = 500;
 /** Lines remembered to recognise them in a new captions area; Meet shows far fewer. */
 const MAX_RECENT_LINES = 100;
+/** Share of a line that has to be left for a changed text to count as the same line. */
+const MIN_KEPT = 0.5;
 const BUTTON = 'button, [role="button"]';
 
 // Kept across stop and start: a row that is still there goes on as the same line.
@@ -47,16 +49,36 @@ const updateRow = (row: Element, receiver?: Receiver): void => {
   receiver?.({ ...line });
 };
 
-/** When Meet replaces the area it draws the same lines again: go on with them instead of recording them twice. */
-const resumeLines = (rows: Element[]): void => {
+/** Whether `text` is `line` with some words corrected, and maybe more said after it. */
+const isRevisionOf = (line: string, text: string): boolean => {
+  // Pairs of letters rather than words, since not every language puts spaces between words
+  const pairs = Array.from({ length: line.length - 1 }, (_, i) => line.slice(i, i + 2));
+  const sameStretch = text.slice(0, Math.ceil(line.length * 1.25));
+  const kept = pairs.filter((pair) => sameStretch.includes(pair)).length;
+  return pairs.length > 0 && kept / pairs.length >= MIN_KEPT;
+};
+
+/**
+ * When Meet replaces the area it draws the same lines again: go on with them instead of recording them twice.
+ * @param shownRows - the rows of the area that was replaced
+ */
+const resumeLines = (rows: Element[], shownRows: Element[]): void => {
   const candidates = [...recentLines];
-  for (const row of [...rows].reverse()) {
-    const current = lineOfRow.has(row) ? null : readRow(row);
-    if (!current) continue;
-    const index = candidates.findLastIndex((line) =>
-      line.activeSpeaker === current.activeSpeaker && current.talkContent.startsWith(line.talkContent));
-    if (index !== -1) lineOfRow.set(row, candidates.splice(index, 1)[0]);
-  }
+  const resume = (isSame: (line: Captions, text: string) => boolean) => {
+    for (const row of [...rows].reverse()) {
+      const current = lineOfRow.has(row) ? null : readRow(row);
+      if (!current) continue;
+      const index = candidates.findLastIndex((line) =>
+        line.activeSpeaker === current.activeSpeaker && isSame(line, current.talkContent));
+      if (index !== -1) lineOfRow.set(row, candidates.splice(index, 1)[0]);
+    }
+  };
+
+  resume((line, text) => text.startsWith(line.talkContent));
+  // Meet also corrects what was said earlier. Only a line that was on screen just now can come back
+  // corrected; an older one that looks alike is a different line.
+  const shown = new Set(shownRows.map((row) => lineOfRow.get(row)));
+  resume((line, text) => shown.has(line) && isRevisionOf(line.talkContent, text));
 };
 
 /** The rows the mutations are about, each once however many mutations it had. */
@@ -90,11 +112,12 @@ export const startCapture = (receiver: Receiver, { skipExisting = false } = {}):
   const watchContainer = () => {
     if (container?.isConnected) return;
     observer.disconnect();
+    const shownRows = [...(container?.children ?? [])];
     container = getCaptionsContainer();
     if (container) {
       observer.observe(container, { childList: true, subtree: true, characterData: true });
       const rows = [...container.children];
-      resumeLines(rows);
+      resumeLines(rows, shownRows);
       rows.forEach((row) => updateRow(row, skipRows ? undefined : receiver));
     }
     skipRows = false;

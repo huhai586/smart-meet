@@ -109,6 +109,61 @@ it('goes on in a new captions area without recording its lines twice', async () 
   expect(received[0].session).toBe(session);
 });
 
+it('keeps a line whose earlier words Meet corrects', async () => {
+  startCapture(receive);
+  const line = row('Ann', 'I sink we should');
+  area.append(line, row('Bob', 'right'));
+  await settle();
+  say(line, 'I think we should wait');
+  await settle();
+
+  expect(texts()).toEqual(['I sink we should', 'right', 'I think we should wait']);
+  expect(received[2].session).toBe(received[0].session);
+});
+
+/** Replaces the area by one with these lines, and gives what is reported for it. */
+const replaceArea = async (...rows: Element[]) => {
+  await settle();
+  const before = received;
+  received = [];
+  area.remove();
+  area = addArea();
+  area.append(...rows);
+  await vi.advanceTimersByTimeAsync(POLL_MS);
+  return { before, after: received };
+};
+
+it.each([
+  ['We need to by the server tomorrow', 'We need to buy the servers tomorrow morning'],
+  ['我们明天在讨论这个预算', '我们明天再讨论这个预算的问题'],
+])('goes on with a line that is corrected while the area is replaced: %s', async (text, corrected) => {
+  startCapture(receive);
+  area.append(row('Eve', 'finished line'), row('Eve', text));
+  const { before, after } = await replaceArea(row('Eve', 'finished line'), row('Eve', corrected));
+
+  expect(after.map((line) => line.talkContent)).toEqual([corrected]);
+  expect(after[0].session).toBe(before[1].session);
+});
+
+it('does not take a new line for a corrected one', async () => {
+  startCapture(receive);
+  const gone = row('Eve', 'I agree with that plan');
+  area.append(gone, row('Eve', 'what about the budget'), row('Dan', 'we could ask finance'));
+  await settle();
+  gone.remove();
+  const { before, after } = await replaceArea(
+    row('Eve', 'what about the budget'),
+    row('Dan', 'we could ask finance'),
+    row('Eve', 'I agreed with this plan'), // like a line that had left the screen
+    row('Eve', 'we could ask finances'), // like a line of someone else
+    row('Dan', 'let me share my screen'), // unlike anything
+  );
+
+  const known = before.map((line) => line.session);
+  expect(after).toHaveLength(3);
+  expect(after.filter((line) => known.includes(line.session))).toEqual([]);
+});
+
 it('stops completely, also after being started twice', async () => {
   startCapture(receive);
   startCapture(receive);
