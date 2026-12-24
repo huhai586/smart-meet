@@ -1,8 +1,8 @@
 import initialDataPersistence from "./message-center";
 import { updateBadgeText } from "./set-badge-text";
-import { initTabTracking } from "./tab-tracking";
 import { detectAndSetBrowserLanguage } from "./utils/language-utils";
 import { initLeaveCallSync } from "./sync-on-leave";
+import { initTabCloseSync } from "./sync-on-tab-close";
 import { initBrowserStartupSync } from "./browser-startup-sync";
 import { initVocabDriveSync } from "./vocab-drive-sync";
 import { initCalendarAutoSync } from "./calendar-auto-sync";
@@ -62,11 +62,11 @@ function initBackgroundService() {
     // 初始化统一消息处理中心（含数据持久化与系统消息）
     initialDataPersistence();
 
-    // 初始化标签页跟踪
-    initTabTracking();
-
     // 初始化退出通话同步
     initLeaveCallSync();
+
+    // 没点退出、直接关闭会议标签页时的同步
+    initTabCloseSync();
 
     // 初始化浏览器启动同步
     initBrowserStartupSync();

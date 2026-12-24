@@ -2,6 +2,7 @@ import dayjs, { Dayjs } from "dayjs";
 
 import { transcriptStore } from "~background/transcript-store";
 import { handleSyncRequest } from './sync-manager';
+import { markUnsynced } from './sync-on-tab-close';
 import { broadcastLanguageChange } from './utils/language-utils';
 import { openOptions } from '../utils/options-routes';
 import { signInGoogle } from '../utils/google-account';
@@ -27,8 +28,7 @@ export type MessageData =
     | { action: 'openOptionsPage'; route: string }
     | { action: 'googleSignIn' }
     | { action: 'languageChanged'; languageCode: string }
-    | { action: 'sync-to-google-drive';[key: string]: unknown }
-    | { action: 'update_meeting_info'; data: unknown };
+    | { action: 'sync-to-google-drive';[key: string]: unknown };
 
 export interface BackgroundResponse {
     success: boolean;
@@ -54,7 +54,6 @@ const HANDLED_ACTIONS = new Set<MessageData['action']>([
     'googleSignIn',
     'languageChanged',
     'sync-to-google-drive',
-    'update_meeting_info',
 ]);
 
 export class BackgroundMessageHandler {
@@ -130,6 +129,7 @@ export class BackgroundMessageHandler {
                 case 'addOrUpdateRecords':
                     await this.storage.put(message.data);
                     await this.syncTranscripts(message.data); // 增量推送最新记录
+                    if (sender.tab?.id !== undefined) await markUnsynced(sender.tab.id);
                     sendResponse({ success: true });
                     break;
 
@@ -208,17 +208,6 @@ export class BackgroundMessageHandler {
 
                 case 'sync-to-google-drive':
                     handleSyncRequest(message, sendResponse);
-                    break;
-
-                case 'update_meeting_info':
-                    if (sender.tab?.id) {
-                        chrome.runtime.sendMessage({
-                            action: 'internal_meeting_info_updated',
-                            tabId: sender.tab.id,
-                            data: message.data
-                        });
-                    }
-                    sendResponse({ success: true });
                     break;
             }
         } catch (error) {

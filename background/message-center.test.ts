@@ -16,9 +16,11 @@ const dependencies = vi.hoisted(() => ({
   },
   handleSyncRequest: vi.fn(),
   broadcastLanguageChange: vi.fn(),
+  markUnsynced: vi.fn(),
 }));
 
 vi.mock('./sync-manager', () => ({ handleSyncRequest: dependencies.handleSyncRequest }));
+vi.mock('./sync-on-tab-close', () => ({ markUnsynced: dependencies.markUnsynced }));
 vi.mock('./utils/language-utils', () => ({ broadcastLanguageChange: dependencies.broadcastLanguageChange }));
 
 import { BackgroundMessageHandler } from './message-center';

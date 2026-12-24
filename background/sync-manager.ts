@@ -4,8 +4,6 @@
  */
 
 import { autoSyncService } from "./auto-sync-service";
-import dayjs from "dayjs";
-import type { MeetTabInfo } from "./tab-tracking";
 
 
 // 跟踪消息处理状态
@@ -43,36 +41,6 @@ export function handleSyncRequest(message: Record<string, unknown>, sendResponse
             success: false, 
             message: '缺少日期参数' 
         });
-    }
-}
-
-/**
- * 同步会议数据到Google Drive
- */
-export async function syncMeetingData(meetingInfo: MeetTabInfo): Promise<boolean> {
-    try {
-        console.log('准备同步会议数据到Google Drive:', meetingInfo);
-        
-        // 获取今天的日期，格式为YYYY-MM-DD
-        const today = dayjs().format('YYYY-MM-DD');
-        
-        // 使用autoSyncService进行同步
-        const result = await autoSyncService.autoSync(today);
-        
-        if (result) {
-            console.log('同步成功，会议数据已保存到Google Drive');
-            console.log('会议记录已同步:', `${meetingInfo.title || '会议'} 的记录已自动同步到Google Drive`);
-        } else {
-            console.warn('同步失败');
-            console.warn('会议记录同步失败: 无法同步会议记录到Google Drive，请手动同步');
-        }
-        
-        return result;
-    } catch (error) {
-        console.error('同步会议数据时出错:', error);
-        console.error('同步出错: 同步会议记录时发生错误，请手动同步');
-        
-        return false;
     }
 }
 

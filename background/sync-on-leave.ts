@@ -5,6 +5,7 @@
 
 import { autoSyncService } from "./auto-sync-service";
 import dayjs from "dayjs";
+import { takeUnsynced } from "./sync-on-tab-close";
 import { getSyncNotificationText } from "~utils/i18n-sync";
 import { getConfigValue } from "~utils/appConfig";
 
@@ -120,10 +121,13 @@ export async function handleLeaveCallSync(): Promise<void> {
 export function initLeaveCallSync(): void {
     console.log('初始化退出通话同步监听器');
     
-    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (message.action === 'sync-on-leave-call') {
             console.log('收到退出通话同步请求');
             
+            // 这里会同步，关闭标签页时就不用再同步一遍
+            if (sender.tab?.id !== undefined) void takeUnsynced(sender.tab.id);
+
             // 异步处理同步
             handleLeaveCallSync()
                 .then(() => {
