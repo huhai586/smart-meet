@@ -1,10 +1,12 @@
 import { TranslateFailure, TranslationCenterAction, type TranslateRequest, type TranslateResponse } from './translation-center';
 
-/** The on-device model for this language pair is not downloaded. */
-export class LocalModelMissingError extends Error {
-  constructor(message: string) {
+/** What the user has to set up before the chosen translation service works. */
+export type MissingSetup = Exclude<(typeof TranslateFailure)[keyof typeof TranslateFailure], typeof TranslateFailure.FAILED>;
+
+export class TranslationSetupError extends Error {
+  constructor(readonly missing: MissingSetup, message: string) {
     super(message);
-    this.name = 'LocalModelMissingError';
+    this.name = 'TranslationSetupError';
   }
 }
 
@@ -20,8 +22,8 @@ export const requestTranslation = async (text: string, context?: string): Promis
   if (response.ok) return response.text;
   // Without strictNullChecks TypeScript does not narrow on `ok`.
   const failure = response as Extract<TranslateResponse, { ok: false }>;
-  if (failure.reason === TranslateFailure.LOCAL_MODEL_MISSING) throw new LocalModelMissingError(failure.message);
-  throw new Error(failure.message);
+  if (failure.reason === TranslateFailure.FAILED) throw new Error(failure.message);
+  throw new TranslationSetupError(failure.reason, failure.message);
 };
 
 /** 清理单词，移除标点符号 */

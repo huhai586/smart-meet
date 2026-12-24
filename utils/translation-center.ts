@@ -26,6 +26,8 @@ export interface MeetLanguageMessage {
 export const TranslateFailure = {
   /** The on-device model for the meeting language → target pair is not downloaded. */
   LOCAL_MODEL_MISSING: 'local_model_missing',
+  /** AI translation is chosen, but no AI service is set up. */
+  AI_NOT_CONFIGURED: 'ai_not_configured',
   FAILED: 'failed',
 } as const;
 

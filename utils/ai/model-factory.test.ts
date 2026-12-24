@@ -133,6 +133,18 @@ describe('generateChatCompletion', () => {
 
     await expect(generateChatCompletion('openai', {}, [])).rejects.toThrow('Rate limited');
   });
+
+  it('returns the answer of a Claude model that thinks first', async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({
+      type: 'message',
+      role: 'assistant',
+      content: [{ type: 'thinking', thinking: '', signature: 's' }, { type: 'text', text: '预算' }],
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+
+    await expect(generateChatCompletion('anthropic', { apiKey: 'sk-ant-test' }, [
+      { role: 'user', content: 'budget' },
+    ])).resolves.toBe('预算');
+  });
 });
 
 describe('testConnection', () => {

@@ -9025,13 +9025,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"microsoft-translate-api@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "microsoft-translate-api@npm:1.1.0"
-  checksum: 10c0/fc8c0ffc6a556fb530a4a80c8db0d49627ed661a38acf71ec0483d029a93a94f2797d778007636b017e4c9d73ffb167d420324d01ae0b0ea7d49b0dc82e43690
-  languageName: node
-  linkType: hard
-
 "mime-db@npm:1.52.0":
   version: 1.52.0
   resolution: "mime-db@npm:1.52.0"
@@ -11374,7 +11367,6 @@ __metadata:
     fake-indexeddb: "npm:^6.2.5"
     globals: "npm:^16.3.0"
     happy-dom: "npm:^21.0.4"
-    microsoft-translate-api: "npm:^1.1.0"
     openai: "npm:^4.98.0"
     plasmo: "npm:0.90.5"
     prettier: "npm:3.2.4"

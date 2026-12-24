@@ -32,9 +32,6 @@ importers:
       dayjs:
         specifier: ^1.11.13
         version: 1.11.13
-      microsoft-translate-api:
-        specifier: ^1.1.0
-        version: 1.1.0
       openai:
         specifier: ^4.98.0
         version: 4.104.0(zod@3.25.76)
@@ -3737,9 +3734,6 @@ packages:
   micromatch@4.0.8:
     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
     engines: {node: '>=8.6'}
-
-  microsoft-translate-api@1.1.0:
-    resolution: {integrity: sha512-A5Riq2g9L/HuDwxsFyM190tGEeMTL4214ASdXtznJECsnyafeliI3Xc/AMTe6/smYQOztaTYQdXlncSVe/y/zA==}
 
   mime-db@1.52.0:
     resolution: {integrity: sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==}
@@ -9384,8 +9378,6 @@ snapshots:
     dependencies:
       braces: 3.0.3
       picomatch: 2.3.1
-
-  microsoft-translate-api@1.1.0: {}
 
   mime-db@1.52.0: {}
 

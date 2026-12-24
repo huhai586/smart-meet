@@ -1,7 +1,7 @@
 /**
  * The translation center: every translation in the extension runs here, so the provider choice, the
  * meeting language and the local translator cache are one state for the side panel and the Meet tab
- * alike. Only AI translation stays in the pages, since it needs the AI service they set up.
+ * alike.
  *
  * The source language is the meeting language setting. In auto mode it is, in order: the caption
  * language Meet reports, else the language most recent caption lines are detected in (see
@@ -35,6 +35,7 @@ import {
 import { translateByGoogle } from '~utils/translators/google-translator';
 import { translateByMicrosoft } from '~utils/translators/microsoft-translator';
 import { translateByDeepL } from '~utils/translators/deepl-translator';
+import { AINotConfiguredError, translateByAI } from '~utils/translators/ai-translator';
 import {
   checkTranslatorAvailability,
   detectLanguage,
@@ -166,12 +167,13 @@ const translate = async (
         }
         return { ok: true, text: await translateLocally(request.text, from, target.code) };
       }
-      default:
-        return { ok: false, reason: TranslateFailure.FAILED, message: `${provider} translation runs in the page` };
+      case 'ai':
+        return { ok: true, text: await translateByAI(request.text, target.code) };
     }
   } catch (error) {
     console.error('[translation-center] Translation failed:', error);
-    return { ok: false, reason: TranslateFailure.FAILED, message: (error as Error)?.message ?? String(error) };
+    const reason = error instanceof AINotConfiguredError ? TranslateFailure.AI_NOT_CONFIGURED : TranslateFailure.FAILED;
+    return { ok: false, reason, message: (error as Error)?.message ?? String(error) };
   }
 };
 

@@ -2,11 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "~utils/i18n";
 import { recordLookup, removeVocabWord } from "~utils/vocab";
 import { OptionsRoute } from "~utils/options-routes";
+import { TranslateFailure } from "~utils/translation-center";
+import type { MissingSetup } from "~utils/translation-client";
 import type { WordLookup } from "~hooks/useCaptionWordLookup";
 
 const AUTO_DISMISS_MS = 2000;
 /** Longer when there is a sentence to read and a link to click. */
-const MODEL_MISSING_DISMISS_MS = 8000;
+const SETUP_DISMISS_MS = 8000;
+
+/** What to tell about a missing setup, and the settings page that has it. */
+const SETUP: Record<MissingSetup, { message: string; route: OptionsRoute }> = {
+    [TranslateFailure.LOCAL_MODEL_MISSING]: { message: 'local_model_missing_message', route: OptionsRoute.TRANSLATION },
+    [TranslateFailure.AI_NOT_CONFIGURED]: { message: 'ai_service_not_configured_message', route: OptionsRoute.AI_TRANSLATION },
+};
 /** The arrow's tip floats this far from the word; the arrow itself is ARROW_HEIGHT_PX tall. */
 const TIP_GAP_PX = 3;
 const ARROW_HEIGHT_PX = 7;
@@ -34,6 +42,7 @@ const CaptionWordPopover: React.FC<CaptionWordPopoverProps> = ({ lookup, onDismi
     const { t } = useI18n();
     // A click saves the word, or takes a saved one out (see useCaptionWordLookup); the button flips it back.
     const [saved, setSaved] = useState(lookup.saved);
+    const setup = lookup.missing && SETUP[lookup.missing];
     const hovered = useRef(false);
 
     useEffect(() => {
@@ -45,9 +54,9 @@ const CaptionWordPopover: React.FC<CaptionWordPopoverProps> = ({ lookup, onDismi
         if (lookup.status === 'loading') return;
         const timer = setInterval(() => {
             if (!hovered.current) onDismiss();
-        }, lookup.modelMissing ? MODEL_MISSING_DISMISS_MS : AUTO_DISMISS_MS);
+        }, setup ? SETUP_DISMISS_MS : AUTO_DISMISS_MS);
         return () => clearInterval(timer);
-    }, [lookup, onDismiss]);
+    }, [lookup, setup, onDismiss]);
 
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
@@ -65,8 +74,8 @@ const CaptionWordPopover: React.FC<CaptionWordPopoverProps> = ({ lookup, onDismi
             : removeVocabWord(lookup.word));
     };
 
-    const openTranslationSettings = () => {
-        chrome.runtime.sendMessage({ action: 'openOptionsPage', route: OptionsRoute.TRANSLATION });
+    const openSettings = () => {
+        chrome.runtime.sendMessage({ action: 'openOptionsPage', route: setup?.route });
         onDismiss();
     };
 
@@ -93,10 +102,10 @@ const CaptionWordPopover: React.FC<CaptionWordPopoverProps> = ({ lookup, onDismi
                 <span className={`cw-translation${lookup.status === 'error' ? ' error' : ''}`}>
                     {lookup.status === 'loading' && <span className="cw-dots" aria-hidden="true"><i /><i /><i /></span>}
                     {lookup.status === 'done' && lookup.translation}
-                    {lookup.status === 'error' && t(lookup.modelMissing ? 'local_model_missing_message' : 'word_popover_failed')}
+                    {lookup.status === 'error' && t(setup?.message ?? 'word_popover_failed')}
                 </span>
-                {lookup.modelMissing && (
-                    <button type="button" className="cw-link" onClick={openTranslationSettings}>{t('go_to_options')}</button>
+                {setup && (
+                    <button type="button" className="cw-link" onClick={openSettings}>{t('go_to_options')}</button>
                 )}
             </div>
             {lookup.status === 'done' && (

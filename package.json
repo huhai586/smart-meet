@@ -26,7 +26,6 @@
     "@vitalets/google-translate-api": "^9.2.1",
     "antd": "^5.23.0",
     "dayjs": "^1.11.13",
-    "microsoft-translate-api": "^1.1.0",
     "openai": "^4.98.0",
     "plasmo": "0.90.5",
     "rc-tween-one": "^3.0.6",

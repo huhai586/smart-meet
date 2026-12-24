@@ -115,8 +115,8 @@ export async function generateChatCompletion(
           content: m.content,
         })),
       });
-      const block = resp.content[0];
-      return block.type === 'text' ? block.text : '';
+      // Newer models put their thinking in blocks before the answer
+      return resp.content.map((block) => (block.type === 'text' ? block.text : '')).join('');
     }
 
     default:

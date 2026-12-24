@@ -1,9 +1,10 @@
 import { getCurrentTranslationProvider } from '../hooks/useTranslationProvider';
-import translateByAI from './translate-signal-words';
-import { LocalModelMissingError, cleanWord, requestTranslation } from './translation-client';
+import { TranslateFailure } from './translation-center';
+import { TranslationSetupError, cleanWord, requestTranslation } from './translation-client';
 import { getCurrentUILanguage } from '../hooks/useUILanguage';
 import { getTranslation } from './i18n';
 import messageManager from './message-manager';
+import { handleAIError } from './ai-error-handler';
 import { LocalModelNotInstalledError, promptLocalModelDownload } from './local-model-prompt';
 
 export interface TranslateOptions {
@@ -20,7 +21,8 @@ const translateInCenter = async (text: string, context?: string): Promise<string
   try {
     return await requestTranslation(text, context);
   } catch (error) {
-    throw error instanceof LocalModelMissingError ? await promptLocalModelDownload() : error;
+    const missing = error instanceof TranslationSetupError ? error.missing : undefined;
+    throw missing === TranslateFailure.LOCAL_MODEL_MISSING ? await promptLocalModelDownload() : error;
   } finally {
     setLoading(false);
   }
@@ -41,11 +43,7 @@ export const translateText = async (text: string, options: TranslateOptions = {}
 
   try {
     const provider = await getCurrentTranslationProvider();
-    // AI translation needs the AI service this page set up; every other provider runs in the
-    // background translation center.
-    const translatedText = provider === 'ai'
-      ? await translateByAI(text)
-      : await translateInCenter(text, options.context);
+    const translatedText = await translateInCenter(text, options.context);
 
     console.log(`[translateText] Translation completed with ${provider}: ${translatedText.substring(0, 100)}...`);
     return translatedText;
@@ -85,7 +83,10 @@ export const translateText = async (text: string, options: TranslateOptions = {}
     }
     
     // 显示错误消息给用户
-    if (!options.silent) messageManager.error(errorMessage);
+    // A missing AI service gets a dialog that leads to its settings instead
+    const needsAIService = error instanceof TranslationSetupError && error.missing === TranslateFailure.AI_NOT_CONFIGURED;
+    if (needsAIService) handleAIError('AI service not ready');
+    else if (!options.silent) messageManager.error(errorMessage);
     
     // 抛出错误以便调用者处理
     throw new Error(errorMessage);

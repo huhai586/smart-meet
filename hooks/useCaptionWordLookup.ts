@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getCaptionsContainer } from '~utils/meet-captions/container';
 import { getCurrentTranslationProvider } from '~hooks/useTranslationProvider';
-import { LocalModelMissingError, cleanWord, requestTranslation } from '~utils/translation-client';
+import { TranslationSetupError, cleanWord, requestTranslation, type MissingSetup } from '~utils/translation-client';
 import { CAPTION_WORD_POPOVER_ID, wordAtPoint, type WordHit } from '~utils/word-lookup';
 import { toggleVocabWord } from '~utils/vocab';
 import { lookupPhonetic } from '~utils/phonetic';
@@ -12,8 +12,8 @@ export interface WordLookup {
     rect: WordHit['rect'];
     status: 'loading' | 'done' | 'error';
     translation: string;
-    /** The error is that the translation model has to be downloaded first. */
-    modelMissing?: boolean;
+    /** The error is that this has to be set up first. */
+    missing?: MissingSetup;
     /** How many times the word has now been looked up (1 the first time). */
     count: number;
     /** False when this click took a saved (highlighted) word out of the vocabulary. */
@@ -104,7 +104,7 @@ export const useCaptionWordLookup = (enabled: boolean) => {
             } catch (error) {
                 // The lookup still counts: the user did not know the word, whether or not a translation came back.
                 const result = await save('');
-                if (request === latest.current) show({ word, rect, status: 'error', modelMissing: error instanceof LocalModelMissingError, translation: '', sentence: context, ...result, count: 1 });
+                if (request === latest.current) show({ word, rect, status: 'error', missing: error instanceof TranslationSetupError ? error.missing : undefined, translation: '', sentence: context, ...result, count: 1 });
             }
         };
 
