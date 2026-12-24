@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Alert, Typography, Input, Button } from 'antd';
+import Alert from 'antd/es/alert';
+import Typography from 'antd/es/typography';
+import Input from 'antd/es/input';
+import Button from 'antd/es/button';
 import { getApiKeySourceUrl } from '~/components/options/ai-settings/utils/service-helpers';
 import { testAPIKey } from '~/components/options/ai-settings/utils/api-test-service';
 import messageManager from '~/utils/message-manager';

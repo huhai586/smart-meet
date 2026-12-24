@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { Input, Dropdown, Empty, Spin, Modal } from 'antd';
-import {
-  SearchOutlined,
-  EyeOutlined,
-  CloudDownloadOutlined,
-  DownloadOutlined,
-  DeleteOutlined,
-  EllipsisOutlined,
-  FileTextOutlined,
-} from '@ant-design/icons';
+import Input from 'antd/es/input';
+import Dropdown from 'antd/es/dropdown';
+import Empty from 'antd/es/empty';
+import Spin from 'antd/es/spin';
+import Modal from 'antd/es/modal';
+import SearchOutlined from '@ant-design/icons/es/icons/SearchOutlined';
+import EyeOutlined from '@ant-design/icons/es/icons/EyeOutlined';
+import CloudDownloadOutlined from '@ant-design/icons/es/icons/CloudDownloadOutlined';
+import DownloadOutlined from '@ant-design/icons/es/icons/DownloadOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
+import EllipsisOutlined from '@ant-design/icons/es/icons/EllipsisOutlined';
+import FileTextOutlined from '@ant-design/icons/es/icons/FileTextOutlined';
 import styled from 'styled-components';
 import dayjs from 'dayjs';
 import type { DriveFile } from './types';

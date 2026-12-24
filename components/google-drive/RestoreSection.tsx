@@ -1,11 +1,11 @@
 import React, { useRef } from 'react';
-import { Dropdown, Spin, Upload } from 'antd';
-import {
-  SyncOutlined,
-  UploadOutlined,
-  EllipsisOutlined,
-  CloudDownloadOutlined,
-} from '@ant-design/icons';
+import Dropdown from 'antd/es/dropdown';
+import Spin from 'antd/es/spin';
+import Upload from 'antd/es/upload';
+import SyncOutlined from '@ant-design/icons/es/icons/SyncOutlined';
+import UploadOutlined from '@ant-design/icons/es/icons/UploadOutlined';
+import EllipsisOutlined from '@ant-design/icons/es/icons/EllipsisOutlined';
+import CloudDownloadOutlined from '@ant-design/icons/es/icons/CloudDownloadOutlined';
 import styled from 'styled-components';
 import FileList from './FileList';
 import type { DriveFile } from './types';

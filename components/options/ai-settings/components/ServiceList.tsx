@@ -1,5 +1,5 @@
 import React from 'react';
-import { theme } from 'antd';
+import theme from 'antd/es/theme';
 import { ServiceListItem, StatusBadge, ServiceIcon } from '~/components/options/ai-settings/components/StyledComponents';
 import { getServiceDisplayName } from '~/components/options/ai-settings/utils/service-helpers';
 import { SUPPORTED_SERVICES, type AIServiceType } from '~/components/options/ai-settings/utils/constants';

@@ -1,107 +1,96 @@
-import { useState, useEffect, useCallback } from "react"
-import translations from './translations';
+import { useCallback, useSyncExternalStore } from "react"
+import en from './translations/en.json';
 import { getCurrentUILanguage } from '../../hooks/useUILanguage';
 import type { Language } from '../languages';
+import { onConfigChanged } from '../appConfig';
 import { getLanguageByCode } from '../languages';
 
-// 默认语言代码
+type Translations = Record<string, string>;
+
 const DEFAULT_LANGUAGE = 'en';
+/** Where the build puts the files (see web_accessible_resources in package.json). */
+const TRANSLATIONS_PATH = 'utils/i18n/translations';
+
+// English is part of every bundle, as the fallback; the other languages are read from their file when used.
+const tables: Record<string, Translations> = { [DEFAULT_LANGUAGE]: en };
+const loading: Record<string, Promise<void>> = {};
+
+const readTranslations = async (langCode: string): Promise<void> => {
+  try {
+    const response = await fetch(chrome.runtime.getURL(`${TRANSLATIONS_PATH}/${langCode}.json`));
+    tables[langCode] = await response.json();
+  } catch (error) {
+    console.error(`Failed to load the ${langCode} translations`, error);
+  } finally {
+    delete loading[langCode];
+  }
+};
+
+/** Makes getTranslation know `langCode`. Until then, or if it fails, texts are in English. */
+export const loadTranslations = async (langCode: string): Promise<void> => {
+  if (tables[langCode]) return;
+  await (loading[langCode] ??= readTranslations(langCode));
+};
 
 // 获取翻译文本
 export const getTranslation = (key: string, langCode: string, params?: Record<string, string>): string => {
-  // 获取指定语言的翻译
-  const langTranslations = translations[langCode] || translations[DEFAULT_LANGUAGE];
-  
-  // 获取翻译文本
-  let text = langTranslations[key] || key;
-  
+  let text = tables[langCode]?.[key] || tables[DEFAULT_LANGUAGE][key] || key;
+
   // 替换参数
   if (params) {
     Object.entries(params).forEach(([paramKey, paramValue]) => {
       text = text.replace(`{${paramKey}}`, paramValue);
     });
   }
-  
+
   return text;
 };
 
-// 创建一个全局缓存的当前UI语言
-let cachedUILanguage: Language | null = null;
+// The UI language of this page, shared by every component: each caption line has several that translate,
+// so they must not load and listen on their own.
+let currentCode = DEFAULT_LANGUAGE;
+let requestedCode = DEFAULT_LANGUAGE;
+let started = false;
+const listeners = new Set<() => void>();
 
-// 设置缓存的UI语言
-export const setCachedLanguage = (language: Language): void => {
-  cachedUILanguage = language;
+/** Switches this page to `language` once its texts are loaded. */
+export const activateLanguage = async ({ code }: Language): Promise<void> => {
+  requestedCode = code;
+  await loadTranslations(code);
+  if (code !== requestedCode || code === currentCode) return; // switched again meanwhile, or nothing new
+  currentCode = code;
+  listeners.forEach((listener) => listener());
 };
 
-// 获取缓存的UI语言代码
-export const getCachedLanguageCode = (): string => {
-  return cachedUILanguage?.code || DEFAULT_LANGUAGE;
+const subscribe = (listener: () => void) => {
+  if (!started) {
+    started = true;
+    void getCurrentUILanguage(); // activates it
+    onConfigChanged((changes) => {
+      if (changes.uiLanguage) void activateLanguage(getLanguageByCode(changes.uiLanguage.value));
+    });
+  }
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 };
 
-// 翻译函数，使用当前缓存的UI语言
-export const t = (key: string, params?: Record<string, string>): string => {
-  return getTranslation(key, getCachedLanguageCode(), params);
-};
-
-// 创建一个事件总线，用于在组件之间通信
-export const languageChangeListeners: Set<(langCode: string) => void> = new Set();
-
-// 触发语言变更事件
-export const triggerLanguageChange = (langCode: string): void => {
-  languageChangeListeners.forEach(listener => listener(langCode));
-};
+// 翻译函数，使用当前UI语言
+export const t = (key: string, params?: Record<string, string>): string => getTranslation(key, currentCode, params);
 
 // i18n Hook
 export const useI18n = () => {
-  const [langCode, setLangCode] = useState<string>(getCachedLanguageCode());
-  
-  // 初始化时从存储中加载UI语言设置
-  useEffect(() => {
-    const loadLanguage = async () => {
-      const currentUILanguage = await getCurrentUILanguage();
-      setCachedLanguage(currentUILanguage);
-      setLangCode(currentUILanguage.code);
-    };
-    
-    loadLanguage();
-    
-    // 监听来自其他组件的UI语言变更消息
-    const handleMessage = (message) => {
-      if (message.action === 'uiLanguageChanged') {
-        const newLangCode = message.languageCode;
-        const newLanguage = getLanguageByCode(newLangCode);
-        if (newLanguage) {
-          setCachedLanguage(newLanguage);
-          setLangCode(newLangCode);
-        }
-      }
-    };
-    
-    // 添加消息监听器
-    chrome.runtime.onMessage.addListener(handleMessage);
-    
-    // 添加到事件总线
-    const handleLanguageChange = (newLangCode: string) => {
-      setLangCode(newLangCode);
-    };
-    languageChangeListeners.add(handleLanguageChange);
-    
-    // 清理函数
-    return () => {
-      chrome.runtime.onMessage.removeListener(handleMessage);
-      languageChangeListeners.delete(handleLanguageChange);
-    };
-  }, []);
-  
-  // 翻译函数
+  const langCode = useSyncExternalStore(subscribe, () => currentCode);
+
   const translate = useCallback((key: string, params?: Record<string, string>): string => {
     return getTranslation(key, langCode, params);
   }, [langCode]);
-  
+
   return {
     t: translate,
     langCode
   };
 };
 
-export default useI18n; 
+export default useI18n;

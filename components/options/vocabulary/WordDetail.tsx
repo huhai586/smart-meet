@@ -1,6 +1,7 @@
 import React from 'react';
-import { BookOutlined, DeleteOutlined } from '@ant-design/icons';
-import { Popconfirm } from 'antd';
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
+import Popconfirm from 'antd/es/popconfirm';
 import dayjs from 'dayjs';
 import { useI18n } from '~utils/i18n';
 import { meetingsOf } from '~utils/vocab-stats';

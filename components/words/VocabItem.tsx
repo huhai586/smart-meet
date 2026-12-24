@@ -1,5 +1,6 @@
 import React from 'react';
-import { BookOutlined, DeleteOutlined } from '@ant-design/icons';
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
 import dayjs from 'dayjs';
 import { useI18n } from '../../utils/i18n';
 import { splitAroundWord, type VocabEntry } from '../../utils/vocab-core';

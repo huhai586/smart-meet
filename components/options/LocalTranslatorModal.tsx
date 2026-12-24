@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Modal, Select, Progress } from 'antd';
-import {
-  CheckCircleFilled,
-  ExclamationCircleFilled,
-  LoadingOutlined,
-  SwapOutlined,
-} from '@ant-design/icons';
+import Modal from 'antd/es/modal';
+import Select from 'antd/es/select';
+import Progress from 'antd/es/progress';
+import CheckCircleFilled from '@ant-design/icons/es/icons/CheckCircleFilled';
+import ExclamationCircleFilled from '@ant-design/icons/es/icons/ExclamationCircleFilled';
+import LoadingOutlined from '@ant-design/icons/es/icons/LoadingOutlined';
+import SwapOutlined from '@ant-design/icons/es/icons/SwapOutlined';
 import styled, { keyframes } from 'styled-components';
 import useI18n from '~utils/i18n';
 import { useLocalTranslatorConfig } from '~hooks/useTranslationProvider';

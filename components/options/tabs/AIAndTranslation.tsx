@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import {
-  RobotOutlined,
-  DeleteOutlined,
-  PlusOutlined,
-  RightOutlined,
-  AppstoreOutlined,
-} from '@ant-design/icons';
-import { Modal, Input } from 'antd';
+import RobotOutlined from '@ant-design/icons/es/icons/RobotOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
+import PlusOutlined from '@ant-design/icons/es/icons/PlusOutlined';
+import RightOutlined from '@ant-design/icons/es/icons/RightOutlined';
+import AppstoreOutlined from '@ant-design/icons/es/icons/AppstoreOutlined';
+import Modal from 'antd/es/modal';
+import Input from 'antd/es/input';
 import styled from 'styled-components';
 import { useI18n } from '~/utils/i18n';
 import AISettings from '~/components/options/ai-settings';

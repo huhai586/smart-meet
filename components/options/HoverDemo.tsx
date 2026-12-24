@@ -1,5 +1,5 @@
 import React from 'react';
-import { Popover } from 'antd';
+import Popover from 'antd/es/popover';
 import './hover-demo.scss';
 
 export const HOVER_DEMO_KIND = {

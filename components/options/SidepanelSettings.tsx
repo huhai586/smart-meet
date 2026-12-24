@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Switch } from 'antd';
-import {
-  FileDoneOutlined,
-  SketchOutlined,
-  HistoryOutlined,
-  TranslationOutlined,
-  CheckCircleOutlined,
-  CodeOutlined,
-  BookOutlined,
-} from '@ant-design/icons';
+import Switch from 'antd/es/switch';
+import FileDoneOutlined from '@ant-design/icons/es/icons/FileDoneOutlined';
+import SketchOutlined from '@ant-design/icons/es/icons/SketchOutlined';
+import HistoryOutlined from '@ant-design/icons/es/icons/HistoryOutlined';
+import TranslationOutlined from '@ant-design/icons/es/icons/TranslationOutlined';
+import CheckCircleOutlined from '@ant-design/icons/es/icons/CheckCircleOutlined';
+import CodeOutlined from '@ant-design/icons/es/icons/CodeOutlined';
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
 import styled from 'styled-components';
 import { useI18n } from '../../utils/i18n';
 import { getConfigValue, setConfigValue } from '~/utils/appConfig';

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Typography, theme } from 'antd';
+import Typography from 'antd/es/typography';
+import theme from 'antd/es/theme';
 
 const { Title, Text } = Typography;
 const { useToken } = theme;

@@ -1,5 +1,4 @@
-export default {
-  // Popup
+{
   "log_captions": "تسجيل تعليقات اجتماع جوجل",
   "show_captions": "عرض التعليقات",
   "show_captions_desc": "فتح اللوحة الجانبية لعرض العرض الرئيسي",
@@ -10,8 +9,6 @@ export default {
   "settings": "الإعدادات",
   "settings_desc": "تكوين الذكاء الاصطناعي، مزامنة البيانات وغيرها",
   "clear_confirm": "هل أنت متأكد من مسح جميع التعليقات؟",
-
-  // Captions
   "translate": "ترجمة",
   "explain": "شرح",
   "polish": "تحسين",
@@ -20,15 +17,11 @@ export default {
   "summary": "ملخص",
   "no_messages": "لا توجد رسائل",
   "no_messages_on_date": "لا توجد رسائل في {date}",
-
-  // Common
   "on": "تشغيل",
   "off": "إيقاف",
   "success": "نجاح",
   "error": "خطأ",
   "language_set": "تم تعيين لغة الترجمة إلى {language}",
-
-  // Settings
   "ai_settings": "إعدادات الذكاء الاصطناعي",
   "gemini_api_config": "تكوين واجهة برمجة تطبيقات Gemini",
   "api_key_desc": "أدخل مفتاح واجهة برمجة تطبيقات Gemini لتمكين ميزات الذكاء الاصطناعي. يمكنك الحصول على مفتاح واجهة برمجة التطبيقات من Google AI Studio.",
@@ -38,8 +31,6 @@ export default {
   "save_settings": "حفظ الإعدادات",
   "settings_saved": "تم حفظ الإعدادات بنجاح!",
   "no_api_key": "ليس لديك مفتاح واجهة برمجة تطبيقات Gemini؟",
-
-  // Google Drive Integration
   "google_drive_integration_desc": "انسخ احتياطيًا واستعد سجلات اجتماعاتك ومفرداتك",
   "google_account_chrome_hint": "يستخدم حساب Google المسجّل الدخول في Chrome. لاستخدام حساب آخر، بدّله في Chrome أولًا.",
   "drive_tab_records": "سجلات الاجتماعات",
@@ -68,8 +59,6 @@ export default {
   "skip": "تخطي",
   "always_overwrite": "استبدال دائمًا",
   "always_skip": "تخطي دائمًا",
-
-  // Export Captions
   "export_captions_text": "تصدير نص التسميات التوضيحية",
   "export_captions_desc": "تصدير تسميات الاجتماع للتاريخ المحدد.",
   "export_captions_button": "تصدير كـ TXT",
@@ -82,14 +71,10 @@ export default {
   "select_meeting_desc": "يرجى اختيار اجتماع للتصدير:",
   "export": "تصدير",
   "reset": "إعادة تعيين",
-
-  // Font Size Control
   "font_size_control": "التحكم في حجم الخط",
   "font_size_control_desc": "اضبط حجم خط التسميات التوضيحية وملخص الذكاء الاصطناعي. كل خطوة تغير الحجم بمقدار 1px عن القيمة الافتراضية.",
   "captions_font_size": "التسميات التوضيحية",
   "summary_font_size": "ملخص الذكاء الاصطناعي",
-
-  // Chat History
   "chat_history": "سجل المحادثة",
   "search_content": "البحث في محتوى المحادثة",
   "search_for": "البحث عن: {term}",
@@ -101,8 +86,6 @@ export default {
   "no_records_for_date": "لم يتم العثور على سجلات محادثة لهذا التاريخ",
   "searching_content": "البحث في محتوى المحادثة...",
   "loading_history": "تحميل سجل المحادثة...",
-
-  // Sidepanel
   "captions": "التعليقات",
   "extension": "الإضافة",
   "translation_records": "ترجمة",
@@ -120,12 +103,8 @@ export default {
   "translate_button_desc": "ترجمة نص التعليقات إلى لغتك المفضلة",
   "polish_button_desc": "تحسين وتنقيح نص التعليقات باستخدام الذكاء الاصطناعي",
   "analysis_button_desc": "احصل على تحليل مفصل ورؤى من التعليقات",
-
-  // Sidebar
   "calendar_view": "عرض التقويم",
   "configure_assistant": "تكوين مساعد الاجتماعات",
-
-  // Summary
   "loading": "جاري التحميل",
   "no_meeting_data": "لا توجد بيانات اجتماع",
   "summary_question": "يرجى تلخيص محتوى اجتماع اليوم",
@@ -138,8 +117,6 @@ export default {
   "summary_empty_state": "لا توجد ملخصات بعد، أدخل سؤالاً أدناه للبدء",
   "search_button": "بحث",
   "submit_button": "إرسال",
-
-  // Extension
   "extension_settings": "إعدادات الإضافة",
   "specific_highlight_words": "كلمات تمييز محددة",
   "specific_highlight_desc": "أضف كلمات أو عبارات محددة ترغب في تمييزها في تعليقات الاجتماع.",
@@ -155,8 +132,6 @@ export default {
   "review_keywords": "راجع وخصص الكلمات الرئيسية المولدة لمجالك. انقر على أي كلمة رئيسية لإزالتها.",
   "apply_keywords": "تطبيق الكلمات الرئيسية",
   "cancel": "إلغاء",
-
-  // Words (Translation Records)
   "longman_3000": "لونجمان 3000",
   "longman_tab_desc": "مراجعة وممارسة مفردات لونجمان 3000 الشائعة",
   "search_words": "بحث عن كلمات...",
@@ -169,7 +144,6 @@ export default {
   "all": "الكل",
   "mastered": "متمكن",
   "translation_history": "سجل الترجمة",
-  "reset": "إعادة تعيين",
   "click_to_translate": "انقر للكشف",
   "clear_history_confirm": "هل أنت متأكد من مسح كل سجل الترجمة؟",
   "clear_history_desc": "لا يمكن التراجع عن هذا الإجراء.",
@@ -177,21 +151,15 @@ export default {
   "no_keep_it": "لا، الاحتفاظ به",
   "history_cleared": "تم مسح سجل الترجمة بنجاح",
   "no_history": "لا يوجد سجل ترجمة بعد. انقر على أي كلمة في التعليقات لترجمتها.",
-
-  // Translation Errors
   "translation_service_not_configured": "خدمة الترجمة غير مكونة. يرجى التحقق من إعدادات API الخاصة بك.",
   "translation_network_error": "خطأ في الشبكة. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.",
   "translation_failed": "فشلت الترجمة",
   "translation_service_unavailable": "خدمة الترجمة غير متاحة حالياً",
   "unexpected_error": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
   "domain_explanation_failed": "فشل في شرح مصطلح المجال. يرجى التحقق من تكوين خدمة الذكاء الاصطناعي.",
-
-  // AI Error Handler
   "ai_service_configuration_required": "مطلوب تكوين خدمة الذكاء الاصطناعي",
   "ai_service_not_configured_message": "خدمة الذكاء الاصطناعي غير مكونة أو غير جاهزة. يرجى الانتقال إلى صفحة الخيارات لتكوين خدمة الذكاء الاصطناعي (OpenAI أو Gemini أو xAI) قبل استخدام ميزات الذكاء الاصطناعي.",
   "go_to_options": "انتقل إلى الخيارات",
-
-  // Clear Captions
   "clear_captions_warning": "تحذير: هذا الإجراء لا يمكن التراجع عنه",
   "clear_captions_warning_desc": "سيؤدي هذا إلى حذف جميع التسميات التوضيحية المسجلة بشكل دائم من مساحة تخزين المتصفح.",
   "clear_all_captions": "مسح جميع التسميات التوضيحية",
@@ -199,23 +167,15 @@ export default {
   "confirm_clear_captions": "تأكيد مسح التسميات التوضيحية",
   "yes_clear_data": "نعم، مسح البيانات",
   "data_cleared_success": "تم مسح البيانات بنجاح",
-
-  // UI Language
   "ui_language": "لغة الواجهة",
   "select_ui_language": "اختر لغة الواجهة",
   "ui_language_desc": "اختر لغة واجهة المستخدم لـ Smart Meet",
   "ui_language_set": "تم تعيين لغة الواجهة إلى {language}",
-
-  // Translation Language
   "select_translation_language": "اختر لغة الترجمة",
   "translation_language_desc": "اختر لغة ترجمة محتوى النص.",
   "translation_language_set": "تم تعيين لغة الترجمة إلى {language}",
-
-  // واجهة الاجتماع
   "meeting_interface": "واجهة الاجتماع",
   "meeting_interface_desc": "تكوين عناصر الواجهة وعناصر التحكم لاجتماعات Google Meet",
-
-  // زر تبديل التعليقات
   "caption_toggle_button": "زر تبديل التعليقات",
   "caption_toggle_button_desc": "عرض زر عائم في صفحات Google Meet لإخفاء/إظهار التعليقات بسرعة",
   "caption_toggle_enabled": "تم تفعيل زر تبديل التعليقات",
@@ -224,31 +184,21 @@ export default {
   "captions_disabled_body": "يعتمد هذا الامتداد على تعليقات Google Meet لاستقبال محتوى الاجتماع. التعليقات معطلة حاليًا — لن يتم التقاط تعليقات جديدة.\n\nأعد تفعيل التعليقات لمواصلة استقبال النصوص.",
   "captions_disabled_reenable": "إعادة تفعيل التعليقات",
   "captions_disabled_dismiss": "فهمت",
-
-  // Sticker Note
   "sticker_note": "ملاحظة لاصقة",
   "sticker_note_desc": "تفعيل الملاحظات اللاصقة لتدوين ملاحظات الاجتماع السريعة",
   "sticker_enabled": "تم تفعيل الملاحظة اللاصقة",
   "sticker_disabled": "تم إلغاء تفعيل الملاحظة اللاصقة",
   "add_note": "إضافة ملاحظة",
-
-  // إعدادات المزامنة التلقائية
   "auto_sync_on_meeting_end": "المزامنة التلقائية عند انتهاء الاجتماع",
   "auto_sync_on_meeting_end_desc": "النسخ الاحتياطي تلقائيًا عند مغادرة مكالمة Google Meet",
   "auto_sync_on_startup": "المزامنة التلقائية عند بدء تشغيل المتصفح",
   "auto_sync_on_startup_desc": "مزامنة سجل الدردشة لآخر 5 أيام تلقائيًا عند بدء تشغيل المتصفح",
-
-  // Google Drive - إضافي
   "backup_to_drive": "النسخ الاحتياطي إلى Drive",
   "backup_title": "النسخ الاحتياطي",
   "backup_title_desc": "قم بعمل نسخة احتياطية من سجل الدردشة الخاص بك إلى Google Drive. يمكن استبدال الملفات الموجودة أو تخطيها.",
-
-  // Google Drive - قسم الاستعادة
   "restore_files": "استعادة الملفات",
   "restore_files_desc": "عرض وإدارة ملفات النسخ الاحتياطي في Google Drive",
   "view_details": "عرض التفاصيل",
-
-  // Google Drive - قائمة الملفات
   "backup_date": "تاريخ النسخ الاحتياطي",
   "modified": "تم التعديل",
   "actions": "الإجراءات",
@@ -265,24 +215,14 @@ export default {
   "no_matching_backup_files": "لم يتم العثور على ملفات نسخ احتياطي مطابقة",
   "no_backup_files": "لم يتم العثور على ملفات نسخ احتياطي",
   "items_count": "{count} عنصر",
-
-  // Google Drive - المصادقة
   "logging_in": "جارٍ تسجيل الدخول...",
   "login_with_google": "تسجيل الدخول باستخدام Google",
-
-  // عرض التقويم
   "chat_history_desc": "عرض والبحث في سجل دردشة الاجتماعات المنظم حسب التاريخ",
   "message": "رسالة",
   "messages": "رسائل",
-
-  // إعدادات الذكاء الاصطناعي
   "save_configuration": "حفظ التكوين",
-
-  // إعدادات الامتداد
   "extension_settings_desc": "تكوين الميزات والسلوكيات الخاصة بالامتداد",
   "select_date": "اختر التاريخ",
-
-  // مزود الترجمة
   "translation_provider": "مزود الترجمة",
   "translation_provider_desc": "اختر مزود خدمة الترجمة",
   "provider_google": "Google Translate",
@@ -319,7 +259,6 @@ export default {
   "deepl_auth_key_required": "مفتاح المصادقة مطلوب",
   "save": "حفظ",
   "translation_provider_set": "تم تعيين مزود الترجمة إلى {provider}",
-  // AI Settings - Provider UI
   "configuration_removed": "تمت إزالة التهيئة",
   "active_service_changed": "تم تغيير الخدمة الافتراضية",
   "optional": "اختياري",
@@ -350,8 +289,6 @@ export default {
   "category_local": "محلي",
   "category_custom": "مخصص",
   "active_badge": "نشط",
-
-  // Summary message UI
   "view_more": "عرض التفاصيل",
   "view_less": "إخفاء التفاصيل",
   "error_request_failed": "فشل الطلب",
@@ -376,8 +313,6 @@ export default {
   "err_desc_model": "لم يتم العثور على النموذج المحدد. جرب التبديل في الإعدادات.",
   "err_title_generic": "حدث خطأ ما",
   "err_desc_generic": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
-
-  // Custom Prompts
   "custom_prompts": "موجهات مخصصة",
   "custom_prompts_desc": "أنشئ قوالب موجهات قابلة لإعادة الاستخدام لملخص الذكاء الاصطناعي.",
   "custom_prompts_empty": "لا توجد موجهات بعد. انقر + للإضافة.",
@@ -390,9 +325,6 @@ export default {
   "prompt_content_placeholder": "أدخل نص الموجه…",
   "select_prompt": "اختر موجهاً",
   "apply_prompts": "تطبيق ({n} محدد)",
-  "save": "حفظ",
-
-  // AI & Translation Tab
   "tab_ai_translation": "إعدادات AI",
   "tab_ai_translation_desc": "مزودو خدمات الذكاء الاصطناعي والمطالبات المخصصة وإعدادات الترجمة",
   "tab_ai_models": "نماذج الخدمة",
@@ -412,8 +344,6 @@ export default {
   "ai_chat_empty_desc": "حدد نطاقًا زمنيًا لبدء محادثة بناءً على سجلات الاجتماعات من تلك الفترة",
   "ai_reading_records": "جارٍ قراءة سجلات الاجتماعات",
   "ai_found_records": "تم العثور على {count}",
-
-  // Popup (additional)
   "extension_name": "Smart Meet",
   "popup_subtitle": "أداة تحسين Google Meet",
   "popup_sidepanel": "اللوحة الجانبية",
@@ -435,8 +365,6 @@ export default {
   "main_controls": "التحكم الرئيسي",
   "quick_actions": "الإجراءات السريعة",
   "recommended": "موصى به",
-
-  // AI Chat Panel - Date Range & Input
   "select_date_range": "اختر نطاق تاريخ الاجتماع",
   "preset_3d": "آخر 3 أيام",
   "preset_7d": "آخر أسبوع",
@@ -458,15 +386,11 @@ export default {
   "default_label": "افتراضي",
   "current_provider": "الحالي: {name}",
   "select_ai": "اختر الذكاء الاصطناعي",
-
-  // Shared UI (General tab)
   "help_and_guide": "المساعدة والدليل",
   "open_welcome_guide": "فتح دليل الترحيب",
   "ui_language_selector_desc": "اختر لغة واجهة المستخدم للإضافة",
   "data_management": "إدارة البيانات",
   "highlight_words_section": "تمييز التسميات التوضيحية",
-
-  // Options tabs
   "tab_ai_models_nav": "نماذج AI",
   "tab_visibility": "الرؤية",
   "tab_translation": "الترجمة",
@@ -522,14 +446,11 @@ export default {
   "tab_calendar": "Google Calendar",
   "tab_data_sync": "سجل الاجتماعات",
   "tab_google_drive": "Google Drive",
-  // Extension section
   "extension_section": "الإضافة",
   "enable_extension": "تفعيل الإضافة",
   "extension_active_desc": "التقاط التسميات التوضيحية نشط في Google Meet",
   "extension_paused_desc": "الإضافة متوقفة — لن يتم التقاط أي تسميات توضيحية",
   "extension_toggle_footer": "تبديل هذا لإيقاف أو استئناف التقاط التسميات التوضيحية دون إلغاء تثبيت الإضافة.",
-
-  // Popup tabs
   "popup_tab_meetings": "اجتماعات",
   "popup_tab_live": "جارٍ الآن",
   "popup_tab_ai": "AI",
@@ -577,14 +498,10 @@ export default {
   "live_open_panel_btn": "فتح لوحة البث المباشر",
   "live_hint": "إدارة الترجمة في الإعدادات",
   "live_manage_settings": "إدارة في الإعدادات ›",
-
-  // Settings tab
   "settings_open_full": "فتح الإعدادات الكاملة",
   "settings_connected": "متصل",
   "settings_not_connected": "غير متصل",
   "settings_sync_range": "نطاق المزامنة",
-
-  // Google Calendar page
   "calendar_page_desc": "مزامنة تقويم Google الخاص بك للحصول على مواعيد الاجتماعات وتلقي التذكيرات",
   "calendar_auto_sync": "المزامنة التلقائية",
   "calendar_sync_frequency": "تكرار المزامنة",
@@ -629,7 +546,6 @@ export default {
   "calendar_all_day": "طوال اليوم",
   "settings_local_data": "البيانات المحلية",
   "settings_local_days": "{n} أيام",
-
   "version_label": "v",
   "sidepanel_disabled_title": "الإضافة معطّلة",
   "sidepanel_disabled_desc": "لا يمكن استقبال التسميات لأن الإضافة متوقفة حاليًا.",
@@ -753,5 +669,5 @@ export default {
   "auto_translate_enabled": "تم تفعيل الترجمة التلقائية",
   "auto_translate_disabled": "تم إيقاف الترجمة التلقائية",
   "translation_frequency": "معدل الترجمة",
-  "translation_frequency_label": "{frequency} ث",
-};
+  "translation_frequency_label": "{frequency} ث"
+}

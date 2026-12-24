@@ -1,7 +1,10 @@
 import React, { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
-import { Button } from 'antd';
-import { CopyOutlined, DownOutlined, ExclamationCircleOutlined, ReloadOutlined } from '@ant-design/icons';
+import Button from 'antd/es/button';
+import CopyOutlined from '@ant-design/icons/es/icons/CopyOutlined';
+import DownOutlined from '@ant-design/icons/es/icons/DownOutlined';
+import ExclamationCircleOutlined from '@ant-design/icons/es/icons/ExclamationCircleOutlined';
+import ReloadOutlined from '@ant-design/icons/es/icons/ReloadOutlined';
 import useI18n from '../../utils/i18n';
 import './ErrorBoundary.scss';
 

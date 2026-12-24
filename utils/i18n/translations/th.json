@@ -1,5 +1,4 @@
-export default {
-  // Popup
+{
   "log_captions": "บันทึกคำบรรยายการประชุม Google",
   "show_captions": "แสดงคำบรรยาย",
   "show_captions_desc": "เปิดแถบด้านข้างเพื่อดูการแสดงหลัก",
@@ -10,8 +9,6 @@ export default {
   "settings": "การตั้งค่า",
   "settings_desc": "กำหนดค่า AI, ซิงค์ข้อมูล และอื่นๆ",
   "clear_confirm": "คุณแน่ใจหรือไม่ว่าต้องการล้างคำบรรยายทั้งหมด?",
-
-  // Captions
   "translate": "แปล",
   "explain": "อธิบาย",
   "polish": "ปรับแต่ง",
@@ -20,15 +17,11 @@ export default {
   "summary": "สรุป",
   "no_messages": "ไม่มีข้อความ",
   "no_messages_on_date": "ไม่มีข้อความเมื่อ {date}",
-
-  // Common
   "on": "เปิด",
   "off": "ปิด",
   "success": "สำเร็จ",
   "error": "ข้อผิดพลาด",
   "language_set": "ตั้งค่าภาษาแปลเป็น {language}",
-
-  // Settings
   "ai_settings": "การตั้งค่า AI",
   "gemini_api_config": "การกำหนดค่า Gemini API",
   "api_key_desc": "ป้อนคีย์ Gemini API ของคุณเพื่อเปิดใช้งานคุณสมบัติ AI คุณสามารถรับคีย์ API ได้จาก Google AI Studio",
@@ -38,8 +31,6 @@ export default {
   "save_settings": "บันทึกการตั้งค่า",
   "settings_saved": "บันทึกการตั้งค่าเรียบร้อยแล้ว!",
   "no_api_key": "ไม่มีคีย์ Gemini API?",
-
-  // Google Drive Integration
   "google_drive_integration_desc": "สำรองและกู้คืนบันทึกการประชุมและคำศัพท์ของคุณ",
   "google_account_chrome_hint": "ใช้บัญชี Google ที่ลงชื่อเข้าใช้ใน Chrome หากต้องการใช้บัญชีอื่น โปรดสลับบัญชีใน Chrome ก่อน",
   "drive_tab_records": "บันทึกการประชุม",
@@ -68,8 +59,6 @@ export default {
   "skip": "ข้าม",
   "always_overwrite": "เขียนทับเสมอ",
   "always_skip": "ข้ามเสมอ",
-
-  // Export Captions
   "export_captions_text": "ส่งออกข้อความคำบรรยาย",
   "export_captions_desc": "ส่งออกคำบรรยายการประชุมสำหรับวันที่เลือก",
   "export_captions_button": "ส่งออกเป็น TXT",
@@ -82,14 +71,10 @@ export default {
   "select_meeting_desc": "กรุณาเลือกการประชุมที่จะส่งออก:",
   "export": "ส่งออก",
   "reset": "รีเซ็ต",
-
-  // Font Size Control
   "font_size_control": "ควบคุมขนาดตัวอักษร",
   "font_size_control_desc": "ปรับขนาดตัวอักษรของคำบรรยายและสรุป AI แยกกัน แต่ละขั้นตอนเปลี่ยนขนาด 1px จากค่าเริ่มต้น",
   "captions_font_size": "คำบรรยาย",
   "summary_font_size": "สรุป AI",
-
-  // Chat History
   "chat_history": "ประวัติการแชท",
   "search_content": "ค้นหาในเนื้อหาแชท",
   "search_for": "ค้นหา: {term}",
@@ -101,8 +86,6 @@ export default {
   "no_records_for_date": "ไม่พบบันทึกแชทสำหรับวันที่นี้",
   "searching_content": "กำลังค้นหาในเนื้อหาแชท...",
   "loading_history": "กำลังโหลดประวัติแชท...",
-
-  // Sidepanel
   "captions": "คำบรรยาย",
   "extension": "ส่วนขยาย",
   "translation_records": "บันทึกการแปล",
@@ -120,12 +103,8 @@ export default {
   "translate_button_desc": "แปลข้อความคำบรรยายเป็นภาษาที่คุณต้องการ",
   "polish_button_desc": "ปรับปรุงและขัดเกลาข้อความคำบรรยายด้วย AI",
   "analysis_button_desc": "รับการวิเคราะห์โดยละเอียดและข้อมูลเชิงลึกจากคำบรรยาย",
-
-  // Sidebar
   "calendar_view": "มุมมองปฏิทิน",
   "configure_assistant": "กำหนดค่าผู้ช่วยการประชุม",
-
-  // Summary
   "loading": "กำลังโหลด",
   "no_meeting_data": "ไม่มีข้อมูลการประชุม",
   "summary_question": "โปรดสรุปเนื้อหาการประชุมวันนี้",
@@ -138,8 +117,6 @@ export default {
   "summary_empty_state": "ยังไม่มีสรุป ป้อนคำถามด้านล่างเพื่อเริ่มต้น",
   "search_button": "ค้นหา",
   "submit_button": "ส่ง",
-
-  // Extension
   "extension_settings": "การตั้งค่าส่วนขยาย",
   "specific_highlight_words": "คำที่เน้นเฉพาะ",
   "specific_highlight_desc": "เพิ่มคำหรือวลีเฉพาะที่คุณต้องการเน้นในคำบรรยายการประชุม",
@@ -155,8 +132,6 @@ export default {
   "review_keywords": "ตรวจสอบและปรับแต่งคำสำคัญที่สร้างขึ้นสำหรับโดเมนของคุณ คลิกที่คำสำคัญใดๆ เพื่อลบออก",
   "apply_keywords": "ใช้คำสำคัญ",
   "cancel": "ยกเลิก",
-
-  // Words (Translation Records)
   "longman_3000": "Longman 3000",
   "longman_tab_desc": "ทบทวนและฝึกฝนคำศัพท์ทั่วไป Longman 3000",
   "search_words": "ค้นหาคำศัพท์...",
@@ -169,7 +144,6 @@ export default {
   "all": "ทั้งหมด",
   "mastered": "เชี่ยวชาญแล้ว",
   "translation_history": "ประวัติการแปล",
-  "reset": "รีเซ็ต",
   "click_to_translate": "คลิกเพื่อดู",
   "clear_history_confirm": "คุณแน่ใจหรือไม่ว่าต้องการล้างประวัติการแปลทั้งหมด?",
   "clear_history_desc": "การกระทำนี้ไม่สามารถเรียกคืนได้",
@@ -177,21 +151,15 @@ export default {
   "no_keep_it": "ไม่ เก็บไว้",
   "history_cleared": "ล้างประวัติการแปลเรียบร้อยแล้ว",
   "no_history": "ยังไม่มีประวัติการแปล คลิกที่คำใดๆ ในคำบรรยายเพื่อแปล",
-
-  // Translation Errors
   "translation_service_not_configured": "บริการแปลภาษาไม่ได้รับการกำหนดค่า กรุณาตรวจสอบการตั้งค่า API ของคุณ",
   "translation_network_error": "ข้อผิดพลาดเครือข่าย กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและลองใหม่อีกครั้ง",
   "translation_failed": "การแปลล้มเหลว",
   "translation_service_unavailable": "บริการแปลภาษาไม่พร้อมใช้งานในขณะนี้",
   "unexpected_error": "เกิดข้อผิดพลาดที่ไม่คาดคิด กรุณาลองใหม่อีกครั้ง",
   "domain_explanation_failed": "ไม่สามารถอธิบายคำศัพท์ในโดเมนได้ กรุณาตรวจสอบการกำหนดค่าบริการ AI ของคุณ",
-
-  // AI Error Handler
   "ai_service_configuration_required": "ต้องการการกำหนดค่าบริการ AI",
   "ai_service_not_configured_message": "บริการ AI ไม่ได้กำหนดค่าหรือไม่พร้อมใช้งาน กรุณาไปที่หน้าตัวเลือกเพื่อกำหนดค่าบริการ AI ของคุณ (OpenAI, Gemini หรือ xAI) ก่อนใช้คุณสมบัติ AI",
   "go_to_options": "ไปที่ตัวเลือก",
-
-  // Clear Captions
   "clear_captions_warning": "คำเตือน: การกระทำนี้ไม่สามารถยกเลิกได้",
   "clear_captions_warning_desc": "การดำเนินการนี้จะลบคำบรรยายที่บันทึกไว้ทั้งหมดออกจากที่จัดเก็บข้อมูลของเบราว์เซอร์ของคุณอย่างถาวร",
   "clear_all_captions": "ล้างคำบรรยายทั้งหมด",
@@ -199,23 +167,15 @@ export default {
   "confirm_clear_captions": "ยืนยันการล้างคำบรรยาย",
   "yes_clear_data": "ใช่ ล้างข้อมูล",
   "data_cleared_success": "ล้างข้อมูลสำเร็จ",
-
-  // UI Language
   "ui_language": "ภาษาอินเทอร์เฟซ",
   "select_ui_language": "เลือกภาษาอินเทอร์เฟซ",
   "ui_language_desc": "เลือกภาษาสำหรับอินเทอร์เฟซผู้ใช้ของ Smart Meet",
   "ui_language_set": "ตั้งค่าภาษาอินเทอร์เฟซเป็น {language}",
-
-  // Translation Language
   "select_translation_language": "เลือกภาษาแปล",
   "translation_language_desc": "เลือกภาษาสำหรับแปลเนื้อหาข้อความ",
   "translation_language_set": "ตั้งค่าภาษาแปลเป็น {language}",
-
-  // อินเทอร์เฟซการประชุม
   "meeting_interface": "อินเทอร์เฟซการประชุม",
   "meeting_interface_desc": "กำหนดค่าองค์ประกอบอินเทอร์เฟซและการควบคุมสำหรับการประชุม Google Meet",
-
-  // ปุ่มสลับคำบรรยาย
   "caption_toggle_button": "ปุ่มสลับคำบรรยาย",
   "caption_toggle_button_desc": "แสดงปุ่มลอยในหน้า Google Meet เพื่อซ่อน/แสดงคำบรรยายอย่างรวดเร็ว",
   "caption_toggle_enabled": "เปิดใช้งานปุ่มสลับคำบรรยายแล้ว",
@@ -224,31 +184,21 @@ export default {
   "captions_disabled_body": "ส่วนขยายนี้ต้องใช้คำบรรยายของ Google Meet เพื่อรับเนื้อหาการประชุม ขณะนี้คำบรรยายปิดอยู่ — คำบรรยายใหม่จะไม่ถูกบันทึก\n\nเปิดใช้คำบรรยายอีกครั้งเพื่อรับการถอดความต่อไป",
   "captions_disabled_reenable": "เปิดใช้คำบรรยายอีกครั้ง",
   "captions_disabled_dismiss": "รับทราบ",
-
-  // Sticker Note
   "sticker_note": "โน้ตสติกเกอร์",
   "sticker_note_desc": "เปิดใช้งานโน้ตสติกเกอร์สำหรับจดบันทึกการประชุมอย่างรวดเร็ว",
   "sticker_enabled": "เปิดใช้งานโน้ตสติกเกอร์แล้ว",
   "sticker_disabled": "ปิดใช้งานโน้ตสติกเกอร์แล้ว",
   "add_note": "เพิ่มโน้ต",
-
-  // การตั้งค่าการซิงค์อัตโนมัติ
   "auto_sync_on_meeting_end": "ซิงค์อัตโนมัติเมื่อสิ้นสุดการประชุม",
   "auto_sync_on_meeting_end_desc": "สำรองข้อมูลอัตโนมัติเมื่อออกจากการโทร Google Meet",
   "auto_sync_on_startup": "ซิงค์อัตโนมัติเมื่อเปิดเบราว์เซอร์",
   "auto_sync_on_startup_desc": "ซิงค์ประวัติการแชท 5 วันล่าสุดโดยอัตโนมัติเมื่อเปิดเบราว์เซอร์",
-
-  // Google Drive - เพิ่มเติม
   "backup_to_drive": "สำรองข้อมูลไปยัง Drive",
   "backup_title": "สำรองข้อมูล",
   "backup_title_desc": "สำรองประวัติการแชทของคุณไปยัง Google Drive ไฟล์ที่มีอยู่สามารถเขียนทับหรือข้ามได้",
-
-  // Google Drive - ส่วนการกู้คืน
   "restore_files": "กู้คืนไฟล์",
   "restore_files_desc": "ดูและจัดการไฟล์สำรองข้อมูลของคุณใน Google Drive",
   "view_details": "ดูรายละเอียด",
-
-  // Google Drive - รายการไฟล์
   "backup_date": "วันที่สำรองข้อมูล",
   "modified": "แก้ไข",
   "actions": "การดำเนินการ",
@@ -265,24 +215,14 @@ export default {
   "no_matching_backup_files": "ไม่พบไฟล์สำรองข้อมูลที่ตรงกัน",
   "no_backup_files": "ไม่พบไฟล์สำรองข้อมูล",
   "items_count": "{count} รายการ",
-
-  // Google Drive - การตรวจสอบสิทธิ์
   "logging_in": "กำลังเข้าสู่ระบบ...",
   "login_with_google": "เข้าสู่ระบบด้วย Google",
-
-  // มุมมองปฏิทิน
   "chat_history_desc": "ดูและค้นหาประวัติการแชทการประชุมที่จัดระเบียบตามวันที่",
   "message": "ข้อความ",
   "messages": "ข้อความ",
-
-  // การตั้งค่า AI
   "save_configuration": "บันทึกการกำหนดค่า",
-
-  // การตั้งค่าส่วนขยาย
   "extension_settings_desc": "กำหนดค่าคุณสมบัติและพฤติกรรมเฉพาะของส่วนขยาย",
   "select_date": "เลือกวันที่",
-
-  // ผู้ให้บริการแปล
   "translation_provider": "ผู้ให้บริการแปล",
   "translation_provider_desc": "เลือกผู้ให้บริการแปลภาษา",
   "provider_google": "Google Translate",
@@ -319,7 +259,6 @@ export default {
   "deepl_auth_key_required": "จำเป็นต้องมีคีย์การยืนยันตัวตน",
   "save": "บันทึก",
   "translation_provider_set": "ตั้งค่าผู้ให้บริการแปลเป็น {provider}",
-  // AI Settings - Provider UI
   "configuration_removed": "ลบการกำหนดค่าแล้ว",
   "active_service_changed": "เปลี่ยนบริการเริ่มต้นแล้ว",
   "optional": "ไม่บังคับ",
@@ -350,8 +289,6 @@ export default {
   "category_local": "ท้องถิ่น",
   "category_custom": "กำหนดเอง",
   "active_badge": "ใช้งานอยู่",
-
-  // Summary message UI
   "view_more": "ดูรายละเอียด",
   "view_less": "ซ่อนรายละเอียด",
   "error_request_failed": "คำขอล้มเหลว",
@@ -376,8 +313,6 @@ export default {
   "err_desc_model": "ไม่พบโมเดลที่เลือก ลองเปลี่ยนเป็นโมเดลอื่นในการตั้งค่า",
   "err_title_generic": "เกิดข้อผิดพลาดบางอย่าง",
   "err_desc_generic": "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดลองอีกครั้ง",
-
-  // Custom Prompts
   "custom_prompts": "พรอมต์ที่กำหนดเอง",
   "custom_prompts_desc": "สร้างเทมเพลตพรอมต์ที่นำมาใช้ซ้ำสำหรับ AI Summary",
   "custom_prompts_empty": "ยังไม่มีพรอมต์ คลิก + เพื่อเพิ่ม",
@@ -390,9 +325,6 @@ export default {
   "prompt_content_placeholder": "ป้อนข้อความพรอมต์…",
   "select_prompt": "เลือกพรอมต์",
   "apply_prompts": "นำไปใช้ ({n} รายการที่เลือก)",
-  "save": "บันทึก",
-
-  // AI & Translation Tab
   "tab_ai_translation": "การตั้งค่า AI",
   "tab_ai_translation_desc": "ผู้ให้บริการ AI พรอมต์ที่กำหนดเอง และการตั้งค่าการแปล",
   "tab_ai_models": "โมเดลบริการ",
@@ -412,8 +344,6 @@ export default {
   "ai_chat_empty_desc": "เลือกช่วงวันที่เพื่อเริ่มบทสนทนาตามบันทึกการประชุมในช่วงเวลานั้น",
   "ai_reading_records": "กำลังอ่านบันทึกการประชุม",
   "ai_found_records": "พบ {count} รายการ",
-
-  // Popup (additional)
   "extension_name": "Smart Meet",
   "popup_subtitle": "เครื่องมือปรับปรุง Google Meet",
   "popup_sidepanel": "แผงด้านข้าง",
@@ -435,8 +365,6 @@ export default {
   "main_controls": "การควบคุมหลัก",
   "quick_actions": "การกระทำด่วน",
   "recommended": "แนะนำ",
-
-  // AI Chat Panel - Date Range & Input
   "select_date_range": "เลือกช่วงวันที่ประชุม",
   "preset_3d": "3 วันที่ผ่านมา",
   "preset_7d": "1 สัปดาห์ที่ผ่านมา",
@@ -458,15 +386,11 @@ export default {
   "default_label": "ค่าเริ่มต้น",
   "current_provider": "ปัจจุบัน: {name}",
   "select_ai": "เลือก AI",
-
-  // Shared UI (General tab)
   "help_and_guide": "ความช่วยเหลือและคู่มือ",
   "open_welcome_guide": "เปิดคู่มือต้อนรับ",
   "ui_language_selector_desc": "เลือกภาษาสำหรับอินเทอร์เฟซส่วนขยาย",
   "data_management": "การจัดการข้อมูล",
   "highlight_words_section": "ไฮไลต์คำบรรยาย",
-
-  // Options tabs
   "tab_ai_models_nav": "โมเดล AI",
   "tab_visibility": "การมองเห็น",
   "tab_translation": "การแปล",
@@ -522,14 +446,11 @@ export default {
   "tab_calendar": "Google Calendar",
   "tab_data_sync": "ประวัติการประชุม",
   "tab_google_drive": "Google Drive",
-  // Extension section
   "extension_section": "ส่วนขยาย",
   "enable_extension": "เปิดใช้งานส่วนขยาย",
   "extension_active_desc": "การจับคำบรรยายใช้งานอยู่ใน Google Meet",
   "extension_paused_desc": "ส่วนขยายหยุดชั่วคราว — จะไม่มีการจับคำบรรยาย",
   "extension_toggle_footer": "สลับเพื่อหยุดชั่วคราวหรือดำเนินการจับคำบรรยายต่อโดยไม่ต้องถอนการติดตั้งส่วนขยาย",
-
-  // Popup tabs
   "popup_tab_meetings": "การประชุม",
   "popup_tab_live": "กำลังดำเนินการ",
   "popup_tab_ai": "AI",
@@ -577,14 +498,10 @@ export default {
   "live_open_panel_btn": "เปิดแผงสด",
   "live_hint": "จัดการการแปลในการตั้งค่า",
   "live_manage_settings": "จัดการในการตั้งค่า ›",
-
-  // Settings tab
   "settings_open_full": "เปิดการตั้งค่าทั้งหมด",
   "settings_connected": "เชื่อมต่อแล้ว",
   "settings_not_connected": "ไม่ได้เชื่อมต่อ",
   "settings_sync_range": "ช่วงการซิงค์",
-
-  // Google Calendar page
   "calendar_page_desc": "ซิงค์ Google Calendar เพื่อรับตารางการประชุมและรับการแจ้งเตือน",
   "calendar_auto_sync": "ซิงค์อัตโนมัติ",
   "calendar_sync_frequency": "ความถี่การซิงค์",
@@ -629,7 +546,6 @@ export default {
   "calendar_all_day": "ทั้งวัน",
   "settings_local_data": "ข้อมูลในเครื่อง",
   "settings_local_days": "{n} วัน",
-
   "version_label": "v",
   "sidepanel_disabled_title": "ส่วนขยายถูกปิดใช้งาน",
   "sidepanel_disabled_desc": "ไม่สามารถรับคำบรรยายได้เนื่องจากส่วนขยายถูกปิดอยู่",
@@ -753,5 +669,5 @@ export default {
   "auto_translate_enabled": "เปิดการแปลอัตโนมัติแล้ว",
   "auto_translate_disabled": "ปิดการแปลอัตโนมัติแล้ว",
   "translation_frequency": "ความถี่ในการแปล",
-  "translation_frequency_label": "{frequency} วินาที",
-};
+  "translation_frequency_label": "{frequency} วินาที"
+}

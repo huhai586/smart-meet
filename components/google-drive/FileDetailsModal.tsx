@@ -1,6 +1,13 @@
 import React from 'react';
-import { Modal, Table, Typography, Space, Tag, Button } from 'antd';
-import { FileTextOutlined, CalendarOutlined, FieldTimeOutlined } from '@ant-design/icons';
+import Modal from 'antd/es/modal';
+import Table from 'antd/es/table';
+import Typography from 'antd/es/typography';
+import Space from 'antd/es/space';
+import Tag from 'antd/es/tag';
+import Button from 'antd/es/button';
+import FileTextOutlined from '@ant-design/icons/es/icons/FileTextOutlined';
+import CalendarOutlined from '@ant-design/icons/es/icons/CalendarOutlined';
+import FieldTimeOutlined from '@ant-design/icons/es/icons/FieldTimeOutlined';
 import type { DriveFile } from './types';
 
 const { Text } = Typography;

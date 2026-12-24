@@ -1,5 +1,5 @@
 import React from "react"
-import { Select } from "antd"
+import Select from "antd/es/select"
 import { supportedLanguages, getLanguageDisplay } from '../../utils/languages';
 import useTranslationLanguage from '../../hooks/useTranslationLanguage';
 import { useI18n } from '../../utils/i18n';

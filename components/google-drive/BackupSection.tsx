@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Switch } from 'antd';
-import { DesktopOutlined, VideoCameraOutlined } from '@ant-design/icons';
+import Switch from 'antd/es/switch';
+import DesktopOutlined from '@ant-design/icons/es/icons/DesktopOutlined';
+import VideoCameraOutlined from '@ant-design/icons/es/icons/VideoCameraOutlined';
 import styled from 'styled-components';
 import useI18n from '~utils/i18n';
 import { getConfigValue, setConfigValue } from '~utils/appConfig';

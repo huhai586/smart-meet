@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Button } from 'antd';
-import {
-    TranslationOutlined,
-    CheckCircleOutlined,
-    CodeOutlined
-} from '@ant-design/icons';
+import Button from 'antd/es/button';
+import TranslationOutlined from '@ant-design/icons/es/icons/TranslationOutlined';
+import CheckCircleOutlined from '@ant-design/icons/es/icons/CheckCircleOutlined';
+import CodeOutlined from '@ant-design/icons/es/icons/CodeOutlined';
 import { Actions } from '~components/captions/types';
 import useI18n from '../../../utils/i18n';
 import { getConfigValue, onConfigChanged } from '~utils/appConfig';

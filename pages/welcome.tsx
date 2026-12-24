@@ -1,5 +1,9 @@
 import React from 'react';
-import { Card, Button, Typography, Space, Divider } from 'antd';
+import Card from 'antd/es/card';
+import Button from 'antd/es/button';
+import Typography from 'antd/es/typography';
+import Space from 'antd/es/space';
+import Divider from 'antd/es/divider';
 import { useI18n } from '../utils/i18n';
 import GuideAnimation from '../components/common/GuideAnimation';
 import './welcome.scss';

@@ -2,7 +2,9 @@ import {Suspense, useState, useEffect, useRef} from "react";
 import './styles/options.scss';
 import './styles/sidebar.scss';
 import './styles/theme-vars.scss';
-import { message, ConfigProvider, theme } from "antd";
+import message from "antd/es/message";
+import ConfigProvider from "antd/es/config-provider";
+import theme from "antd/es/theme";
 import './utils/dayjs-config'; // Import global dayjs configuration
 import { setDayjsLocale } from './utils/dayjs-config';
 import { useDarkMode } from '~/hooks/useDarkMode';

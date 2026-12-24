@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Spin } from 'antd';
-import { LoadingOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import Spin from 'antd/es/spin';
+import LoadingOutlined from '@ant-design/icons/es/icons/LoadingOutlined';
+import ExclamationCircleOutlined from '@ant-design/icons/es/icons/ExclamationCircleOutlined';
 import MarkdownRenderer from '~components/summary/MarkdownRenderer';
 import { useI18n } from '~/utils/i18n';
 import type { ChatMsg, LoadPhase } from './useAIChat';

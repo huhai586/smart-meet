@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Spin } from 'antd';
-import { CheckCircleFilled, GoogleOutlined } from '@ant-design/icons';
+import Spin from 'antd/es/spin';
+import CheckCircleFilled from '@ant-design/icons/es/icons/CheckCircleFilled';
+import GoogleOutlined from '@ant-design/icons/es/icons/GoogleOutlined';
 import styled from 'styled-components';
 import useI18n from '~utils/i18n';
 import { useGoogleAuth } from '~contexts/GoogleAuthContext';

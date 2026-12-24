@@ -1,6 +1,9 @@
 import React from 'react';
-import { Button, Typography } from 'antd';
-import { UserOutlined, TeamOutlined, SearchOutlined } from '@ant-design/icons';
+import Button from 'antd/es/button';
+import Typography from 'antd/es/typography';
+import UserOutlined from '@ant-design/icons/es/icons/UserOutlined';
+import TeamOutlined from '@ant-design/icons/es/icons/TeamOutlined';
+import SearchOutlined from '@ant-design/icons/es/icons/SearchOutlined';
 
 const { Text } = Typography;
 

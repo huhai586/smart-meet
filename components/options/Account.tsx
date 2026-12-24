@@ -1,6 +1,17 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Card, List, Button, Upload, Spin, message, Modal, Empty, Popconfirm } from 'antd';
-import { FolderOutlined, UploadOutlined, DeleteOutlined, CloudDownloadOutlined } from '@ant-design/icons';
+import Card from 'antd/es/card';
+import List from 'antd/es/list';
+import Button from 'antd/es/button';
+import Upload from 'antd/es/upload';
+import Spin from 'antd/es/spin';
+import message from 'antd/es/message';
+import Modal from 'antd/es/modal';
+import Empty from 'antd/es/empty';
+import Popconfirm from 'antd/es/popconfirm';
+import FolderOutlined from '@ant-design/icons/es/icons/FolderOutlined';
+import UploadOutlined from '@ant-design/icons/es/icons/UploadOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
+import CloudDownloadOutlined from '@ant-design/icons/es/icons/CloudDownloadOutlined';
 import { GoogleDriveService as DriveService } from "~utils/google-drive"
 import dayjs from 'dayjs';
 import openSidePanel from "~utils/open-side-panel";

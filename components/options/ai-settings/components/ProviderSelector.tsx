@@ -3,8 +3,9 @@
  * Apple-style 分类列表，带搜索和自定义 provider 入口
  */
 import React, { useMemo } from 'react';
-import { Input } from 'antd';
-import { SearchOutlined, PlusOutlined } from '@ant-design/icons';
+import Input from 'antd/es/input';
+import SearchOutlined from '@ant-design/icons/es/icons/SearchOutlined';
+import PlusOutlined from '@ant-design/icons/es/icons/PlusOutlined';
 import { providerRegistry, type ProviderDefinition, type ProviderCategory } from '~/utils/ai/provider-registry';
 import type { AIsConfig } from '~/utils/getAI';
 import ProviderIcon from '~/components/common/ProviderIcon';

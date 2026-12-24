@@ -1,6 +1,14 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { Button, Tooltip, Popconfirm } from 'antd';
-import { ReloadOutlined, CopyOutlined, CheckOutlined, ClearOutlined, EditOutlined, CloseOutlined, SyncOutlined } from '@ant-design/icons';
+import Button from 'antd/es/button';
+import Tooltip from 'antd/es/tooltip';
+import Popconfirm from 'antd/es/popconfirm';
+import ReloadOutlined from '@ant-design/icons/es/icons/ReloadOutlined';
+import CopyOutlined from '@ant-design/icons/es/icons/CopyOutlined';
+import CheckOutlined from '@ant-design/icons/es/icons/CheckOutlined';
+import ClearOutlined from '@ant-design/icons/es/icons/ClearOutlined';
+import EditOutlined from '@ant-design/icons/es/icons/EditOutlined';
+import CloseOutlined from '@ant-design/icons/es/icons/CloseOutlined';
+import SyncOutlined from '@ant-design/icons/es/icons/SyncOutlined';
 import styled, { keyframes } from 'styled-components';
 import { cleanupLegacyFlatKeys } from '~/utils/appConfig';
 import PageShell from '~components/options/PageShell';

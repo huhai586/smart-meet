@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Modal } from 'antd';
-import { CheckCircleFilled, CheckOutlined, InfoCircleOutlined, KeyOutlined, LaptopOutlined, MinusOutlined } from '@ant-design/icons';
+import Modal from 'antd/es/modal';
+import CheckCircleFilled from '@ant-design/icons/es/icons/CheckCircleFilled';
+import CheckOutlined from '@ant-design/icons/es/icons/CheckOutlined';
+import InfoCircleOutlined from '@ant-design/icons/es/icons/InfoCircleOutlined';
+import KeyOutlined from '@ant-design/icons/es/icons/KeyOutlined';
+import LaptopOutlined from '@ant-design/icons/es/icons/LaptopOutlined';
+import MinusOutlined from '@ant-design/icons/es/icons/MinusOutlined';
 import { useI18n } from '../../utils/i18n';
 import { localModelState, type LocalModelState } from '../../utils/ai/local-language-model';
 

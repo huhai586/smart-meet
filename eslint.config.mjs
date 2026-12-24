@@ -74,6 +74,16 @@ export default tseslint.config(
             "import/no-self-import": "error",
             "import/no-cycle": "warn",
             "import/no-useless-path-segments": "warn",
+            "@typescript-eslint/no-restricted-imports": ["error", {
+                "paths": [{
+                    "name": "@ant-design/icons",
+                    "message": "The build does not tree-shake: this bundles all 800+ icons. Import one: @ant-design/icons/es/icons/CloseOutlined",
+                }, {
+                    "name": "antd",
+                    "allowTypeImports": true,
+                    "message": "The build does not tree-shake: this bundles all of antd. Import one component: antd/es/button",
+                }],
+            }],
         },
     },
     // Test files configuration with relaxed rules

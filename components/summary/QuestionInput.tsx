@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { SendOutlined, AppstoreOutlined, LaptopOutlined } from '@ant-design/icons';
+import SendOutlined from '@ant-design/icons/es/icons/SendOutlined';
+import AppstoreOutlined from '@ant-design/icons/es/icons/AppstoreOutlined';
+import LaptopOutlined from '@ant-design/icons/es/icons/LaptopOutlined';
 import { useI18n } from '../../utils/i18n';
-import { Tooltip, Popover, Switch } from 'antd';
+import Tooltip from 'antd/es/tooltip';
+import Popover from 'antd/es/popover';
+import Switch from 'antd/es/switch';
 import { type CustomPrompt, getCustomPrompts } from '../../utils/customPrompts';
 import { onConfigChanged } from '../../utils/appConfig';
 

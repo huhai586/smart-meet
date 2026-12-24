@@ -1,5 +1,10 @@
 import React, { useState, useEffect, useCallback } from "react"
-import { Alert, Typography, Button, Spin, Select, Input } from 'antd';
+import Alert from 'antd/es/alert';
+import Typography from 'antd/es/typography';
+import Button from 'antd/es/button';
+import Spin from 'antd/es/spin';
+import Select from 'antd/es/select';
+import Input from 'antd/es/input';
 import { getDefaultModelName } from '~/components/options/ai-settings/utils/service-helpers';
 import { fetchAvailableModels } from '~/components/options/ai-settings/utils/model-service';
 import { type AIServiceType } from '~/components/options/ai-settings/utils/constants';

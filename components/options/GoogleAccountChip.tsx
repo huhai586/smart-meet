@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import { Avatar, Dropdown, type MenuProps } from 'antd';
-import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
+import Avatar from 'antd/es/avatar';
+import Dropdown from 'antd/es/dropdown';
+import type { MenuProps } from 'antd';
+import LogoutOutlined from '@ant-design/icons/es/icons/LogoutOutlined';
+import UserOutlined from '@ant-design/icons/es/icons/UserOutlined';
 import useI18n from '~utils/i18n';
 import useGoogleAccount from '~hooks/useGoogleAccount';
 import { useGoogleAuth } from '~contexts/GoogleAuthContext';

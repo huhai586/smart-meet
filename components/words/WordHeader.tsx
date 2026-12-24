@@ -1,6 +1,7 @@
 import React from 'react';
-import { Button, Typography } from 'antd';
-import { SoundOutlined } from '@ant-design/icons';
+import Button from 'antd/es/button';
+import Typography from 'antd/es/typography';
+import SoundOutlined from '@ant-design/icons/es/icons/SoundOutlined';
 import type { WordDetail } from '../../utils/types/word';
 
 const { Title, Text } = Typography;

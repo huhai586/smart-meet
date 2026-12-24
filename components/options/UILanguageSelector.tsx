@@ -1,8 +1,8 @@
 import React from "react";
-import { Select } from "antd";
+import Select from "antd/es/select";
 import { supportedLanguages, getLanguageDisplay } from '../../utils/languages';
 import useUILanguage from '../../hooks/useUILanguage';
-import { setCachedLanguage, useI18n } from '../../utils/i18n';
+import { useI18n } from '../../utils/i18n';
 import messageManager from '../../utils/message-manager';
 
 const { Option } = Select;
@@ -19,13 +19,6 @@ const UILanguageSelector: React.FC<UILanguageSelectorProps> = ({ compact = false
     const selectedLanguage = supportedLanguages.find(lang => lang.code === value);
     if (selectedLanguage) {
       setLanguage(selectedLanguage);
-      setCachedLanguage(selectedLanguage);
-      
-      // Send message to all open components (popup, sidepanel, options)
-      chrome.runtime.sendMessage({ 
-        action: "uiLanguageChanged", 
-        languageCode: selectedLanguage.code 
-      });
       
       // Show success message
       messageManager.success(t('ui_language_set', { language: selectedLanguage.name }));

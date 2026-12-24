@@ -1,6 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { Dropdown, Input, Segmented, Select, type MenuProps } from 'antd';
-import { BookOutlined, DownloadOutlined, SearchOutlined } from '@ant-design/icons';
+import Dropdown from 'antd/es/dropdown';
+import Input from 'antd/es/input';
+import Segmented from 'antd/es/segmented';
+import Select from 'antd/es/select';
+import type { MenuProps } from 'antd';
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
+import DownloadOutlined from '@ant-design/icons/es/icons/DownloadOutlined';
+import SearchOutlined from '@ant-design/icons/es/icons/SearchOutlined';
 import dayjs from 'dayjs';
 import { useI18n } from '~utils/i18n';
 import useVocab from '~hooks/useVocab';

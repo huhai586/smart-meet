@@ -1,18 +1,16 @@
 import React, { type ComponentType, type ReactNode } from 'react';
-import {
-  SettingOutlined,
-  RobotOutlined,
-  BookOutlined,
-  SwapOutlined,
-  CalendarOutlined,
-  CloudOutlined,
-  CodeOutlined,
-  FontSizeOutlined,
-  SyncOutlined,
-  TranslationOutlined,
-  EllipsisOutlined,
-  ExperimentOutlined,
-} from '@ant-design/icons';
+import SettingOutlined from '@ant-design/icons/es/icons/SettingOutlined';
+import RobotOutlined from '@ant-design/icons/es/icons/RobotOutlined';
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
+import SwapOutlined from '@ant-design/icons/es/icons/SwapOutlined';
+import CalendarOutlined from '@ant-design/icons/es/icons/CalendarOutlined';
+import CloudOutlined from '@ant-design/icons/es/icons/CloudOutlined';
+import CodeOutlined from '@ant-design/icons/es/icons/CodeOutlined';
+import FontSizeOutlined from '@ant-design/icons/es/icons/FontSizeOutlined';
+import SyncOutlined from '@ant-design/icons/es/icons/SyncOutlined';
+import TranslationOutlined from '@ant-design/icons/es/icons/TranslationOutlined';
+import EllipsisOutlined from '@ant-design/icons/es/icons/EllipsisOutlined';
+import ExperimentOutlined from '@ant-design/icons/es/icons/ExperimentOutlined';
 import { OptionsRoute } from '~utils/options-routes';
 import googleDriveIcon from '~images/google/google-drive.svg';
 import googleCalendarIcon from '~images/google/google-calendar.svg';

@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Empty, Modal, Spin } from 'antd';
+import Empty from 'antd/es/empty';
+import Modal from 'antd/es/modal';
+import Spin from 'antd/es/spin';
 import { useI18n } from '~utils/i18n';
 import { GoogleDriveService } from '~utils/google-drive';
 import messageManager from '~utils/message-manager';

@@ -1,5 +1,4 @@
-export default {
-  // Popup
+{
   "log_captions": "Google 회의 자막 기록",
   "show_captions": "자막 표시",
   "show_captions_desc": "사이드 패널을 열어 메인 뷰 표시",
@@ -10,8 +9,6 @@ export default {
   "settings": "설정",
   "settings_desc": "AI 구성, 데이터 동기화 등",
   "clear_confirm": "모든 자막을 지우시겠습니까?",
-
-  // Captions
   "translate": "번역",
   "explain": "설명",
   "polish": "다듬기",
@@ -20,15 +17,11 @@ export default {
   "summary": "요약",
   "no_messages": "메시지 없음",
   "no_messages_on_date": "{date}에 메시지 없음",
-
-  // Common
   "on": "켜기",
   "off": "끄기",
   "success": "성공",
   "error": "오류",
   "language_set": "번역 언어가 {language}(으)로 설정되었습니다",
-
-  // Settings
   "ai_settings": "AI 설정",
   "gemini_api_config": "Gemini API 구성",
   "api_key_desc": "AI 기능을 활성화하려면 Gemini API 키를 입력하세요. Google AI Studio에서 API 키를 얻을 수 있습니다.",
@@ -38,8 +31,6 @@ export default {
   "save_settings": "설정 저장",
   "settings_saved": "설정이 성공적으로 저장되었습니다!",
   "no_api_key": "Gemini API 키가 없으신가요?",
-
-  // Google Drive Integration
   "google_drive_integration_desc": "회의 기록과 단어를 백업하고 복원합니다",
   "google_account_chrome_hint": "Chrome에 로그인된 Google 계정을 사용합니다. 다른 계정을 사용하려면 먼저 Chrome에서 계정을 전환하세요.",
   "drive_tab_records": "회의 기록",
@@ -68,8 +59,6 @@ export default {
   "skip": "건너뛰기",
   "always_overwrite": "항상 덮어쓰기",
   "always_skip": "항상 건너뛰기",
-
-  // Export Captions
   "export_captions_text": "자막 텍스트 내보내기",
   "export_captions_desc": "선택한 날짜의 회의 자막을 내보냅니다.",
   "export_captions_button": "TXT로 내보내기",
@@ -81,15 +70,11 @@ export default {
   "select_meeting_to_export": "내보낼 회의 선택",
   "select_meeting_desc": "내보낼 회의를 선택하세요:",
   "export": "내보내기",
-  "reset": "초기화",
-
-  // Font Size Control
+  "reset": "재설정",
   "font_size_control": "글자 크기 조절",
   "font_size_control_desc": "자막과 AI 요약의 글자 크기를 각각 조절할 수 있습니다. 각 단계는 기본값에서 1px씩 변경됩니다.",
   "captions_font_size": "자막",
   "summary_font_size": "AI 요약",
-
-  // Chat History
   "chat_history": "채팅 기록",
   "search_content": "채팅 내용 검색",
   "search_for": "검색 중: {term}",
@@ -101,8 +86,6 @@ export default {
   "no_records_for_date": "이 날짜에 대한 채팅 기록을 찾을 수 없습니다",
   "searching_content": "채팅 내용 검색 중...",
   "loading_history": "채팅 기록 로딩 중...",
-
-  // Sidepanel
   "captions": "자막",
   "extension": "확장",
   "translation_records": "번역 기록",
@@ -120,12 +103,8 @@ export default {
   "translate_button_desc": "자막 텍스트를 원하는 언어로 번역",
   "polish_button_desc": "AI로 자막 텍스트 개선 및 다듬기",
   "analysis_button_desc": "자막에서 상세한 분석 및 인사이트 얻기",
-
-  // Sidebar
   "calendar_view": "캘린더 보기",
   "configure_assistant": "회의 도우미 구성",
-
-  // Summary
   "loading": "로딩 중",
   "no_meeting_data": "회의 데이터 없음",
   "summary_question": "오늘 회의 내용을 요약해 주세요",
@@ -138,8 +117,6 @@ export default {
   "summary_empty_state": "아직 요약이 없습니다. 아래에 질문을 입력하여 시작하세요",
   "search_button": "검색",
   "submit_button": "제출",
-
-  // Extension
   "extension_settings": "확장 프로그램 설정",
   "specific_highlight_words": "특정 강조 단어",
   "specific_highlight_desc": "회의 캡션에서 강조하고 싶은 특정 단어나 구문을 추가하세요.",
@@ -155,8 +132,6 @@ export default {
   "review_keywords": "도메인에 대해 생성된 키워드를 검토하고 사용자 지정하세요. 키워드를 클릭하여 제거할 수 있습니다.",
   "apply_keywords": "키워드 적용",
   "cancel": "취소",
-
-  // Words (Translation Records)
   "longman_3000": "롱맨 3000",
   "longman_tab_desc": "롱맨 3000 상용 어휘 복습 및 연습",
   "search_words": "단어 검색...",
@@ -169,7 +144,6 @@ export default {
   "all": "전체",
   "mastered": "마스터함",
   "translation_history": "번역 기록",
-  "reset": "재설정",
   "click_to_translate": "클릭하여 확인",
   "clear_history_confirm": "모든 번역 기록을 지우시겠습니까?",
   "clear_history_desc": "이 작업은 취소할 수 없습니다.",
@@ -177,13 +151,9 @@ export default {
   "no_keep_it": "아니요, 유지하기",
   "history_cleared": "번역 기록이 성공적으로 지워졌습니다",
   "no_history": "아직 번역 기록이 없습니다. 자막에서 단어를 클릭하여 번역하세요.",
-
-  // AI Service Messages
   "ai_meeting_content_intro": "이전 회의 내용입니다: ",
   "ai_meeting_assistant_ready": "회의 내용을 이해했습니다. 어떻게 도와드릴까요?",
   "ai_system_prompt_meeting": "You are a helpful assistant for meeting transcripts.",
-
-  // Translation Errors
   "translation_service_not_configured": "번역 서비스가 구성되지 않았습니다. API 설정을 확인해주세요.",
   "translation_network_error": "네트워크 오류입니다. 인터넷 연결을 확인하고 다시 시도해주세요.",
   "translation_failed": "번역에 실패했습니다",
@@ -191,13 +161,9 @@ export default {
   "unexpected_error": "예상치 못한 오류가 발생했습니다. 다시 시도해주세요.",
   "domain_explanation_failed": "도메인 용어 설명에 실패했습니다. AI 서비스 구성을 확인해주세요.",
   "google_translate_rate_limit_error": "자동 번역 호출 빈도가 너무 높습니다. 설정 페이지의 번역 빈도 제어에서 값을 크게 하거나 다른 번역 서비스로 전환해주세요",
-
-  // AI Error Handler
   "ai_service_configuration_required": "AI 서비스 구성이 필요합니다",
   "ai_service_not_configured_message": "AI 서비스가 구성되지 않았거나 준비되지 않았습니다. AI 기능을 사용하기 전에 옵션 페이지로 이동하여 AI 서비스(OpenAI, Gemini 또는 xAI)를 구성해주세요.",
   "go_to_options": "옵션으로 이동",
-
-  // Clear Captions
   "clear_captions_warning": "경고: 이 작업은 되돌릴 수 없습니다",
   "clear_captions_warning_desc": "이렇게 하면 녹화된 모든 캡션이 브라우저 저장소에서 영구적으로 삭제됩니다.",
   "clear_all_captions": "모든 캡션 지우기",
@@ -205,19 +171,13 @@ export default {
   "confirm_clear_captions": "캡션 지우기 확인",
   "yes_clear_data": "예, 데이터 지우기",
   "data_cleared_success": "데이터가 성공적으로 지워졌습니다",
-
-  // UI Language
   "ui_language": "UI 언어",
   "select_ui_language": "UI 언어 선택",
   "ui_language_desc": "Smart Meet의 사용자 인터페이스 언어를 선택하세요",
   "ui_language_set": "UI 언어가 {language}로 설정되었습니다",
-
-  // Translation Language
   "select_translation_language": "번역 언어 선택",
   "translation_language_desc": "텍스트 콘텐츠를 번역할 언어를 선택하세요.",
   "translation_language_set": "번역 언어가 {language}로 설정되었습니다",
-
-  // 번역 서비스 제공업체
   "translation_provider": "번역 서비스 제공업체",
   "translation_provider_desc": "무료 번역 서비스 제공업체 선택",
   "provider_google": "Google 번역",
@@ -254,18 +214,12 @@ export default {
   "deepl_auth_key_required": "인증 키는 필수입니다",
   "save": "저장",
   "translation_provider_set": "번역 서비스 제공업체가 {provider}로 설정되었습니다",
-
-  // 번역 빈도 제어
   "translation_frequency": "번역 빈도 제어",
   "translation_frequency_desc": "이 옵션은 번역 요청의 빈도를 제어합니다. 값이 클수록 요청 빈도가 낮아지고 반대로 작을수록 높아집니다. 이는 너무 높은 요청 빈도가 서비스 제공업체에 의해 거부되는 것을 방지하기 위함입니다",
   "translation_frequency_label": "{frequency}초",
   "translation_frequency_set": "번역 빈도가 {frequency}초로 설정되었습니다",
-
-  // 회의 인터페이스
   "meeting_interface": "회의 인터페이스",
   "meeting_interface_desc": "Google Meet 회의의 인터페이스 요소와 컨트롤을 구성합니다",
-
-  // 자막 토글 버튼
   "caption_toggle_button": "자막 토글 버튼",
   "caption_toggle_button_desc": "Google Meet 페이지에 플로팅 버튼을 표시하여 자막을 빠르게 숨기기/표시할 수 있습니다",
   "caption_toggle_enabled": "자막 토글 버튼이 활성화되었습니다",
@@ -274,15 +228,11 @@ export default {
   "captions_disabled_body": "이 확장 프로그램은 회의 내용을 수신하기 위해 Google Meet 자막 기능을 사용합니다. 현재 자막이 꺼져 있어 새로운 자막을 캡처할 수 없습니다.\n\n자막을 계속 수신하려면 다시 활성화하세요.",
   "captions_disabled_reenable": "자막 다시 활성화",
   "captions_disabled_dismiss": "알겠습니다",
-
-  // Sticker Note
   "sticker_note": "스티커 노트",
   "sticker_note_desc": "빠른 회의 메모를 위한 스티커 노트 활성화",
   "sticker_enabled": "스티커 노트가 활성화되었습니다",
   "sticker_disabled": "스티커 노트가 비활성화되었습니다",
   "add_note": "노트 추가",
-
-  // Guide Animation
   "guide_animation_title": "📱 확장 프로그램 사용법",
   "guide_animation_subtitle": "애니메이션 가이드를 따라 스마트 캡션 경험을 쉽게 시작하세요",
   "guide_step_1_title": "1. Google Meet 회의 참가",
@@ -297,8 +247,6 @@ export default {
   "guide_step_5_desc": "이제 번역, 요약, 내보내기 등 모든 기능을 사용할 수 있습니다!",
   "guide_start_demo": "데모 시작",
   "guide_restart": "다시 시작",
-
-  // Welcome Page
   "welcome_title": "🎉 Smart Meet에 오신 것을 환영합니다",
   "welcome_subtitle": "스마트 요약, 실시간 번역 등을 지원하는 전문 Google Meet 캡션 도구",
   "welcome_quick_start": "빠른 시작",
@@ -314,24 +262,16 @@ export default {
   "welcome_get_started": "시작하기",
   "welcome_open_settings": "설정 열기",
   "welcome_tip": "💡 팁: 확장 프로그램 아이콘 → 옵션을 통해 언제든지 이 페이지를 다시 볼 수 있습니다",
-
-  // 자동 동기화 설정
   "auto_sync_on_meeting_end": "회의 종료 시 자동 동기화",
   "auto_sync_on_meeting_end_desc": "Google Meet 통화를 종료하면 자동으로 백업합니다",
   "auto_sync_on_startup": "브라우저 시작 시 자동 동기화",
   "auto_sync_on_startup_desc": "브라우저 시작 시 최근 5일간의 채팅 기록을 자동으로 동기화합니다",
-
-  // Google Drive - 추가
   "backup_to_drive": "드라이브에 백업",
   "backup_title": "백업",
   "backup_title_desc": "채팅 기록을 Google Drive에 백업합니다. 기존 파일을 덮어쓰거나 건너뛸 수 있습니다.",
-
-  // Google Drive - 복원 섹션
   "restore_files": "파일 복원",
   "restore_files_desc": "Google Drive의 백업 파일을 보고 관리합니다",
   "view_details": "세부정보 보기",
-
-  // Google Drive - 파일 목록
   "backup_date": "백업 날짜",
   "modified": "수정됨",
   "actions": "작업",
@@ -348,23 +288,14 @@ export default {
   "no_matching_backup_files": "일치하는 백업 파일을 찾을 수 없습니다",
   "no_backup_files": "백업 파일을 찾을 수 없습니다",
   "items_count": "{count}개 항목",
-
-  // Google Drive - 인증
   "logging_in": "로그인 중...",
   "login_with_google": "Google로 로그인",
-
-  // 캘린더 보기
   "chat_history_desc": "날짜별로 정리된 회의 채팅 기록 보기 및 검색",
   "message": "개 메시지",
   "messages": "개 메시지",
-
-  // AI 설정
   "save_configuration": "구성 저장",
-
-  // 확장 프로그램 설정
   "extension_settings_desc": "확장 프로그램별 기능 및 동작 구성",
   "select_date": "날짜 선택",
-  // AI Settings - Provider UI
   "configuration_removed": "구성이 삭제되었습니다",
   "active_service_changed": "기본 서비스가 변경되었습니다",
   "optional": "선택 사항",
@@ -395,8 +326,6 @@ export default {
   "category_local": "로컬",
   "category_custom": "사용자 지정",
   "active_badge": "활성",
-
-  // Summary message UI
   "view_more": "자세히 보기",
   "view_less": "접기",
   "error_request_failed": "요청 실패",
@@ -421,8 +350,6 @@ export default {
   "err_desc_model": "선택한 모델을 찾을 수 없습니다. 설정에서 다른 모델로 전환해 보세요.",
   "err_title_generic": "오류 발생",
   "err_desc_generic": "예상치 못한 오류가 발생했습니다. 다시 시도하세요.",
-
-  // Custom Prompts
   "custom_prompts": "커스텀 프롬프트",
   "custom_prompts_desc": "AI 요약을 위한 재사용 가능한 프롬프트 템플릿을 만드세요.",
   "custom_prompts_empty": "프롬프트가 없습니다. +를 클릭하여 추가하세요.",
@@ -435,9 +362,6 @@ export default {
   "prompt_content_placeholder": "프롬프트 텍스트 입력…",
   "select_prompt": "프롬프트 선택",
   "apply_prompts": "적용 ({n}개 선택됨)",
-  "save": "저장",
-
-  // AI & Translation Tab
   "tab_ai_translation": "AI 설정",
   "tab_ai_translation_desc": "AI 서비스, 커스텀 프롬프트 및 번역 설정",
   "tab_ai_models": "서비스 모델",
@@ -457,8 +381,6 @@ export default {
   "ai_chat_empty_desc": "날짜 범위를 선택하면 해당 기간의 회의 기록을 기반으로 대화를 시작할 수 있습니다",
   "ai_reading_records": "회의 기록을 불러오는 중",
   "ai_found_records": "{count}개 찾음",
-
-  // Popup (additional)
   "extension_name": "Smart Meet",
   "popup_subtitle": "Google Meet 향상 도구",
   "popup_sidepanel": "사이드 패널",
@@ -480,8 +402,6 @@ export default {
   "main_controls": "주요 컨트롤",
   "quick_actions": "빠른 작업",
   "recommended": "추천",
-
-  // AI Chat Panel - Date Range & Input
   "select_date_range": "회의 날짜 범위 선택",
   "preset_3d": "최근 3일",
   "preset_7d": "최근 1주일",
@@ -503,15 +423,11 @@ export default {
   "default_label": "기본값",
   "current_provider": "현재: {name}",
   "select_ai": "AI 선택",
-
-  // Shared UI (General tab)
   "help_and_guide": "도움말 및 가이드",
   "open_welcome_guide": "시작 가이드 열기",
   "ui_language_selector_desc": "확장 프로그램 인터페이스 언어 선택",
   "data_management": "데이터 관리",
   "highlight_words_section": "자막 하이라이트",
-
-  // Options tabs
   "tab_ai_models_nav": "AI 모델",
   "tab_visibility": "표시 설정",
   "tab_translation": "번역",
@@ -567,14 +483,11 @@ export default {
   "tab_calendar": "Google Calendar",
   "tab_data_sync": "미팅 기록",
   "tab_google_drive": "Google Drive",
-  // Extension section
   "extension_section": "확장 프로그램",
   "enable_extension": "확장 프로그램 활성화",
   "extension_active_desc": "Google Meet에서 자막 캡처가 활성화되어 있습니다",
   "extension_paused_desc": "확장 프로그램이 일시 중지됨 — 자막이 캡처되지 않습니다",
   "extension_toggle_footer": "확장 프로그램을 제거하지 않고 자막 캡처를 일시 중지하거나 재개하려면 토글하세요.",
-
-  // Popup tabs
   "popup_tab_meetings": "미팅",
   "popup_tab_live": "진행 중",
   "popup_tab_ai": "AI",
@@ -622,14 +535,10 @@ export default {
   "live_open_panel_btn": "라이브 패널 열기",
   "live_hint": "설정에서 번역 관리",
   "live_manage_settings": "설정에서 관리 ›",
-
-  // Settings tab
   "settings_open_full": "전체 설정 열기",
   "settings_connected": "연결됨",
   "settings_not_connected": "연결 안 됨",
   "settings_sync_range": "동기화 범위",
-
-  // Google Calendar page
   "calendar_page_desc": "Google 캘린더를 동기화하여 회의 일정을 확인하고 알림을 받으세요",
   "calendar_auto_sync": "자동 동기화",
   "calendar_sync_frequency": "동기화 빈도",
@@ -674,7 +583,6 @@ export default {
   "calendar_all_day": "종일",
   "settings_local_data": "로컬 데이터",
   "settings_local_days": "{n}일",
-
   "version_label": "v",
   "sidepanel_disabled_title": "확장 프로그램이 비활성화됨",
   "sidepanel_disabled_desc": "확장 프로그램이 꺼져 있어 자막을 수신할 수 없습니다.",
@@ -796,5 +704,5 @@ export default {
   "auto_translate": "자동 번역",
   "auto_translate_desc": "자막이 바뀌면 자동으로 번역합니다",
   "auto_translate_enabled": "자동 번역을 켰습니다",
-  "auto_translate_disabled": "자동 번역을 껐습니다",
-};
+  "auto_translate_disabled": "자동 번역을 껐습니다"
+}

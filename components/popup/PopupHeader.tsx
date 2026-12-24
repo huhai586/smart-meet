@@ -1,5 +1,6 @@
 import React from "react"
-import { LayoutOutlined, SettingOutlined } from "@ant-design/icons"
+import LayoutOutlined from "@ant-design/icons/es/icons/LayoutOutlined"
+import SettingOutlined from "@ant-design/icons/es/icons/SettingOutlined"
 import googleMeetIcon from "~images/google-meet-logo-main-icon.png"
 import openSidePanel from "~utils/open-side-panel"
 import useI18n from "~/utils/i18n"

@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
-import { Card, Button } from 'antd';
+import Card from 'antd/es/card';
+import Button from 'antd/es/button';
 
 export const StyledCard = styled(Card)`
   border-radius: 12px;

@@ -97,6 +97,24 @@
     }
 }
 
+.cw-link {
+    align-self: flex-start;
+    margin-top: 2px;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #8ab4f8;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration: underline;
+    }
+}
+
 .cw-dots {
     display: inline-flex;
     gap: 4px;

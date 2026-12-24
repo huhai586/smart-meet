@@ -1,6 +1,16 @@
 import React, { useState, useEffect, useCallback } from "react"
-import { Modal, Typography, Divider, Button, Spin, Alert, Card, Tag } from 'antd';
-import { SoundOutlined, BookOutlined, GlobalOutlined, FileTextOutlined } from '@ant-design/icons';
+import Modal from 'antd/es/modal';
+import Typography from 'antd/es/typography';
+import Divider from 'antd/es/divider';
+import Button from 'antd/es/button';
+import Spin from 'antd/es/spin';
+import Alert from 'antd/es/alert';
+import Card from 'antd/es/card';
+import Tag from 'antd/es/tag';
+import SoundOutlined from '@ant-design/icons/es/icons/SoundOutlined';
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
+import GlobalOutlined from '@ant-design/icons/es/icons/GlobalOutlined';
+import FileTextOutlined from '@ant-design/icons/es/icons/FileTextOutlined';
 import useI18n from '~utils/i18n';
 import { getCurrentLanguage } from '~hooks/useTranslationLanguage';
 import './WordDetailModal.scss';

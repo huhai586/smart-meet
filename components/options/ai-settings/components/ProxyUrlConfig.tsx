@@ -1,5 +1,7 @@
 import React from 'react';
-import { Input, Typography, theme } from 'antd';
+import Input from 'antd/es/input';
+import Typography from 'antd/es/typography';
+import theme from 'antd/es/theme';
 import { type AIServiceType } from '~/components/options/ai-settings/utils/constants';
 
 const { Text } = Typography;

@@ -2,7 +2,8 @@
  * CustomProviderDialog - 添加自定义 OpenAI-compatible Provider
  */
 import React, { useState } from 'react';
-import { Modal, Input } from 'antd';
+import Modal from 'antd/es/modal';
+import Input from 'antd/es/input';
 import { providerRegistry, type ProviderDefinition } from '~/utils/ai/provider-registry';
 
 interface CustomProviderDialogProps {

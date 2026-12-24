@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { message } from 'antd';
+import message from 'antd/es/message';
 import { useI18n } from '../../utils/i18n';
 import getAiSummary from '../../utils/get-ai-summary';
 import aiServiceManager from '../../utils/ai';

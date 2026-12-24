@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Empty, Popconfirm } from 'antd';
-import { BookOutlined, DeleteOutlined } from '@ant-design/icons';
+import Empty from 'antd/es/empty';
+import Popconfirm from 'antd/es/popconfirm';
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
 import styled from 'styled-components';
 import dayjs from 'dayjs';
 import type { DriveFile } from './types';
@@ -114,6 +116,8 @@ const VocabularyBackup: React.FC<VocabularyBackupProps> = ({ file, onRefresh }) 
     if (await GoogleDriveService.getInstance().deleteFile(file.id)) {
       messageManager.success(t('drive_vocab_deleted'));
       onRefresh();
+    } else {
+      messageManager.error('Failed to delete file from Google Drive');
     }
   };
 

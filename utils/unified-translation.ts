@@ -1,6 +1,6 @@
 import { getCurrentTranslationProvider } from '../hooks/useTranslationProvider';
 import translateByAI from './translate-signal-words';
-import { TranslateFailure, TranslationCenterAction, type TranslateRequest, type TranslateResponse } from './translation-center';
+import { LocalModelMissingError, cleanWord, requestTranslation } from './translation-client';
 import { getCurrentUILanguage } from '../hooks/useUILanguage';
 import { getTranslation } from './i18n';
 import messageManager from './message-manager';
@@ -16,16 +16,11 @@ const setLoading = (loading: boolean) =>
   window.dispatchEvent(new CustomEvent('global-loading-event', { detail: { loading } }));
 
 const translateInCenter = async (text: string, context?: string): Promise<string> => {
-  const request: TranslateRequest = { action: TranslationCenterAction.TRANSLATE, text, context };
   setLoading(true);
   try {
-    const response = (await chrome.runtime.sendMessage(request)) as TranslateResponse | undefined;
-    if (!response) throw new Error('Translation service unavailable');
-    if (response.ok) return response.text;
-    // Without strictNullChecks TypeScript does not narrow on `ok`.
-    const failure = response as Extract<TranslateResponse, { ok: false }>;
-    if (failure.reason === TranslateFailure.LOCAL_MODEL_MISSING) throw await promptLocalModelDownload();
-    throw new Error(failure.message);
+    return await requestTranslation(text, context);
+  } catch (error) {
+    throw error instanceof LocalModelMissingError ? await promptLocalModelDownload() : error;
   } finally {
     setLoading(false);
   }
@@ -133,14 +128,13 @@ export const translateWord = async (word: string, options: TranslateOptions = {}
     throw new Error('Word to translate cannot be empty');
   }
 
-  // 清理单词，移除标点符号
-  const cleanWord = word.replace(/[.,!?;:]$/, '').trim();
-  
+  const cleaned = cleanWord(word);
+
   try {
-    const translatedText = await translateText(cleanWord, options);
+    const translatedText = await translateText(cleaned, options);
     return translatedText;
   } catch (error) {
-    console.error(`[translateWord] Failed to translate word: ${cleanWord}`, error);
+    console.error(`[translateWord] Failed to translate word: ${cleaned}`, error);
     throw error;
   }
 };

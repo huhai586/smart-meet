@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { DatePicker, Select } from 'antd';
+import DatePicker from 'antd/es/date-picker';
+import Select from 'antd/es/select';
 import dayjs, { type Dayjs } from 'dayjs';
 import useI18n from '~/utils/i18n';
 

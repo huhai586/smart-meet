@@ -1,5 +1,8 @@
 import React from 'react';
-import { QuestionCircleOutlined, BulbOutlined, BulbFilled, MessageOutlined } from '@ant-design/icons';
+import QuestionCircleOutlined from '@ant-design/icons/es/icons/QuestionCircleOutlined';
+import BulbOutlined from '@ant-design/icons/es/icons/BulbOutlined';
+import BulbFilled from '@ant-design/icons/es/icons/BulbFilled';
+import MessageOutlined from '@ant-design/icons/es/icons/MessageOutlined';
 import useI18n from '~utils/i18n';
 import googleMeetIcon from '~images/google-meeting-icon.png';
 import { useDarkMode } from '~hooks/useDarkMode';

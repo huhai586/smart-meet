@@ -1,4 +1,3 @@
-import { message } from 'antd';
 import { GOOGLE_SCOPES } from './google-account';
 import type {
     IGoogleDriveService,
@@ -37,7 +36,6 @@ export class GoogleDriveService implements IGoogleDriveService {
 
         if (!chrome?.identity) {
             console.error('Chrome identity API not available');
-            // 不在 background 中使用 message.error
             return false;
         }
 
@@ -52,7 +50,6 @@ export class GoogleDriveService implements IGoogleDriveService {
             return false;
         } catch (error) {
             console.error('Authentication error:', error);
-            // 不在 background 中使用 message.error
             return false;
         }
     }
@@ -74,7 +71,6 @@ export class GoogleDriveService implements IGoogleDriveService {
                     console.error('Chrome runtime error:', chrome.runtime.lastError);
                     const errorMessage = chrome.runtime.lastError.message || 'Unknown error';
                     
-                    // 在 background 中不能使用 message.error，只记录日志
                     console.error(`Authentication error: ${errorMessage}`);
                     
                     // 如果是非交互式且用户未授权，resolve null 而不是 reject
@@ -135,7 +131,6 @@ export class GoogleDriveService implements IGoogleDriveService {
             return await this.createBackupFolder();
         } catch (error) {
             console.error('Error getting backup folder:', error);
-            // 不在 background 中使用 message.error
             throw error;
         }
     }
@@ -165,7 +160,6 @@ export class GoogleDriveService implements IGoogleDriveService {
             return folder;
         } catch (error) {
             console.error('Error creating backup folder:', error);
-            // 不在 background 中使用 message.error
             throw error;
         }
     }
@@ -201,7 +195,6 @@ export class GoogleDriveService implements IGoogleDriveService {
             return data.files || [];
         } catch (error) {
             console.error('Error listing backup files:', error);
-            message.error('Failed to list backup files from Google Drive');
             throw error;
         }
     }
@@ -229,7 +222,6 @@ export class GoogleDriveService implements IGoogleDriveService {
             return data.files || [];
         } catch (error) {
             console.error('Error listing files:', error);
-            message.error('Failed to list files from Google Drive');
             throw error;
         }
     }
@@ -294,7 +286,6 @@ export class GoogleDriveService implements IGoogleDriveService {
             return true;
         } catch (error) {
             console.error('Error uploading file:', error);
-            // 不在 background 中使用 message.error
             return false;
         }
     }
@@ -325,7 +316,6 @@ export class GoogleDriveService implements IGoogleDriveService {
             return true;
         } catch (error) {
             console.error('Error deleting file:', error);
-            message.error('Failed to delete file from Google Drive');
             return false;
         }
     }
@@ -356,7 +346,6 @@ export class GoogleDriveService implements IGoogleDriveService {
             return JSON.parse(content);
         } catch (error) {
             console.error('Error downloading file:', error);
-            message.error('Failed to download file from Google Drive');
             throw error;
         }
     }

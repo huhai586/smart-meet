@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { QuestionCircleOutlined, ReloadOutlined, ExclamationCircleFilled } from '@ant-design/icons';
+import QuestionCircleOutlined from '@ant-design/icons/es/icons/QuestionCircleOutlined';
+import ReloadOutlined from '@ant-design/icons/es/icons/ReloadOutlined';
+import ExclamationCircleFilled from '@ant-design/icons/es/icons/ExclamationCircleFilled';
 import MarkdownRenderer from './MarkdownRenderer';
 import ProviderIcon from '../common/ProviderIcon';
 import { useI18n } from '../../utils/i18n';

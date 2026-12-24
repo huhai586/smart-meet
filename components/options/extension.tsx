@@ -1,27 +1,23 @@
-import {
-  PlusOutlined,
-  TagOutlined,
-  FileTextOutlined,
-  QuestionCircleOutlined,
-  CalendarOutlined,
-  FontSizeOutlined,
-  MinusOutlined,
-  EditOutlined,
-  DeleteOutlined,
-  RobotOutlined,
-  RightOutlined,
-  CheckOutlined,
-} from '@ant-design/icons';
-import {
-  Button,
-  Input,
-  Tag,
-  type InputRef,
-  Modal,
-  Select,
-  DatePicker,
-  Dropdown,
-} from 'antd';
+import PlusOutlined from '@ant-design/icons/es/icons/PlusOutlined';
+import TagOutlined from '@ant-design/icons/es/icons/TagOutlined';
+import FileTextOutlined from '@ant-design/icons/es/icons/FileTextOutlined';
+import QuestionCircleOutlined from '@ant-design/icons/es/icons/QuestionCircleOutlined';
+import CalendarOutlined from '@ant-design/icons/es/icons/CalendarOutlined';
+import FontSizeOutlined from '@ant-design/icons/es/icons/FontSizeOutlined';
+import MinusOutlined from '@ant-design/icons/es/icons/MinusOutlined';
+import EditOutlined from '@ant-design/icons/es/icons/EditOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
+import RobotOutlined from '@ant-design/icons/es/icons/RobotOutlined';
+import RightOutlined from '@ant-design/icons/es/icons/RightOutlined';
+import CheckOutlined from '@ant-design/icons/es/icons/CheckOutlined';
+import Button from 'antd/es/button';
+import Input from 'antd/es/input';
+import Tag from 'antd/es/tag';
+import Modal from 'antd/es/modal';
+import Select from 'antd/es/select';
+import DatePicker from 'antd/es/date-picker';
+import Dropdown from 'antd/es/dropdown';
+import type { InputRef } from 'antd';
 import { TweenOneGroup } from 'rc-tween-one';
 import { useEffect, useRef, useState } from 'react';
 import dayjs, { type Dayjs } from 'dayjs';

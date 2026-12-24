@@ -1,5 +1,8 @@
-import { FileTextOutlined, GlobalOutlined } from "@ant-design/icons"
-import { Card, Tag, Typography } from 'antd';
+import FileTextOutlined from "@ant-design/icons/es/icons/FileTextOutlined"
+import GlobalOutlined from "@ant-design/icons/es/icons/GlobalOutlined"
+import Card from 'antd/es/card';
+import Tag from 'antd/es/tag';
+import Typography from 'antd/es/typography';
 import React from 'react';
 import type { WordDetail } from '../utils/types/word';
 import useI18n from '~utils/i18n';

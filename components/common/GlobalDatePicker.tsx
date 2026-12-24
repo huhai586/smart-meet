@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { DatePicker, Button } from 'antd';
-import { CalendarOutlined } from '@ant-design/icons';
+import DatePicker from 'antd/es/date-picker';
+import Button from 'antd/es/button';
+import CalendarOutlined from '@ant-design/icons/es/icons/CalendarOutlined';
 import { useDateContext } from '../../contexts/DateContext';
 import dayjs from 'dayjs';
 import './GlobalDatePicker.scss';

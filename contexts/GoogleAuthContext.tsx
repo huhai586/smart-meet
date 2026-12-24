@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react"
 import type { ReactNode } from 'react';
-import { message } from 'antd';
+import message from 'antd/es/message';
 import { GoogleDriveService } from '~utils/google-drive';
 import useI18n from '~utils/i18n';
 import {

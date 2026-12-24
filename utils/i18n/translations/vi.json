@@ -1,5 +1,4 @@
-export default {
-  // Popup
+{
   "log_captions": "Ghi lại phụ đề cuộc họp Google",
   "show_captions": "Hiển thị phụ đề",
   "show_captions_desc": "Mở thanh bên để xem màn hình chính",
@@ -10,8 +9,6 @@ export default {
   "settings": "Cài đặt",
   "settings_desc": "Cấu hình AI, đồng bộ hóa dữ liệu và nhiều hơn nữa",
   "clear_confirm": "Bạn có chắc chắn muốn xóa tất cả phụ đề?",
-
-  // Captions
   "translate": "Dịch",
   "explain": "Giải thích",
   "polish": "Chỉnh sửa",
@@ -20,15 +17,11 @@ export default {
   "summary": "Tóm tắt",
   "no_messages": "Không có tin nhắn",
   "no_messages_on_date": "Không có tin nhắn vào {date}",
-
-  // Common
   "on": "Bật",
   "off": "Tắt",
   "success": "Thành công",
   "error": "Lỗi",
   "language_set": "Đã đặt ngôn ngữ dịch thành {language}",
-
-  // Settings
   "ai_settings": "Cài đặt AI",
   "gemini_api_config": "Cấu hình Gemini API",
   "api_key_desc": "Nhập khóa Gemini API của bạn để kích hoạt các tính năng AI. Bạn có thể lấy khóa API từ Google AI Studio.",
@@ -38,8 +31,6 @@ export default {
   "save_settings": "Lưu cài đặt",
   "settings_saved": "Đã lưu cài đặt thành công!",
   "no_api_key": "Không có khóa Gemini API?",
-
-  // Google Drive Integration
   "google_drive_integration_desc": "Sao lưu và khôi phục hồ sơ cuộc họp và từ vựng của bạn",
   "google_account_chrome_hint": "Dùng tài khoản Google đang đăng nhập trong Chrome. Để dùng tài khoản khác, hãy chuyển tài khoản trong Chrome trước.",
   "drive_tab_records": "Biên bản cuộc họp",
@@ -68,8 +59,6 @@ export default {
   "skip": "Bỏ qua",
   "always_overwrite": "Luôn ghi đè",
   "always_skip": "Luôn bỏ qua",
-
-  // Export Captions
   "export_captions_text": "Xuất văn bản phụ đề",
   "export_captions_desc": "Xuất phụ đề cuộc họp cho ngày đã chọn.",
   "export_captions_button": "Xuất dạng TXT",
@@ -82,14 +71,10 @@ export default {
   "select_meeting_desc": "Vui lòng chọn một cuộc họp để xuất:",
   "export": "Xuất",
   "reset": "Đặt lại",
-
-  // Font Size Control
   "font_size_control": "Điều chỉnh cỡ chữ",
   "font_size_control_desc": "Điều chỉnh cỡ chữ của phụ đề và tóm tắt AI riêng biệt. Mỗi bước thay đổi 1px so với mặc định.",
   "captions_font_size": "Phụ đề",
   "summary_font_size": "Tóm tắt AI",
-
-  // Chat History
   "chat_history": "Lịch sử trò chuyện",
   "search_content": "Tìm kiếm trong nội dung trò chuyện",
   "search_for": "Tìm kiếm: {term}",
@@ -101,8 +86,6 @@ export default {
   "no_records_for_date": "Không tìm thấy bản ghi trò chuyện cho ngày này",
   "searching_content": "Đang tìm kiếm trong nội dung trò chuyện...",
   "loading_history": "Đang tải lịch sử trò chuyện...",
-
-  // Sidepanel
   "captions": "Phụ đề",
   "extension": "Tiện ích mở rộng",
   "translation_records": "Bản ghi dịch",
@@ -120,12 +103,8 @@ export default {
   "translate_button_desc": "Dịch văn bản phụ đề sang ngôn ngữ ưa thích của bạn",
   "polish_button_desc": "Cải thiện và tinh chỉnh văn bản phụ đề bằng AI",
   "analysis_button_desc": "Nhận phân tích chi tiết và thông tin chi tiết từ phụ đề",
-
-  // Sidebar
   "calendar_view": "Xem lịch",
   "configure_assistant": "Cấu hình trợ lý cuộc họp",
-
-  // Summary
   "loading": "Đang tải",
   "no_meeting_data": "Không có dữ liệu cuộc họp",
   "summary_question": "Vui lòng tóm tắt nội dung cuộc họp hôm nay",
@@ -138,8 +117,6 @@ export default {
   "summary_empty_state": "Chưa có tóm tắt, nhập câu hỏi bên dưới để bắt đầu",
   "search_button": "Tìm kiếm",
   "submit_button": "Gửi",
-
-  // Extension
   "extension_settings": "Cài Đặt Tiện Ích Mở Rộng",
   "specific_highlight_words": "Từ đánh dấu cụ thể",
   "specific_highlight_desc": "Thêm các từ hoặc cụm từ cụ thể mà bạn muốn đánh dấu trong phụ đề cuộc họp.",
@@ -155,8 +132,6 @@ export default {
   "review_keywords": "Xem xét và tùy chỉnh các từ khóa đã tạo cho lĩnh vực của bạn. Nhấp vào bất kỳ từ khóa nào để xóa nó.",
   "apply_keywords": "Áp dụng từ khóa",
   "cancel": "Hủy",
-
-  // Words (Translation Records)
   "longman_3000": "Longman 3000",
   "longman_tab_desc": "Xem lại và luyện tập từ vựng thông dụng Longman 3000",
   "search_words": "Tìm kiếm từ...",
@@ -169,7 +144,6 @@ export default {
   "all": "Tất cả",
   "mastered": "Đã thành thạo",
   "translation_history": "Lịch sử dịch",
-  "reset": "Đặt lại",
   "click_to_translate": "Nhấp để hiển thị",
   "clear_history_confirm": "Bạn có chắc chắn muốn xóa tất cả lịch sử dịch?",
   "clear_history_desc": "Hành động này không thể hoàn tác.",
@@ -177,21 +151,15 @@ export default {
   "no_keep_it": "Không, giữ lại",
   "history_cleared": "Đã xóa lịch sử dịch thành công",
   "no_history": "Chưa có lịch sử dịch. Nhấp vào bất kỳ từ nào trong phụ đề để dịch.",
-
-  // Translation Errors
   "translation_service_not_configured": "Dịch vụ dịch thuật chưa được cấu hình. Vui lòng kiểm tra cài đặt API của bạn.",
   "translation_network_error": "Lỗi mạng. Vui lòng kiểm tra kết nối internet và thử lại.",
   "translation_failed": "Dịch thuật thất bại",
   "translation_service_unavailable": "Dịch vụ dịch thuật hiện không khả dụng",
   "unexpected_error": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại.",
   "domain_explanation_failed": "Không thể giải thích thuật ngữ miền. Vui lòng kiểm tra cấu hình dịch vụ AI của bạn.",
-
-  // AI Error Handler
   "ai_service_configuration_required": "Cần cấu hình dịch vụ AI",
   "ai_service_not_configured_message": "Dịch vụ AI chưa được cấu hình hoặc chưa sẵn sàng. Vui lòng đi đến trang Tùy chọn để cấu hình dịch vụ AI của bạn (OpenAI, Gemini hoặc xAI) trước khi sử dụng các tính năng AI.",
   "go_to_options": "Đi đến Tùy chọn",
-
-  // Clear Captions
   "clear_captions_warning": "Cảnh báo: Hành động này không thể hoàn tác",
   "clear_captions_warning_desc": "Thao tác này sẽ xóa vĩnh viễn tất cả phụ đề đã ghi khỏi bộ nhớ trình duyệt của bạn.",
   "clear_all_captions": "Xóa tất cả phụ đề",
@@ -199,23 +167,15 @@ export default {
   "confirm_clear_captions": "Xác nhận xóa phụ đề",
   "yes_clear_data": "Có, Xóa Dữ Liệu",
   "data_cleared_success": "Dữ liệu đã được xóa thành công",
-
-  // UI Language
   "ui_language": "Ngôn Ngữ Giao Diện",
   "select_ui_language": "Chọn Ngôn Ngữ Giao Diện",
   "ui_language_desc": "Chọn ngôn ngữ cho giao diện người dùng của Smart Meet",
   "ui_language_set": "Ngôn ngữ giao diện đã được đặt thành {language}",
-
-  // Translation Language
   "select_translation_language": "Chọn Ngôn Ngữ Dịch Thuật",
   "translation_language_desc": "Chọn ngôn ngữ để dịch nội dung văn bản.",
   "translation_language_set": "Ngôn ngữ dịch thuật đã được đặt thành {language}",
-
-  // Giao diện cuộc họp
   "meeting_interface": "Giao diện cuộc họp",
   "meeting_interface_desc": "Cấu hình các thành phần giao diện và điều khiển cho cuộc họp Google Meet",
-
-  // Nút chuyển đổi phụ đề
   "caption_toggle_button": "Nút chuyển đổi phụ đề",
   "caption_toggle_button_desc": "Hiển thị nút nổi trên các trang Google Meet để nhanh chóng ẩn/hiện phụ đề",
   "caption_toggle_enabled": "Đã bật nút chuyển đổi phụ đề",
@@ -224,20 +184,14 @@ export default {
   "captions_disabled_body": "Tiện ích mở rộng này dựa vào phụ đề Google Meet để nhận nội dung cuộc họp. Phụ đề hiện đang tắt — phụ đề mới sẽ không được ghi lại.\n\nBật lại phụ đề để tiếp tục nhận bản chép lời.",
   "captions_disabled_reenable": "Bật lại phụ đề",
   "captions_disabled_dismiss": "Đã hiểu",
-
-  // Sticker Note
   "sticker_note": "Ghi Chú Dán",
   "sticker_note_desc": "Bật ghi chú dán để ghi chú cuộc họp nhanh chóng",
   "sticker_enabled": "Đã bật ghi chú dán",
   "sticker_disabled": "Đã tắt ghi chú dán",
   "add_note": "Thêm Ghi Chú",
-
-  // AI Service Messages
   "ai_meeting_content_intro": "Đây là nội dung cuộc họp trước đó: ",
   "ai_meeting_assistant_ready": "Tôi đã hiểu nội dung cuộc họp. Tôi có thể giúp gì cho bạn?",
   "ai_system_prompt_meeting": "You are a helpful assistant for meeting transcripts.",
-
-  // Guide Animation
   "guide_animation_title": "📱 Cách Sử Dụng Tiện Ích Mở Rộng",
   "guide_animation_subtitle": "Theo dõi hướng dẫn hoạt hình để dễ dàng bắt đầu trải nghiệm phụ đề thông minh",
   "guide_step_1_title": "1. Tham Gia Cuộc Họp Google Meet",
@@ -252,24 +206,16 @@ export default {
   "guide_step_5_desc": "Bây giờ bạn có thể sử dụng dịch thuật, tóm tắt, xuất và tất cả các tính năng khác!",
   "guide_start_demo": "Bắt Đầu Demo",
   "guide_restart": "Khởi Động Lại",
-
-  // Cài đặt đồng bộ tự động
   "auto_sync_on_meeting_end": "Tự động đồng bộ khi kết thúc cuộc họp",
   "auto_sync_on_meeting_end_desc": "Tự động sao lưu khi bạn rời khỏi cuộc gọi Google Meet",
   "auto_sync_on_startup": "Tự động đồng bộ khi khởi động trình duyệt",
   "auto_sync_on_startup_desc": "Tự động đồng bộ lịch sử trò chuyện 5 ngày gần đây khi khởi động trình duyệt",
-
-  // Google Drive - Bổ sung
   "backup_to_drive": "Sao lưu lên Drive",
   "backup_title": "Sao lưu",
   "backup_title_desc": "Sao lưu lịch sử trò chuyện của bạn lên Google Drive. Các tệp hiện có có thể được ghi đè hoặc bỏ qua.",
-
-  // Google Drive - Phần khôi phục
   "restore_files": "Khôi phục tệp",
   "restore_files_desc": "Xem và quản lý các tệp sao lưu của bạn trong Google Drive",
   "view_details": "Xem chi tiết",
-
-  // Google Drive - Danh sách tệp
   "backup_date": "Ngày sao lưu",
   "modified": "Đã sửa đổi",
   "actions": "Hành động",
@@ -286,24 +232,14 @@ export default {
   "no_matching_backup_files": "Không tìm thấy tệp sao lưu phù hợp",
   "no_backup_files": "Không tìm thấy tệp sao lưu",
   "items_count": "{count} mục",
-
-  // Google Drive - Xác thực
   "logging_in": "Đang đăng nhập...",
   "login_with_google": "Đăng nhập bằng Google",
-
-  // Chế độ xem lịch
   "chat_history_desc": "Xem và tìm kiếm lịch sử trò chuyện cuộc họp được sắp xếp theo ngày",
   "message": "tin nhắn",
   "messages": "tin nhắn",
-
-  // Cài đặt AI
   "save_configuration": "Lưu cấu hình",
-
-  // Cài đặt tiện ích mở rộng
   "extension_settings_desc": "Cấu hình các tính năng và hành vi cụ thể của tiện ích mở rộng",
   "select_date": "Chọn ngày",
-
-  // Nhà cung cấp dịch thuật
   "translation_provider": "Nhà cung cấp dịch thuật",
   "translation_provider_desc": "Chọn nhà cung cấp dịch vụ dịch thuật",
   "provider_google": "Google Dịch",
@@ -340,7 +276,6 @@ export default {
   "deepl_auth_key_required": "Khóa xác thực là bắt buộc",
   "save": "Lưu",
   "translation_provider_set": "Nhà cung cấp dịch thuật được đặt thành {provider}",
-  // AI Settings - Provider UI
   "configuration_removed": "Đã xóa cấu hình",
   "active_service_changed": "Đã thay đổi dịch vụ mặc định",
   "optional": "Tùy chọn",
@@ -371,8 +306,6 @@ export default {
   "category_local": "Địa phương",
   "category_custom": "Tùy chỉnh",
   "active_badge": "Đang dùng",
-
-  // Summary message UI
   "view_more": "Xem chi tiết",
   "view_less": "Ẩn chi tiết",
   "error_request_failed": "Yêu cầu thất bại",
@@ -397,8 +330,6 @@ export default {
   "err_desc_model": "Không tìm thấy mô hình đã chọn. Hãy thử chuyển sang mô hình khác trong cài đặt.",
   "err_title_generic": "Đã xảy ra sự cố",
   "err_desc_generic": "Xảy ra lỗi không mong muốn. Vui lòng thử lại.",
-
-  // Custom Prompts
   "custom_prompts": "Prompt tùy chỉnh",
   "custom_prompts_desc": "Tạo các mẫu prompt có thể tái sử dụng cho tóm tắt AI.",
   "custom_prompts_empty": "Chưa có prompt nào. Nhấn + để thêm.",
@@ -411,9 +342,6 @@ export default {
   "prompt_content_placeholder": "Nhập văn bản prompt…",
   "select_prompt": "Chọn prompt",
   "apply_prompts": "Áp dụng ({n} đã chọn)",
-  "save": "Lưu",
-
-  // AI & Translation Tab
   "tab_ai_translation": "Cài đặt AI",
   "tab_ai_translation_desc": "Nhà cung cấp AI, gợi ý tùy chỉnh và cài đặt dịch thuật",
   "tab_ai_models": "Mô hình dịch vụ",
@@ -433,8 +361,6 @@ export default {
   "ai_chat_empty_desc": "Chọn phạm vi ngày để bắt đầu cuộc trò chuyện dựa trên hồ sơ cuộc họp trong khoảng thời gian đó",
   "ai_reading_records": "Đang đọc hồ sơ cuộc họp",
   "ai_found_records": "Tìm thấy {count}",
-
-  // Popup (additional)
   "extension_name": "Smart Meet",
   "popup_subtitle": "Công cụ nâng cao Google Meet",
   "popup_sidepanel": "Bảng bên",
@@ -456,8 +382,6 @@ export default {
   "main_controls": "Điều khiển chính",
   "quick_actions": "Hành động nhanh",
   "recommended": "Được đề xuất",
-
-  // AI Chat Panel - Date Range & Input
   "select_date_range": "Chọn phạm vi ngày họp",
   "preset_3d": "3 ngày gần đây",
   "preset_7d": "1 tuần gần đây",
@@ -479,15 +403,11 @@ export default {
   "default_label": "Mặc định",
   "current_provider": "Hiện tại: {name}",
   "select_ai": "Chọn AI",
-
-  // Shared UI (General tab)
   "help_and_guide": "Trợ giúp & Hướng dẫn",
   "open_welcome_guide": "Mở hướng dẫn chào mừng",
   "ui_language_selector_desc": "Chọn ngôn ngữ giao diện tiện ích mở rộng",
   "data_management": "Quản lý dữ liệu",
   "highlight_words_section": "Tô sáng phụ đề",
-
-  // Options tabs
   "tab_ai_models_nav": "Mô hình AI",
   "tab_visibility": "Khả năng hiển thị",
   "tab_translation": "Dịch thuật",
@@ -543,14 +463,11 @@ export default {
   "tab_calendar": "Google Calendar",
   "tab_data_sync": "Lịch sử cuộc họp",
   "tab_google_drive": "Google Drive",
-  // Extension section
   "extension_section": "Tiện ích mở rộng",
   "enable_extension": "Bật tiện ích mở rộng",
   "extension_active_desc": "Chụp phụ đề đang hoạt động trên Google Meet",
   "extension_paused_desc": "Tiện ích mở rộng bị tạm dừng — không có phụ đề nào được chụp",
   "extension_toggle_footer": "Bật/tắt để tạm dừng hoặc tiếp tục chụp phụ đề mà không cần gỡ cài đặt tiện ích mở rộng.",
-
-  // Popup tabs
   "popup_tab_meetings": "Cuộc họp",
   "popup_tab_live": "Đang diễn ra",
   "popup_tab_ai": "AI",
@@ -598,14 +515,10 @@ export default {
   "live_open_panel_btn": "Mở bảng trực tiếp",
   "live_hint": "Quản lý dịch thuật trong Cài đặt",
   "live_manage_settings": "Quản lý trong Cài đặt ›",
-
-  // Settings tab
   "settings_open_full": "Mở cài đặt đầy đủ",
   "settings_connected": "Đã kết nối",
   "settings_not_connected": "Chưa kết nối",
   "settings_sync_range": "Phạm vi đồng bộ",
-
-  // Google Calendar page
   "calendar_page_desc": "Đồng bộ Google Calendar để nhận lịch họp và thông báo nhắc nhở",
   "calendar_auto_sync": "Tự động đồng bộ",
   "calendar_sync_frequency": "Tần suất đồng bộ",
@@ -650,7 +563,6 @@ export default {
   "calendar_all_day": "Cả ngày",
   "settings_local_data": "Dữ liệu cục bộ",
   "settings_local_days": "{n} ngày",
-
   "version_label": "v",
   "sidepanel_disabled_title": "Tiện ích đã tắt",
   "sidepanel_disabled_desc": "Không thể nhận phụ đề vì tiện ích đang bị tắt.",
@@ -774,5 +686,5 @@ export default {
   "auto_translate_enabled": "Đã bật tự động dịch",
   "auto_translate_disabled": "Đã tắt tự động dịch",
   "translation_frequency": "Tần suất dịch",
-  "translation_frequency_label": "{frequency} giây",
-};
+  "translation_frequency_label": "{frequency} giây"
+}

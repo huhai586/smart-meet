@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
-import { Modal } from 'antd';
+import Modal from 'antd/es/modal';
 import backupService from '../services/BackupService';
 import type { SyncSummary, ConflictData } from '../types';
 import type { ConflictResolutionResult } from '../ConflictModal';

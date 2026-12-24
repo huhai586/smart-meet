@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import { Collapse } from 'antd';
-import { InfoOutlined, TranslationOutlined, CheckCircleOutlined, CodeOutlined } from '@ant-design/icons';
+import Collapse from 'antd/es/collapse';
+import InfoOutlined from '@ant-design/icons/es/icons/InfoOutlined';
+import TranslationOutlined from '@ant-design/icons/es/icons/TranslationOutlined';
+import CheckCircleOutlined from '@ant-design/icons/es/icons/CheckCircleOutlined';
+import CodeOutlined from '@ant-design/icons/es/icons/CodeOutlined';
 import { Actions } from '~components/captions/types';
 import type { AIDataItem } from '~components/captions/types';
 import MarkdownRenderer from '../../summary/MarkdownRenderer';

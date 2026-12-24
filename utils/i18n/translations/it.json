@@ -1,5 +1,4 @@
-export default {
-  // Popup
+{
   "log_captions": "Registra i sottotitoli della riunione Google",
   "show_captions": "Mostra sottotitoli",
   "show_captions_desc": "apri il pannello laterale per mostrare la vista principale",
@@ -10,8 +9,6 @@ export default {
   "settings": "Impostazioni",
   "settings_desc": "configura IA, sincronizza dati e altro",
   "clear_confirm": "Sei sicuro di voler cancellare tutti i sottotitoli?",
-
-  // Captions
   "translate": "Traduci",
   "explain": "Spiega",
   "polish": "Raffina",
@@ -20,15 +17,11 @@ export default {
   "summary": "Riepilogo",
   "no_messages": "Nessun messaggio",
   "no_messages_on_date": "Nessun messaggio il {date}",
-
-  // Common
   "on": "attivo",
   "off": "disattivo",
   "success": "Successo",
   "error": "Errore",
   "language_set": "Lingua di traduzione impostata su {language}",
-
-  // Settings
   "ai_settings": "Impostazioni IA",
   "gemini_api_config": "Configurazione API Gemini",
   "api_key_desc": "Inserisci la tua chiave API Gemini per abilitare le funzionalità di IA. Puoi ottenere la chiave API da Google AI Studio.",
@@ -38,8 +31,6 @@ export default {
   "save_settings": "Salva impostazioni",
   "settings_saved": "Impostazioni salvate con successo!",
   "no_api_key": "Non hai una chiave API Gemini?",
-
-  // Google Drive Integration
   "google_drive_integration_desc": "Salva e ripristina i registri delle riunioni e il vocabolario",
   "google_account_chrome_hint": "Usa l'account Google con cui hai effettuato l'accesso a Chrome. Per usare un altro account, cambialo prima in Chrome.",
   "drive_tab_records": "Verbali delle riunioni",
@@ -68,8 +59,6 @@ export default {
   "skip": "Salta",
   "always_overwrite": "Sovrascrivi sempre",
   "always_skip": "Salta sempre",
-
-  // Export Captions
   "export_captions_text": "Esporta testo sottotitoli",
   "export_captions_desc": "Esporta i sottotitoli della riunione per la data selezionata.",
   "export_captions_button": "Esporta come TXT",
@@ -81,15 +70,11 @@ export default {
   "select_meeting_to_export": "Seleziona riunione da esportare",
   "select_meeting_desc": "Seleziona una riunione da esportare:",
   "export": "Esporta",
-  "reset": "Ripristina",
-
-  // Font Size Control
+  "reset": "Reimposta",
   "font_size_control": "Controllo dimensione font",
   "font_size_control_desc": "Regola la dimensione del font per i sottotitoli e il riepilogo IA. Ogni passo cambia la dimensione di 1px rispetto al valore predefinito.",
   "captions_font_size": "Sottotitoli",
   "summary_font_size": "Riepilogo IA",
-
-  // Chat History
   "chat_history": "Cronologia chat",
   "search_content": "Cerca nel contenuto della chat",
   "search_for": "Ricerca di: {term}",
@@ -101,8 +86,6 @@ export default {
   "no_records_for_date": "Nessuna registrazione chat trovata per questa data",
   "searching_content": "Ricerca nel contenuto della chat...",
   "loading_history": "Caricamento della cronologia chat...",
-
-  // Sidepanel
   "captions": "Sottotitoli",
   "extension": "Estensione",
   "translation_records": "Traduzione",
@@ -120,12 +103,8 @@ export default {
   "translate_button_desc": "Traduci il testo dei sottotitoli nella tua lingua preferita",
   "polish_button_desc": "Migliora e perfeziona il testo dei sottotitoli con l'IA",
   "analysis_button_desc": "Ottieni analisi dettagliate e approfondimenti dai sottotitoli",
-
-  // Sidebar
   "calendar_view": "Vista calendario",
   "configure_assistant": "Configura il tuo assistente per le riunioni",
-
-  // Summary
   "loading": "Caricamento",
   "no_meeting_data": "Nessun dato della riunione",
   "summary_question": "Per favore, riassumi il contenuto della riunione di oggi",
@@ -138,8 +117,6 @@ export default {
   "summary_empty_state": "Nessun riepilogo ancora, inserisci una domanda qui sotto per iniziare",
   "search_button": "Cerca",
   "submit_button": "Invia",
-
-  // Extension
   "extension_settings": "Impostazioni Estensione",
   "specific_highlight_words": "Parole specifiche da evidenziare",
   "specific_highlight_desc": "Aggiungi parole o frasi specifiche che desideri evidenziare nei sottotitoli della riunione.",
@@ -155,8 +132,6 @@ export default {
   "review_keywords": "Rivedi e personalizza le parole chiave generate per il tuo dominio. Clicca su qualsiasi parola chiave per rimuoverla.",
   "apply_keywords": "Applica parole chiave",
   "cancel": "Annulla",
-
-  // Words (Translation Records)
   "longman_3000": "Longman 3000",
   "longman_tab_desc": "Revisione e pratica del vocabolario comune Longman 3000",
   "search_words": "Cerca parole...",
@@ -169,7 +144,6 @@ export default {
   "all": "Tutto",
   "mastered": "Padroneggiato",
   "translation_history": "Cronologia traduzioni",
-  "reset": "Reimposta",
   "click_to_translate": "Fai clic per rivelare",
   "clear_history_confirm": "Sei sicuro di voler cancellare tutta la cronologia delle traduzioni?",
   "clear_history_desc": "Questa azione non può essere annullata.",
@@ -177,13 +151,9 @@ export default {
   "no_keep_it": "No, mantienila",
   "history_cleared": "Cronologia delle traduzioni cancellata con successo",
   "no_history": "Ancora nessuna cronologia delle traduzioni. Clicca su qualsiasi parola nei sottotitoli per tradurla.",
-
-  // AI Service Messages
   "ai_meeting_content_intro": "Ecco il contenuto della riunione precedente: ",
   "ai_meeting_assistant_ready": "Ho capito il contenuto della riunione. Come posso aiutarti?",
   "ai_system_prompt_meeting": "You are a helpful assistant for meeting transcripts.",
-
-  // Guide Animation
   "guide_animation_title": "📱 Come Usare l'Estensione",
   "guide_animation_subtitle": "Segui la guida animata per iniziare facilmente la tua esperienza di sottotitoli intelligenti",
   "guide_step_1_title": "1. Partecipa a una Riunione Google Meet",
@@ -198,8 +168,6 @@ export default {
   "guide_step_5_desc": "Ora puoi usare traduzione, riassunto, esportazione e tutte le altre funzionalità!",
   "guide_start_demo": "Avvia Demo",
   "guide_restart": "Riavvia",
-
-  // Translation Errors
   "translation_service_not_configured": "Il servizio di traduzione non è configurato. Si prega di verificare le impostazioni API.",
   "translation_network_error": "Errore di rete. Si prega di verificare la connessione internet e riprovare.",
   "translation_failed": "Traduzione fallita",
@@ -207,13 +175,9 @@ export default {
   "unexpected_error": "Si è verificato un errore imprevisto. Si prega di riprovare.",
   "domain_explanation_failed": "Impossibile spiegare il termine del dominio. Si prega di verificare la configurazione del servizio IA.",
   "google_translate_rate_limit_error": "La frequenza delle chiamate di traduzione automatica è troppo alta. Si prega di aumentare il valore in Impostazioni - Controllo Frequenza Traduzione, o passare a un altro servizio di traduzione",
-
-  // AI Error Handler
   "ai_service_configuration_required": "Configurazione servizio IA richiesta",
   "ai_service_not_configured_message": "Il servizio IA non è configurato o non è pronto. Si prega di andare alla pagina Opzioni per configurare il servizio IA (OpenAI, Gemini o xAI) prima di utilizzare le funzionalità IA.",
   "go_to_options": "Vai alle Opzioni",
-
-  // Clear Captions
   "clear_captions_warning": "Attenzione: questa azione non può essere annullata",
   "clear_captions_warning_desc": "Ciò eliminerà in modo permanente tutte le didascalie registrate dalla memoria del browser.",
   "clear_all_captions": "Cancella tutte le didascalie",
@@ -221,19 +185,13 @@ export default {
   "confirm_clear_captions": "Conferma cancellazione didascalie",
   "yes_clear_data": "Sì, Cancella Dati",
   "data_cleared_success": "Dati cancellati con successo",
-
-  // UI Language
   "ui_language": "Lingua Interfaccia",
   "select_ui_language": "Seleziona Lingua Interfaccia",
   "ui_language_desc": "Scegli la lingua per l'interfaccia utente di Smart Meet",
   "ui_language_set": "Lingua interfaccia impostata su {language}",
-
-  // Translation Language
   "select_translation_language": "Seleziona Lingua di Traduzione",
   "translation_language_desc": "Scegli la lingua per tradurre il contenuto testuale.",
   "translation_language_set": "Lingua di traduzione impostata su {language}",
-
-  // Fornitore di traduzione
   "translation_provider": "Fornitore di traduzione",
   "translation_provider_desc": "Seleziona il fornitore di servizi di traduzione gratuiti",
   "provider_google": "Google Traduttore",
@@ -270,18 +228,12 @@ export default {
   "deepl_auth_key_required": "La chiave di autenticazione è obbligatoria",
   "save": "Salva",
   "translation_provider_set": "Fornitore di traduzione impostato su {provider}",
-
-  // Controllo della frequenza di traduzione
   "translation_frequency": "Controllo della frequenza di traduzione",
   "translation_frequency_desc": "Questa opzione controlla la frequenza delle richieste di traduzione. Valori più alti significano frequenza di richieste più bassa e viceversa. Questo per evitare che frequenze di richieste elevate vengano rifiutate dai fornitori di servizi",
   "translation_frequency_label": "{frequency}s",
   "translation_frequency_set": "Frequenza di traduzione impostata su {frequency} secondi",
-
-  // Interfaccia riunione
   "meeting_interface": "Interfaccia riunione",
   "meeting_interface_desc": "Configura elementi dell'interfaccia e controlli per le riunioni Google Meet",
-
-  // Pulsante di commutazione sottotitoli
   "caption_toggle_button": "Pulsante di commutazione sottotitoli",
   "caption_toggle_button_desc": "Mostra un pulsante flottante sulle pagine di Google Meet per nascondere/mostrare rapidamente i sottotitoli",
   "caption_toggle_enabled": "Pulsante di commutazione sottotitoli abilitato",
@@ -290,31 +242,21 @@ export default {
   "captions_disabled_body": "Questa estensione si affida ai sottotitoli di Google Meet per ricevere i contenuti della riunione. I sottotitoli sono attualmente disattivati — i nuovi sottotitoli non verranno acquisiti.\n\nRiattiva i sottotitoli per continuare a ricevere le trascrizioni.",
   "captions_disabled_reenable": "Riattiva sottotitoli",
   "captions_disabled_dismiss": "Capito",
-
-  // Sticker Note
   "sticker_note": "Nota Adesiva",
   "sticker_note_desc": "Abilita note adesive per prendere appunti rapidi della riunione",
   "sticker_enabled": "Nota adesiva abilitata",
   "sticker_disabled": "Nota adesiva disabilitata",
   "add_note": "Aggiungi Nota",
-
-  // Impostazioni di sincronizzazione automatica
   "auto_sync_on_meeting_end": "Sincronizzazione automatica alla fine della riunione",
   "auto_sync_on_meeting_end_desc": "Backup automatico quando esci da una chiamata Google Meet",
   "auto_sync_on_startup": "Sincronizzazione automatica all'avvio del browser",
   "auto_sync_on_startup_desc": "Sincronizza automaticamente la cronologia chat degli ultimi 5 giorni all'avvio del browser",
-
-  // Google Drive - Aggiuntivo
   "backup_to_drive": "Backup su Drive",
   "backup_title": "Backup",
   "backup_title_desc": "Esegui il backup della cronologia chat su Google Drive. I file esistenti possono essere sovrascritti o saltati.",
-
-  // Google Drive - Sezione di ripristino
   "restore_files": "Ripristina file",
   "restore_files_desc": "Visualizza e gestisci i tuoi file di backup in Google Drive",
   "view_details": "Visualizza dettagli",
-
-  // Google Drive - Elenco file
   "backup_date": "Data backup",
   "modified": "Modificato",
   "actions": "Azioni",
@@ -331,23 +273,14 @@ export default {
   "no_matching_backup_files": "Nessun file di backup corrispondente trovato",
   "no_backup_files": "Nessun file di backup trovato",
   "items_count": "{count} elementi",
-
-  // Google Drive - Autenticazione
   "logging_in": "Accesso in corso...",
   "login_with_google": "Accedi con Google",
-
-  // Vista calendario
   "chat_history_desc": "Visualizza e cerca la cronologia chat delle riunioni organizzata per data",
   "message": "messaggio",
   "messages": "messaggi",
-
-  // Impostazioni AI
   "save_configuration": "Salva configurazione",
-
-  // Impostazioni estensione
   "extension_settings_desc": "Configura funzionalità e comportamenti specifici dell'estensione",
   "select_date": "Seleziona data",
-  // AI Settings - Provider UI
   "configuration_removed": "Configurazione rimossa",
   "active_service_changed": "Servizio predefinito cambiato",
   "optional": "Opzionale",
@@ -378,8 +311,6 @@ export default {
   "category_local": "Locale",
   "category_custom": "Personalizzato",
   "active_badge": "Attivo",
-
-  // Summary message UI
   "view_more": "Mostra dettagli",
   "view_less": "Nascondi dettagli",
   "error_request_failed": "Richiesta fallita",
@@ -404,8 +335,6 @@ export default {
   "err_desc_model": "Il modello selezionato non è stato trovato. Prova a cambiare modello nelle impostazioni.",
   "err_title_generic": "Qualcosa è andato storto",
   "err_desc_generic": "Si è verificato un errore imprevisto. Riprova.",
-
-  // Custom Prompts
   "custom_prompts": "Prompt personalizzati",
   "custom_prompts_desc": "Crea modelli di prompt riutilizzabili per il riepilogo IA.",
   "custom_prompts_empty": "Nessun prompt. Clicca + per aggiungerne uno.",
@@ -418,9 +347,6 @@ export default {
   "prompt_content_placeholder": "Inserisci il testo del prompt…",
   "select_prompt": "Seleziona prompt",
   "apply_prompts": "Applica ({n} selezionati)",
-  "save": "Salva",
-
-  // AI & Translation Tab
   "tab_ai_translation": "Impostazioni AI",
   "tab_ai_translation_desc": "Fornitori AI, prompt personalizzati e impostazioni di traduzione",
   "tab_ai_models": "Modelli di servizio",
@@ -440,8 +366,6 @@ export default {
   "ai_chat_empty_desc": "Seleziona un intervallo di date per avviare una conversazione basata sui verbali delle riunioni di quel periodo",
   "ai_reading_records": "Lettura dei verbali delle riunioni",
   "ai_found_records": "{count} trovati",
-
-  // Popup (additional)
   "extension_name": "Smart Meet",
   "popup_subtitle": "Strumento di miglioramento Google Meet",
   "popup_sidepanel": "Pannello laterale",
@@ -463,8 +387,6 @@ export default {
   "main_controls": "Controlli principali",
   "quick_actions": "Azioni rapide",
   "recommended": "Consigliato",
-
-  // AI Chat Panel - Date Range & Input
   "select_date_range": "Seleziona intervallo date riunione",
   "preset_3d": "Ultimi 3 giorni",
   "preset_7d": "Ultima 1 settimana",
@@ -486,15 +408,11 @@ export default {
   "default_label": "Predefinito",
   "current_provider": "Attuale: {name}",
   "select_ai": "Seleziona AI",
-
-  // Shared UI (General tab)
   "help_and_guide": "Aiuto e Guida",
   "open_welcome_guide": "Apri la guida di benvenuto",
   "ui_language_selector_desc": "Scegli la lingua dell'interfaccia dell'estensione",
   "data_management": "Gestione dati",
   "highlight_words_section": "Evidenziazioni dei sottotitoli",
-
-  // Options tabs
   "tab_ai_models_nav": "Modelli IA",
   "tab_visibility": "Visibilità",
   "tab_translation": "Traduzione",
@@ -550,14 +468,11 @@ export default {
   "tab_calendar": "Google Calendar",
   "tab_data_sync": "Cronologia riunioni",
   "tab_google_drive": "Google Drive",
-  // Extension section
   "extension_section": "Estensione",
   "enable_extension": "Attiva estensione",
   "extension_active_desc": "Acquisizione sottotitoli attiva su Google Meet",
   "extension_paused_desc": "Estensione in pausa — nessun sottotitolo verrà acquisito",
   "extension_toggle_footer": "Attiva/disattiva per mettere in pausa o riprendere l'acquisizione dei sottotitoli senza disinstallare l'estensione.",
-
-  // Popup tabs
   "popup_tab_meetings": "Riunioni",
   "popup_tab_live": "In corso",
   "popup_tab_ai": "IA",
@@ -605,14 +520,10 @@ export default {
   "live_open_panel_btn": "Apri pannello dal vivo",
   "live_hint": "Gestisci la traduzione nelle impostazioni",
   "live_manage_settings": "Gestisci nelle impostazioni ›",
-
-  // Settings tab
   "settings_open_full": "Apri impostazioni complete",
   "settings_connected": "Connesso",
   "settings_not_connected": "Disconnesso",
   "settings_sync_range": "Intervallo di sincronizzazione",
-
-  // Google Calendar page
   "calendar_page_desc": "Sincronizza Google Calendar per ottenere i programmi delle riunioni e ricevere promemoria",
   "calendar_auto_sync": "Sincronizzazione automatica",
   "calendar_sync_frequency": "Frequenza di sincronizzazione",
@@ -657,7 +568,6 @@ export default {
   "calendar_all_day": "Tutto il giorno",
   "settings_local_data": "Dati locali",
   "settings_local_days": "{n} giorni",
-
   "version_label": "v",
   "sidepanel_disabled_title": "Estensione disabilitata",
   "sidepanel_disabled_desc": "I sottotitoli non possono essere ricevuti perché l'estensione è disattivata.",
@@ -779,5 +689,5 @@ export default {
   "auto_translate": "Traduzione automatica",
   "auto_translate_desc": "Traduci automaticamente i sottotitoli quando cambiano",
   "auto_translate_enabled": "Traduzione automatica attivata",
-  "auto_translate_disabled": "Traduzione automatica disattivata",
-};
+  "auto_translate_disabled": "Traduzione automatica disattivata"
+}

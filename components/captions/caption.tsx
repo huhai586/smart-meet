@@ -1,7 +1,7 @@
 import React, { useEffect, useState, memo, useRef, useCallback } from "react";
 import type { Transcript } from "../../hooks/useTranscripts";
 import useHighLightWords from "../../hooks/useHighLightWords";
-import { useAutoTranslateContent } from "../../hooks/useAutoTranslate";
+import { useAutoTranslateContent } from "../../hooks/useAutoTranslateContent";
 import { useTranslation, useAIInteraction, useLanguageDetection } from "./hooks";
 import { CaptionHeader, AutoTranslationSection, CaptionTimestamp, AIAnswerSection } from "./components";
 import { CaptionTextRenderer } from "./components/CaptionTextRenderer";

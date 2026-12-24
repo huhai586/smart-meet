@@ -1,6 +1,9 @@
 import React from 'react';
 import styled from '@emotion/styled';
-import { Button, Card, List, theme } from 'antd';
+import Button from 'antd/es/button';
+import Card from 'antd/es/card';
+import List from 'antd/es/list';
+import theme from 'antd/es/theme';
 
 interface IconWrapperProps {
   color: string;

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react';
-import { ArrowUpOutlined } from '@ant-design/icons';
+import ArrowUpOutlined from '@ant-design/icons/es/icons/ArrowUpOutlined';
 import ProviderIcon from '~components/common/ProviderIcon';
 import type { ConfiguredProvider } from './useAIChat';
 import useI18n from '~/utils/i18n';

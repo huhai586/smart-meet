@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, Alert, Switch } from 'antd';
-import {
-  GlobalOutlined,
-  FontSizeOutlined,
-  QuestionCircleOutlined,
-  DeleteOutlined,
-  MinusOutlined,
-  PlusOutlined,
-  RightOutlined,
-  PoweroffOutlined,
-} from '@ant-design/icons';
+import Modal from 'antd/es/modal';
+import Alert from 'antd/es/alert';
+import Switch from 'antd/es/switch';
+import GlobalOutlined from '@ant-design/icons/es/icons/GlobalOutlined';
+import FontSizeOutlined from '@ant-design/icons/es/icons/FontSizeOutlined';
+import QuestionCircleOutlined from '@ant-design/icons/es/icons/QuestionCircleOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
+import MinusOutlined from '@ant-design/icons/es/icons/MinusOutlined';
+import PlusOutlined from '@ant-design/icons/es/icons/PlusOutlined';
+import RightOutlined from '@ant-design/icons/es/icons/RightOutlined';
+import PoweroffOutlined from '@ant-design/icons/es/icons/PoweroffOutlined';
 import styled from 'styled-components';
 import { useI18n } from '~/utils/i18n';
 import { getConfigValue, setConfigValue } from '~/utils/appConfig';

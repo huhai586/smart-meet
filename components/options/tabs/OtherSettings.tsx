@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Input, Tag, Modal } from 'antd';
+import Input from 'antd/es/input';
+import Tag from 'antd/es/tag';
+import Modal from 'antd/es/modal';
 import type { InputRef } from 'antd';
-import { TagOutlined, PlusOutlined } from '@ant-design/icons';
+import TagOutlined from '@ant-design/icons/es/icons/TagOutlined';
+import PlusOutlined from '@ant-design/icons/es/icons/PlusOutlined';
 import { TweenOneGroup } from 'rc-tween-one';
 import styled from 'styled-components';
 import { useI18n } from '~/utils/i18n';

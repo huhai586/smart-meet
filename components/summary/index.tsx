@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { Empty } from 'antd';
+import Empty from 'antd/es/empty';
 import EmptyIllustration, { EmptyKind } from '~components/common/EmptyIllustration';
 import { useI18n } from '../../utils/i18n';
 import { useDateContext } from '../../contexts/DateContext';

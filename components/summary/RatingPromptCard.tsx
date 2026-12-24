@@ -1,5 +1,6 @@
 import React from 'react';
-import { CloseOutlined, StarFilled } from '@ant-design/icons';
+import CloseOutlined from '@ant-design/icons/es/icons/CloseOutlined';
+import StarFilled from '@ant-design/icons/es/icons/StarFilled';
 import { useI18n } from '../../utils/i18n';
 import './rating-prompt-card.scss';
 

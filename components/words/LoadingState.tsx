@@ -1,5 +1,6 @@
 import React from 'react';
-import { Spin, Typography } from 'antd';
+import Spin from 'antd/es/spin';
+import Typography from 'antd/es/typography';
 import useI18n from '../../utils/i18n';
 
 const { Text } = Typography;

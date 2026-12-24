@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import {
-  ExportOutlined,
-  FileTextOutlined,
-} from '@ant-design/icons';
-import { DatePicker, Dropdown } from 'antd';
+import ExportOutlined from '@ant-design/icons/es/icons/ExportOutlined';
+import FileTextOutlined from '@ant-design/icons/es/icons/FileTextOutlined';
+import DatePicker from 'antd/es/date-picker';
+import Dropdown from 'antd/es/dropdown';
 import type { MenuProps } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
 import styled from 'styled-components';
@@ -15,7 +14,8 @@ import messageManager from '~/utils/message-manager';
 import getMeetingCaptions from '~/utils/getCaptions';
 import saveChatLogAsTxt from '~/utils/save';
 import { createJsonFile, downloadFile } from '~/utils/file-utils';
-import { Modal, Select } from 'antd';
+import Modal from 'antd/es/modal';
+import Select from 'antd/es/select';
 import PageShell, { PageWidth } from '~components/options/PageShell';
 import { OptionsRoute } from '~utils/options-routes';
 

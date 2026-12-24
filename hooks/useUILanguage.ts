@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { defaultLanguage, getLanguageByCode, supportedLanguages } from '../utils/languages';
 import type { Language } from '../utils/languages';
-import { setCachedLanguage, triggerLanguageChange } from '../utils/i18n';
+import { activateLanguage } from '../utils/i18n';
 import { getConfigValue, setConfigValue, onConfigChanged } from '~/utils/appConfig';
 
 // 默认UI语言设置为英文
@@ -18,10 +18,10 @@ export const useUILanguage = (): [Language, (language: Language) => void] => {
       if (code) {
         const lang = getLanguageByCode(code);
         setLanguageState(lang);
-        setCachedLanguage(lang);
+        activateLanguage(lang);
       } else {
         setLanguageState(defaultUILanguage);
-        setCachedLanguage(defaultUILanguage);
+        activateLanguage(defaultUILanguage);
       }
     });
 
@@ -30,8 +30,7 @@ export const useUILanguage = (): [Language, (language: Language) => void] => {
         const code = (changes.uiLanguage as { value: string }).value;
         const lang = getLanguageByCode(code);
         setLanguageState(lang);
-        setCachedLanguage(lang);
-        triggerLanguageChange(code);
+        activateLanguage(lang);
       }
     });
     return unsubscribe;
@@ -39,8 +38,7 @@ export const useUILanguage = (): [Language, (language: Language) => void] => {
 
   const setLanguage = (newLanguage: Language) => {
     setLanguageState(newLanguage);
-    setCachedLanguage(newLanguage);
-    triggerLanguageChange(newLanguage.code);
+    activateLanguage(newLanguage);
     setConfigValue('uiLanguage', newLanguage.code);
   };
 
@@ -48,16 +46,16 @@ export const useUILanguage = (): [Language, (language: Language) => void] => {
 };
 
 /**
- * Get current UI language
+ * Get current UI language; its translations are loaded once this resolves
  */
 export const getCurrentUILanguage = async (): Promise<Language> => {
   const code = await getConfigValue('uiLanguage');
   if (code) {
     const lang = getLanguageByCode(code);
-    setCachedLanguage(lang);
+    await activateLanguage(lang);
     return lang;
   }
-  setCachedLanguage(defaultUILanguage);
+  await activateLanguage(defaultUILanguage);
   await setConfigValue('uiLanguage', defaultUILanguage.code);
   return defaultUILanguage;
 };

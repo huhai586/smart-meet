@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { Modal } from 'antd';
+import Modal from 'antd/es/modal';
 import backupService from '../services/BackupService';
 import type { DriveFile } from '../types';
 

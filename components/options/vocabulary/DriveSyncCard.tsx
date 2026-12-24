@@ -1,6 +1,6 @@
 import React from 'react';
-import { Switch } from 'antd';
-import { CloudSyncOutlined } from '@ant-design/icons';
+import Switch from 'antd/es/switch';
+import CloudSyncOutlined from '@ant-design/icons/es/icons/CloudSyncOutlined';
 import dayjs from 'dayjs';
 import { useI18n } from '~utils/i18n';
 import useVocabDriveSync from '~hooks/useVocabDriveSync';

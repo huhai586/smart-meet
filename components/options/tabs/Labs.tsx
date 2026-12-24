@@ -1,6 +1,10 @@
 import React, { useRef } from 'react';
-import { Button, Switch } from 'antd';
-import { CheckCircleFilled, ExperimentOutlined, InfoCircleOutlined, LoadingOutlined } from '@ant-design/icons';
+import Button from 'antd/es/button';
+import Switch from 'antd/es/switch';
+import CheckCircleFilled from '@ant-design/icons/es/icons/CheckCircleFilled';
+import ExperimentOutlined from '@ant-design/icons/es/icons/ExperimentOutlined';
+import InfoCircleOutlined from '@ant-design/icons/es/icons/InfoCircleOutlined';
+import LoadingOutlined from '@ant-design/icons/es/icons/LoadingOutlined';
 import styled from 'styled-components';
 import { useI18n } from '~/utils/i18n';
 import useConfigField from '~hooks/useConfigField';

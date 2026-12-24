@@ -1,5 +1,8 @@
 import React from 'react';
-import { Typography, Card, List, Button } from 'antd';
+import Typography from 'antd/es/typography';
+import Card from 'antd/es/card';
+import List from 'antd/es/list';
+import Button from 'antd/es/button';
 import './update.scss';
 
 const { Title, Paragraph } = Typography;

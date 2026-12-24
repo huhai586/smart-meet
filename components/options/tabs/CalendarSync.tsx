@@ -1,19 +1,20 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Switch, Select, Spin, message } from 'antd';
-import {
-  SyncOutlined,
-  LoadingOutlined,
-  CalendarOutlined,
-  ExclamationCircleOutlined,
-  TeamOutlined,
-  EnvironmentOutlined,
-  VideoCameraOutlined,
-  BellOutlined,
-  ClockCircleOutlined,
-  FieldTimeOutlined,
-  NotificationOutlined,
-  SafetyCertificateOutlined,
-} from '@ant-design/icons';
+import Switch from 'antd/es/switch';
+import Select from 'antd/es/select';
+import Spin from 'antd/es/spin';
+import message from 'antd/es/message';
+import SyncOutlined from '@ant-design/icons/es/icons/SyncOutlined';
+import LoadingOutlined from '@ant-design/icons/es/icons/LoadingOutlined';
+import CalendarOutlined from '@ant-design/icons/es/icons/CalendarOutlined';
+import ExclamationCircleOutlined from '@ant-design/icons/es/icons/ExclamationCircleOutlined';
+import TeamOutlined from '@ant-design/icons/es/icons/TeamOutlined';
+import EnvironmentOutlined from '@ant-design/icons/es/icons/EnvironmentOutlined';
+import VideoCameraOutlined from '@ant-design/icons/es/icons/VideoCameraOutlined';
+import BellOutlined from '@ant-design/icons/es/icons/BellOutlined';
+import ClockCircleOutlined from '@ant-design/icons/es/icons/ClockCircleOutlined';
+import FieldTimeOutlined from '@ant-design/icons/es/icons/FieldTimeOutlined';
+import NotificationOutlined from '@ant-design/icons/es/icons/NotificationOutlined';
+import SafetyCertificateOutlined from '@ant-design/icons/es/icons/SafetyCertificateOutlined';
 import dayjs from 'dayjs';
 import useI18n from '~utils/i18n';
 import useGoogleCalendar from '~hooks/useGoogleCalendar';

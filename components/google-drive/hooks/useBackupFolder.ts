@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import message from 'antd/es/message';
 import { GoogleDriveService } from '~utils/google-drive';
 import type { DriveFile, DriveFolder } from '../types';
 import { useGoogleAuth } from '~contexts/GoogleAuthContext';
@@ -43,6 +44,7 @@ export const useBackupFolder = () => {
       }
     } catch (error) {
       console.error('Error loading backup folder:', error);
+      message.error('Failed to list backup files from Google Drive');
       setBackupFiles([]);
       setVocabFile(undefined);
       setBackupFolder(null);

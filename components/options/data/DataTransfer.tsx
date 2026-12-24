@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
-import { Button, DatePicker, Radio, Segmented, Upload } from 'antd';
-import { InboxOutlined } from '@ant-design/icons';
+import Button from 'antd/es/button';
+import DatePicker from 'antd/es/date-picker';
+import Radio from 'antd/es/radio';
+import Segmented from 'antd/es/segmented';
+import Upload from 'antd/es/upload';
+import InboxOutlined from '@ant-design/icons/es/icons/InboxOutlined';
 import dayjs, { type Dayjs } from 'dayjs';
 import { useI18n } from '~utils/i18n';
 import messageManager from '~utils/message-manager';

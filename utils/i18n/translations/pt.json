@@ -1,5 +1,4 @@
-export default {
-  // Popup
+{
   "log_captions": "Registrar as legendas da reunião do Google",
   "show_captions": "Mostrar legendas",
   "show_captions_desc": "abrir o painel lateral para mostrar a visualização principal",
@@ -10,8 +9,6 @@ export default {
   "settings": "Configurações",
   "settings_desc": "configurar IA, sincronizar dados, etc.",
   "clear_confirm": "Tem certeza de que deseja limpar todas as legendas?",
-
-  // Captions
   "translate": "Traduzir",
   "explain": "Explicar",
   "polish": "Polir",
@@ -20,15 +17,11 @@ export default {
   "summary": "Resumo",
   "no_messages": "Sem mensagens",
   "no_messages_on_date": "Sem mensagens em {date}",
-
-  // Common
   "on": "ligado",
   "off": "desligado",
   "success": "Sucesso",
   "error": "Erro",
   "language_set": "Idioma de tradução definido para {language}",
-
-  // Settings
   "ai_settings": "Configurações de IA",
   "gemini_api_config": "Configuração da API Gemini",
   "api_key_desc": "Insira sua chave de API Gemini para ativar recursos de IA. Você pode obter a chave de API no Google AI Studio.",
@@ -38,8 +31,6 @@ export default {
   "save_settings": "Salvar configurações",
   "settings_saved": "Configurações salvas com sucesso!",
   "no_api_key": "Não tem uma chave de API Gemini?",
-
-  // Google Drive Integration
   "google_drive_integration_desc": "Faça backup e restaure os seus registos de reuniões e o vocabulário",
   "google_account_chrome_hint": "Usa a conta do Google conectada ao Chrome. Para usar outra conta, troque-a primeiro no Chrome.",
   "drive_tab_records": "Registros de reuniões",
@@ -68,8 +59,6 @@ export default {
   "skip": "Pular",
   "always_overwrite": "Sempre sobrescrever",
   "always_skip": "Sempre pular",
-
-  // Export Captions
   "export_captions_text": "Exportar texto de legendas",
   "export_captions_desc": "Exportar legendas da reunião para a data selecionada.",
   "export_captions_button": "Exportar como TXT",
@@ -82,14 +71,10 @@ export default {
   "select_meeting_desc": "Por favor selecione uma reunião para exportar:",
   "export": "Exportar",
   "reset": "Redefinir",
-
-  // Font Size Control
   "font_size_control": "Controle de tamanho de fonte",
   "font_size_control_desc": "Ajuste o tamanho da fonte das legendas e do resumo IA. Cada passo altera o tamanho em 1px em relação ao padrão.",
   "captions_font_size": "Legendas",
   "summary_font_size": "Resumo IA",
-
-  // Chat History
   "chat_history": "Histórico de chat",
   "search_content": "Pesquisar no conteúdo do chat",
   "search_for": "Pesquisando por: {term}",
@@ -101,8 +86,6 @@ export default {
   "no_records_for_date": "Nenhum registro de chat encontrado para esta data",
   "searching_content": "Pesquisando conteúdo do chat...",
   "loading_history": "Carregando histórico de chat...",
-
-  // Sidepanel
   "captions": "Legendas",
   "extension": "Extensão",
   "translation_records": "Registros de tradução",
@@ -120,12 +103,8 @@ export default {
   "translate_button_desc": "Traduzir o texto da legenda para o seu idioma preferido",
   "polish_button_desc": "Melhorar e refinar o texto da legenda com IA",
   "analysis_button_desc": "Obter análise detalhada e insights das legendas",
-
-  // Sidebar
   "calendar_view": "Visualização de calendário",
   "configure_assistant": "Configurar seu assistente de reuniões",
-
-  // Summary
   "loading": "Carregando",
   "no_meeting_data": "Sem dados de reunião",
   "summary_question": "Por favor, resuma o conteúdo da reunião de hoje",
@@ -138,8 +117,6 @@ export default {
   "summary_empty_state": "Ainda não há resumos, digite uma pergunta abaixo para começar",
   "search_button": "Pesquisar",
   "submit_button": "Enviar",
-
-  // Extension
   "extension_settings": "Configurações da Extensão",
   "specific_highlight_words": "Palavras de Destaque Específicas",
   "specific_highlight_desc": "Adicione palavras ou frases específicas que você deseja destacar nas legendas da reunião.",
@@ -155,8 +132,6 @@ export default {
   "review_keywords": "Revise e personalize as palavras-chave geradas para seu domínio. Clique em qualquer palavra-chave para removê-la.",
   "apply_keywords": "Aplicar palavras-chave",
   "cancel": "Cancelar",
-
-  // Words (Translation Records)
   "longman_3000": "Longman 3000",
   "longman_tab_desc": "Revisão e prática de vocabulário comum Longman 3000",
   "search_words": "Pesquisar palavras...",
@@ -169,7 +144,6 @@ export default {
   "all": "Tudo",
   "mastered": "Dominado",
   "translation_history": "Histórico de tradução",
-  "reset": "Redefinir",
   "click_to_translate": "Clique para revelar",
   "clear_history_confirm": "Tem certeza de que deseja limpar todo o histórico de tradução?",
   "clear_history_desc": "Esta ação não pode ser desfeita.",
@@ -177,13 +151,9 @@ export default {
   "no_keep_it": "Não, manter",
   "history_cleared": "Histórico de tradução limpo com sucesso",
   "no_history": "Ainda não há histórico de tradução. Clique em qualquer palavra nas legendas para traduzi-la.",
-
-  // AI Service Messages
   "ai_meeting_content_intro": "Aqui está o conteúdo da reunião anterior: ",
   "ai_meeting_assistant_ready": "Entendi o conteúdo da reunião. Como posso ajudar?",
   "ai_system_prompt_meeting": "You are a helpful assistant for meeting transcripts.",
-
-  // Translation Errors
   "translation_service_not_configured": "O serviço de tradução não está configurado. Por favor, verifique suas configurações de API.",
   "translation_network_error": "Erro de rede. Por favor, verifique sua conexão com a internet e tente novamente.",
   "translation_failed": "A tradução falhou",
@@ -191,13 +161,9 @@ export default {
   "unexpected_error": "Ocorreu um erro inesperado. Por favor, tente novamente.",
   "domain_explanation_failed": "Falha ao explicar o termo do domínio. Por favor, verifique sua configuração do serviço de IA.",
   "google_translate_rate_limit_error": "A frequência de chamadas de tradução automática é muito alta. Por favor, aumente o valor em Configurações - Controle de Frequência de Tradução, ou mude para outro serviço de tradução",
-
-  // AI Error Handler
   "ai_service_configuration_required": "Configuração do serviço de IA necessária",
   "ai_service_not_configured_message": "O serviço de IA não está configurado ou não está pronto. Por favor, vá para a página de Opções para configurar seu serviço de IA (OpenAI, Gemini ou xAI) antes de usar os recursos de IA.",
   "go_to_options": "Ir para Opções",
-
-  // Clear Captions
   "clear_captions_warning": "Aviso: esta ação não pode ser desfeita",
   "clear_captions_warning_desc": "Isso excluirá permanentemente todas as legendas gravadas do armazenamento do seu navegador.",
   "clear_all_captions": "Limpar todas as legendas",
@@ -205,19 +171,13 @@ export default {
   "confirm_clear_captions": "Confirmar limpeza de legendas",
   "yes_clear_data": "Sim, Limpar Dados",
   "data_cleared_success": "Dados limpos com sucesso",
-
-  // UI Language
   "ui_language": "Idioma da Interface",
   "select_ui_language": "Selecionar Idioma da Interface",
   "ui_language_desc": "Escolha o idioma para a interface do usuário do Smart Meet",
   "ui_language_set": "Idioma da interface definido para {language}",
-
-  // Translation Language
   "select_translation_language": "Selecionar Idioma de Tradução",
   "translation_language_desc": "Escolha o idioma para traduzir o conteúdo do texto.",
   "translation_language_set": "Idioma de tradução definido para {language}",
-
-  // Provedor de tradução
   "translation_provider": "Provedor de tradução",
   "translation_provider_desc": "Selecionar provedor de serviço de tradução gratuito",
   "provider_google": "Google Tradutor",
@@ -254,18 +214,12 @@ export default {
   "deepl_auth_key_required": "A chave de autenticação é obrigatória",
   "save": "Salvar",
   "translation_provider_set": "Provedor de tradução definido para {provider}",
-
-  // Controle de frequência de tradução
   "translation_frequency": "Controle de frequência de tradução",
   "translation_frequency_desc": "Esta opção controla a frequência das solicitações de tradução. Valores mais altos significam menor frequência de solicitações e vice-versa. Isso é para evitar que frequências de solicitações altas sejam rejeitadas pelos provedores de serviços",
   "translation_frequency_label": "{frequency}s",
   "translation_frequency_set": "Frequência de tradução definida para {frequency} segundos",
-
-  // Interface de reunião
   "meeting_interface": "Interface de reunião",
   "meeting_interface_desc": "Configurar elementos de interface e controles para reuniões do Google Meet",
-
-  // Botão de alternância de legendas
   "caption_toggle_button": "Botão de alternância de legendas",
   "caption_toggle_button_desc": "Mostrar um botão flutuante nas páginas do Google Meet para ocultar/mostrar rapidamente as legendas",
   "caption_toggle_enabled": "Botão de alternância de legendas ativado",
@@ -274,15 +228,11 @@ export default {
   "captions_disabled_body": "Esta extensão depende das legendas do Google Meet para receber o conteúdo da reunião. As legendas estão atualmente desativadas — novas legendas não serão capturadas.\n\nReative as legendas para continuar recebendo transcrições.",
   "captions_disabled_reenable": "Reativar legendas",
   "captions_disabled_dismiss": "Entendido",
-
-  // Sticker Note
   "sticker_note": "Nota Adesiva",
   "sticker_note_desc": "Ativar notas adesivas para fazer anotações rápidas da reunião",
   "sticker_enabled": "Nota adesiva ativada",
   "sticker_disabled": "Nota adesiva desativada",
   "add_note": "Adicionar Nota",
-
-  // Guide Animation
   "guide_animation_title": "📱 Como Usar a Extensão",
   "guide_animation_subtitle": "Siga o guia de animação para começar facilmente sua experiência de legendas inteligentes",
   "guide_step_1_title": "1. Participar de uma Reunião do Google Meet",
@@ -297,24 +247,16 @@ export default {
   "guide_step_5_desc": "Agora você pode usar tradução, resumo, exportação e todos os outros recursos!",
   "guide_start_demo": "Iniciar Demo",
   "guide_restart": "Reiniciar",
-
-  // Configurações de sincronização automática
   "auto_sync_on_meeting_end": "Sincronização automática no final da reunião",
   "auto_sync_on_meeting_end_desc": "Fazer backup automaticamente ao sair de uma chamada do Google Meet",
   "auto_sync_on_startup": "Sincronização automática na inicialização do navegador",
   "auto_sync_on_startup_desc": "Sincronizar automaticamente o histórico de bate-papo dos últimos 5 dias ao iniciar o navegador",
-
-  // Google Drive - Adicional
   "backup_to_drive": "Fazer backup no Drive",
   "backup_title": "Backup",
   "backup_title_desc": "Faça backup do seu histórico de bate-papo no Google Drive. Os arquivos existentes podem ser substituídos ou ignorados.",
-
-  // Google Drive - Seção de restauração
   "restore_files": "Restaurar arquivos",
   "restore_files_desc": "Visualize e gerencie seus arquivos de backup no Google Drive",
   "view_details": "Ver detalhes",
-
-  // Google Drive - Lista de arquivos
   "backup_date": "Data do backup",
   "modified": "Modificado",
   "actions": "Ações",
@@ -331,23 +273,14 @@ export default {
   "no_matching_backup_files": "Nenhum arquivo de backup correspondente encontrado",
   "no_backup_files": "Nenhum arquivo de backup encontrado",
   "items_count": "{count} itens",
-
-  // Google Drive - Autenticação
   "logging_in": "Fazendo login...",
   "login_with_google": "Fazer login com o Google",
-
-  // Visualização do calendário
   "chat_history_desc": "Visualize e pesquise seu histórico de bate-papo de reuniões organizado por data",
   "message": "mensagem",
   "messages": "mensagens",
-
-  // Configurações de IA
   "save_configuration": "Salvar configuração",
-
-  // Configurações de extensão
   "extension_settings_desc": "Configurar recursos e comportamentos específicos da extensão",
   "select_date": "Selecionar data",
-  // AI Settings - Provider UI
   "configuration_removed": "Configuração removida",
   "active_service_changed": "Serviço padrão alterado",
   "optional": "Opcional",
@@ -378,8 +311,6 @@ export default {
   "category_local": "Local",
   "category_custom": "Personalizado",
   "active_badge": "Ativo",
-
-  // Summary message UI
   "view_more": "Ver detalhes",
   "view_less": "Ocultar detalhes",
   "error_request_failed": "Falha na solicitação",
@@ -404,8 +335,6 @@ export default {
   "err_desc_model": "O modelo selecionado não foi encontrado. Tente trocar para outro modelo nas configurações.",
   "err_title_generic": "Algo deu errado",
   "err_desc_generic": "Ocorreu um erro inesperado. Por favor, tente novamente.",
-
-  // Custom Prompts
   "custom_prompts": "Prompts personalizados",
   "custom_prompts_desc": "Crie modelos de prompt reutilizáveis para o resumo de IA.",
   "custom_prompts_empty": "Nenhum prompt ainda. Clique em + para adicionar.",
@@ -418,9 +347,6 @@ export default {
   "prompt_content_placeholder": "Digite o texto do prompt…",
   "select_prompt": "Selecionar prompt",
   "apply_prompts": "Aplicar ({n} selecionado(s))",
-  "save": "Salvar",
-
-  // AI & Translation Tab
   "tab_ai_translation": "Configurações de IA",
   "tab_ai_translation_desc": "Provedores de IA, prompts personalizados e configurações de tradução",
   "tab_ai_models": "Modelos de serviço",
@@ -440,8 +366,6 @@ export default {
   "ai_chat_empty_desc": "Selecione um intervalo de datas para iniciar uma conversa com base nos registros de reuniões desse período",
   "ai_reading_records": "Lendo registros de reuniões",
   "ai_found_records": "{count} encontrado(s)",
-
-  // Popup (additional)
   "extension_name": "Smart Meet",
   "popup_subtitle": "Ferramenta de aprimoramento do Google Meet",
   "popup_sidepanel": "Painel lateral",
@@ -463,8 +387,6 @@ export default {
   "main_controls": "Controles principais",
   "quick_actions": "Ações rápidas",
   "recommended": "Recomendado",
-
-  // AI Chat Panel - Date Range & Input
   "select_date_range": "Selecionar intervalo de datas da reunião",
   "preset_3d": "Últimos 3 dias",
   "preset_7d": "Última 1 semana",
@@ -486,15 +408,11 @@ export default {
   "default_label": "Padrão",
   "current_provider": "Atual: {name}",
   "select_ai": "Selecionar IA",
-
-  // Shared UI (General tab)
   "help_and_guide": "Ajuda e Guia",
   "open_welcome_guide": "Abrir guia de boas-vindas",
   "ui_language_selector_desc": "Escolha o idioma da interface da extensão",
   "data_management": "Gerenciamento de dados",
   "highlight_words_section": "Destaques de legendas",
-
-  // Options tabs
   "tab_ai_models_nav": "Modelos de IA",
   "tab_visibility": "Visibilidade",
   "tab_translation": "Tradução",
@@ -550,14 +468,11 @@ export default {
   "tab_calendar": "Google Calendar",
   "tab_data_sync": "Histórico de reuniões",
   "tab_google_drive": "Google Drive",
-  // Extension section
   "extension_section": "Extensão",
   "enable_extension": "Ativar extensão",
   "extension_active_desc": "Captura de legendas ativa no Google Meet",
   "extension_paused_desc": "Extensão pausada — nenhuma legenda será capturada",
   "extension_toggle_footer": "Ative ou desative para pausar ou retomar a captura de legendas sem desinstalar a extensão.",
-
-  // Popup tabs
   "popup_tab_meetings": "Reuniões",
   "popup_tab_live": "Em andamento",
   "popup_tab_ai": "IA",
@@ -605,14 +520,10 @@ export default {
   "live_open_panel_btn": "Abrir painel ao vivo",
   "live_hint": "Gerenciar tradução nas configurações",
   "live_manage_settings": "Gerenciar em Configurações ›",
-
-  // Settings tab
   "settings_open_full": "Abrir configurações completas",
   "settings_connected": "Conectado",
   "settings_not_connected": "Desconectado",
   "settings_sync_range": "Intervalo de sincronização",
-
-  // Google Calendar page
   "calendar_page_desc": "Sincronize o Google Calendar para obter horários de reuniões e receber lembretes",
   "calendar_auto_sync": "Sincronização automática",
   "calendar_sync_frequency": "Frequência de sincronização",
@@ -657,7 +568,6 @@ export default {
   "calendar_all_day": "O dia todo",
   "settings_local_data": "Dados locais",
   "settings_local_days": "{n} dias",
-
   "version_label": "v",
   "sidepanel_disabled_title": "Extensão desativada",
   "sidepanel_disabled_desc": "As legendas não podem ser recebidas pois a extensão está desativada.",
@@ -779,5 +689,5 @@ export default {
   "auto_translate": "Tradução automática",
   "auto_translate_desc": "Traduzir as legendas automaticamente quando mudarem",
   "auto_translate_enabled": "Tradução automática ativada",
-  "auto_translate_disabled": "Tradução automática desativada",
-};
+  "auto_translate_disabled": "Tradução automática desativada"
+}

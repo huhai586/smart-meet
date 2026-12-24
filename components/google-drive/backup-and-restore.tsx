@@ -1,6 +1,8 @@
 import React from 'react';
-import { Button, Upload } from 'antd';
-import { CloudUploadOutlined, CloudDownloadOutlined } from '@ant-design/icons';
+import Button from 'antd/es/button';
+import Upload from 'antd/es/upload';
+import CloudUploadOutlined from '@ant-design/icons/es/icons/CloudUploadOutlined';
+import CloudDownloadOutlined from '@ant-design/icons/es/icons/CloudDownloadOutlined';
 import getMeetingCaptions from '../../utils/getCaptions';
 import save from '../../utils/save';
 import getFileData from '../../utils/get-file-data';

@@ -1,5 +1,8 @@
 import React from 'react';
-import { Typography, theme, Card, Space } from 'antd';
+import Typography from 'antd/es/typography';
+import theme from 'antd/es/theme';
+import Card from 'antd/es/card';
+import Space from 'antd/es/space';
 import UILanguageSelector from '~components/options/UILanguageSelector';
 import useI18n from '~utils/i18n';
 import StyledTitle from '~components/common/StyledTitle';

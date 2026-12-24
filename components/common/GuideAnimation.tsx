@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Card, Button, Typography } from 'antd';
-import { PlayCircleOutlined } from '@ant-design/icons';
+import Card from 'antd/es/card';
+import Button from 'antd/es/button';
+import Typography from 'antd/es/typography';
+import PlayCircleOutlined from '@ant-design/icons/es/icons/PlayCircleOutlined';
 import { useI18n } from '../../utils/i18n';
 import './GuideAnimation.scss';
 

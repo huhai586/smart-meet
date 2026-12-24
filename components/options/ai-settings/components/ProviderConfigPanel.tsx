@@ -3,8 +3,19 @@
  * 显示选中 provider 的配置表单（API Key、Model、Base URL 等）
  */
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { Input, Select, Button, Switch, Tooltip, message, Dropdown } from 'antd';
-import { LinkOutlined, CheckCircleFilled, CloseCircleFilled, LoadingOutlined, ReloadOutlined, MoreOutlined } from '@ant-design/icons';
+import Input from 'antd/es/input';
+import Select from 'antd/es/select';
+import Button from 'antd/es/button';
+import Switch from 'antd/es/switch';
+import Tooltip from 'antd/es/tooltip';
+import message from 'antd/es/message';
+import Dropdown from 'antd/es/dropdown';
+import LinkOutlined from '@ant-design/icons/es/icons/LinkOutlined';
+import CheckCircleFilled from '@ant-design/icons/es/icons/CheckCircleFilled';
+import CloseCircleFilled from '@ant-design/icons/es/icons/CloseCircleFilled';
+import LoadingOutlined from '@ant-design/icons/es/icons/LoadingOutlined';
+import ReloadOutlined from '@ant-design/icons/es/icons/ReloadOutlined';
+import MoreOutlined from '@ant-design/icons/es/icons/MoreOutlined';
 import type { MenuProps } from 'antd';
 import { providerRegistry, type ProviderDefinition } from '~/utils/ai/provider-registry';
 import ProviderIcon from '~/components/common/ProviderIcon';

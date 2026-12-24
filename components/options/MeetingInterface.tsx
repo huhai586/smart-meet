@@ -1,6 +1,8 @@
 import React from 'react';
-import { Switch } from 'antd';
-import { MessageOutlined, PushpinOutlined, TranslationOutlined } from '@ant-design/icons';
+import Switch from 'antd/es/switch';
+import MessageOutlined from '@ant-design/icons/es/icons/MessageOutlined';
+import PushpinOutlined from '@ant-design/icons/es/icons/PushpinOutlined';
+import TranslationOutlined from '@ant-design/icons/es/icons/TranslationOutlined';
 import styled from 'styled-components';
 import useI18n from '~utils/i18n';
 import useCaptionToggle from '~hooks/useCaptionToggle';

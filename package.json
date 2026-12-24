@@ -91,6 +91,14 @@
         "matches": [
           "<all_urls>"
         ]
+      },
+      {
+        "resources": [
+          "utils/i18n/translations/*.json"
+        ],
+        "matches": [
+          "https://meet.google.com/*"
+        ]
       }
     ],
     "oauth2": {

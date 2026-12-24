@@ -1,13 +1,13 @@
-import { Dropdown, Modal, type MenuProps } from "antd";
+import Dropdown from "antd/es/dropdown";
+import Modal from "antd/es/modal";
+import type { MenuProps } from "antd";
 import React, { useMemo, useState } from "react";
 import dayjs from "dayjs";
 import '../../styles/words.scss'
 import './vocab-list.scss'
-import {
-    ExclamationCircleOutlined,
-    ExportOutlined,
-    MoreOutlined
-} from '@ant-design/icons';
+import ExclamationCircleOutlined from '@ant-design/icons/es/icons/ExclamationCircleOutlined';
+import ExportOutlined from '@ant-design/icons/es/icons/ExportOutlined';
+import MoreOutlined from '@ant-design/icons/es/icons/MoreOutlined';
 import { useI18n } from "~utils/i18n";
 import messageManager from '../../utils/message-manager';
 import { clearVocab, removeVocabWord } from "~utils/vocab";

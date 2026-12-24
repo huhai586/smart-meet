@@ -1,6 +1,6 @@
 import React from 'react';
-import Icon from '@ant-design/icons';
-import type { CustomIconComponentProps } from '@ant-design/icons/lib/components/Icon';
+import Icon from '@ant-design/icons/es/components/Icon';
+import type { CustomIconComponentProps } from '@ant-design/icons/es/components/Icon';
 
 // Ant Design's outline icons are heavier and have no sparkle, so the sidepanel tabs use the
 // Tabler outline set (MIT) for a consistent stroke. They take the surrounding text colour.

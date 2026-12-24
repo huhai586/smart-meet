@@ -1,5 +1,4 @@
-export default {
-  // Popup
+{
   "log_captions": "Записывать субтитры Google-встречи",
   "show_captions": "Показать субтитры",
   "show_captions_desc": "открыть боковую панель для отображения основного вида",
@@ -10,8 +9,6 @@ export default {
   "settings": "Настройки",
   "settings_desc": "настройка ИИ, синхронизация данных и т.д.",
   "clear_confirm": "Вы уверены, что хотите очистить все субтитры?",
-
-  // Captions
   "translate": "Перевести",
   "explain": "Объяснить",
   "polish": "Улучшить",
@@ -20,15 +17,11 @@ export default {
   "summary": "Резюме",
   "no_messages": "Нет сообщений",
   "no_messages_on_date": "Нет сообщений {date}",
-
-  // Common
   "on": "вкл",
   "off": "выкл",
   "success": "Успех",
   "error": "Ошибка",
   "language_set": "Язык перевода установлен на {language}",
-
-  // Settings
   "ai_settings": "Настройки ИИ",
   "gemini_api_config": "Конфигурация API Gemini",
   "api_key_desc": "Введите ваш ключ API Gemini для активации функций ИИ. Вы можете получить ключ API в Google AI Studio.",
@@ -38,8 +31,6 @@ export default {
   "save_settings": "Сохранить настройки",
   "settings_saved": "Настройки успешно сохранены!",
   "no_api_key": "У вас нет ключа API Gemini?",
-
-  // Google Drive Integration
   "google_drive_integration_desc": "Резервное копирование и восстановление записей встреч и словаря",
   "google_account_chrome_hint": "Используется аккаунт Google, в который выполнен вход в Chrome. Чтобы использовать другой аккаунт, сначала переключите его в Chrome.",
   "drive_tab_records": "Записи встреч",
@@ -68,8 +59,6 @@ export default {
   "skip": "Пропустить",
   "always_overwrite": "Всегда перезаписывать",
   "always_skip": "Всегда пропускать",
-
-  // Export Captions
   "export_captions_text": "Экспорт текста субтитров",
   "export_captions_desc": "Экспорт субтитров встречи за выбранную дату.",
   "export_captions_button": "Экспорт в TXT",
@@ -82,14 +71,10 @@ export default {
   "select_meeting_desc": "Пожалуйста, выберите встречу для экспорта:",
   "export": "Экспорт",
   "reset": "Сбросить",
-
-  // Font Size Control
   "font_size_control": "Управление размером шрифта",
   "font_size_control_desc": "Настройте размер шрифта субтитров и резюме ИИ. Каждый шаг изменяет размер на 1px относительно значения по умолчанию.",
   "captions_font_size": "Субтитры",
   "summary_font_size": "Резюме ИИ",
-
-  // Chat History
   "chat_history": "История чата",
   "search_content": "Поиск в содержимом чата",
   "search_for": "Поиск: {term}",
@@ -101,8 +86,6 @@ export default {
   "no_records_for_date": "Записи чата для этой даты не найдены",
   "searching_content": "Поиск в содержимом чата...",
   "loading_history": "Загрузка истории чата...",
-
-  // Sidepanel
   "captions": "Субтитры",
   "extension": "Расширение",
   "translation_records": "Записи переводов",
@@ -120,12 +103,8 @@ export default {
   "translate_button_desc": "Перевести текст субтитров на предпочитаемый язык",
   "polish_button_desc": "Улучшить и отшлифовать текст субтитров с помощью ИИ",
   "analysis_button_desc": "Получить подробный анализ и информацию из субтитров",
-
-  // Sidebar
   "calendar_view": "Просмотр календаря",
   "configure_assistant": "Настроить вашего ассистента для встреч",
-
-  // Summary
   "loading": "Загрузка",
   "no_meeting_data": "Нет данных встречи",
   "summary_question": "Пожалуйста, резюмируйте содержание сегодняшней встречи",
@@ -138,8 +117,6 @@ export default {
   "summary_empty_state": "Пока нет резюме, введите вопрос ниже, чтобы начать",
   "search_button": "Поиск",
   "submit_button": "Отправить",
-
-  // Extension
   "extension_settings": "Настройки Расширения",
   "specific_highlight_words": "Специфические Выделяемые Слова",
   "specific_highlight_desc": "Добавьте специфические слова или фразы, которые вы хотите выделить в субтитрах встречи.",
@@ -155,8 +132,6 @@ export default {
   "review_keywords": "Просмотрите и настройте сгенерированные ключевые слова для вашего домена. Нажмите на любое ключевое слово, чтобы удалить его.",
   "apply_keywords": "Применить ключевые слова",
   "cancel": "Отмена",
-
-  // Words (Translation Records)
   "longman_3000": "Лонгман 3000",
   "longman_tab_desc": "Обзор и практика общей лексики Лонгман 3000",
   "search_words": "Поиск слов...",
@@ -169,7 +144,6 @@ export default {
   "all": "Все",
   "mastered": "Освоены",
   "translation_history": "История переводов",
-  "reset": "Сбросить",
   "click_to_translate": "Нажмите, чтобы открыть",
   "clear_history_confirm": "Вы уверены, что хотите очистить всю историю переводов?",
   "clear_history_desc": "Это действие нельзя отменить.",
@@ -177,13 +151,9 @@ export default {
   "no_keep_it": "Нет, оставить",
   "history_cleared": "История переводов успешно очищена",
   "no_history": "Пока нет истории переводов. Нажмите на любое слово в субтитрах, чтобы перевести его.",
-
-  // AI Service Messages
   "ai_meeting_content_intro": "Вот содержание предыдущей встречи: ",
   "ai_meeting_assistant_ready": "Я понял содержание встречи. Как я могу вам помочь?",
   "ai_system_prompt_meeting": "You are a helpful assistant for meeting transcripts.",
-
-  // Guide Animation
   "guide_animation_title": "📱 Как Использовать Расширение",
   "guide_animation_subtitle": "Следуйте анимационному руководству, чтобы легко начать работу с умными субтитрами",
   "guide_step_1_title": "1. Присоединиться к Встрече Google Meet",
@@ -198,21 +168,15 @@ export default {
   "guide_step_5_desc": "Теперь вы можете использовать перевод, резюме, экспорт и все другие функции!",
   "guide_start_demo": "Начать Демо",
   "guide_restart": "Перезапустить",
-
-  // Translation Errors
   "translation_service_not_configured": "Служба перевода не настроена. Пожалуйста, проверьте настройки API.",
   "translation_network_error": "Ошибка сети. Пожалуйста, проверьте подключение к интернету и повторите попытку.",
   "translation_failed": "Перевод не удался",
   "translation_service_unavailable": "Служба перевода в настоящее время недоступна",
   "unexpected_error": "Произошла неожиданная ошибка. Пожалуйста, попробуйте еще раз.",
   "domain_explanation_failed": "Не удалось объяснить термин домена. Пожалуйста, проверьте настройки службы ИИ.",
-
-  // AI Error Handler
   "ai_service_configuration_required": "Требуется настройка службы ИИ",
   "ai_service_not_configured_message": "Служба ИИ не настроена или не готова. Пожалуйста, перейдите на страницу Параметры для настройки вашей службы ИИ (OpenAI, Gemini или xAI) перед использованием функций ИИ.",
   "go_to_options": "Перейти к Параметрам",
-
-  // Clear Captions
   "clear_captions_warning": "Предупреждение: это действие нельзя отменить",
   "clear_captions_warning_desc": "Это навсегда удалит все записанные субтитры из хранилища вашего браузера.",
   "clear_all_captions": "Очистить все субтитры",
@@ -220,23 +184,15 @@ export default {
   "confirm_clear_captions": "Подтвердить очистку субтитров",
   "yes_clear_data": "Да, Очистить Данные",
   "data_cleared_success": "Данные успешно очищены",
-
-  // UI Language
   "ui_language": "Язык Интерфейса",
   "select_ui_language": "Выбрать Язык Интерфейса",
   "ui_language_desc": "Выберите язык для пользовательского интерфейса Smart Meet",
   "ui_language_set": "Язык интерфейса установлен на {language}",
-
-  // Translation Language
   "select_translation_language": "Выбрать Язык Перевода",
   "translation_language_desc": "Выберите язык для перевода текстового контента.",
   "translation_language_set": "Язык перевода установлен на {language}",
-
-  // Интерфейс встречи
   "meeting_interface": "Интерфейс встречи",
   "meeting_interface_desc": "Настройка элементов интерфейса и элементов управления для встреч Google Meet",
-
-  // Кнопка переключения субтитров
   "caption_toggle_button": "Кнопка переключения субтитров",
   "caption_toggle_button_desc": "Показать плавающую кнопку на страницах Google Meet для быстрого скрытия/показа субтитров",
   "caption_toggle_enabled": "Кнопка переключения субтитров включена",
@@ -245,31 +201,21 @@ export default {
   "captions_disabled_body": "Это расширение использует субтитры Google Meet для получения содержимого встречи. Субтитры сейчас отключены — новые субтитры не будут фиксироваться.\n\nВключите субтитры снова, чтобы продолжить получать транскрипции.",
   "captions_disabled_reenable": "Включить субтитры снова",
   "captions_disabled_dismiss": "Понятно",
-
-  // Sticker Note
   "sticker_note": "Стикер-заметка",
   "sticker_note_desc": "Включить стикеры для быстрых заметок на встречах",
   "sticker_enabled": "Стикер-заметка включена",
   "sticker_disabled": "Стикер-заметка отключена",
   "add_note": "Добавить заметку",
-
-  // Настройки автоматической синхронизации
   "auto_sync_on_meeting_end": "Автоматическая синхронизация в конце встречи",
   "auto_sync_on_meeting_end_desc": "Автоматически создавать резервную копию при выходе из звонка Google Meet",
   "auto_sync_on_startup": "Автоматическая синхронизация при запуске браузера",
   "auto_sync_on_startup_desc": "Автоматически синхронизировать историю чата за последние 5 дней при запуске браузера",
-
-  // Google Drive - Дополнительно
   "backup_to_drive": "Резервное копирование на Drive",
   "backup_title": "Резервное копирование",
   "backup_title_desc": "Создайте резервную копию истории чата в Google Drive. Существующие файлы могут быть перезаписаны или пропущены.",
-
-  // Google Drive - Раздел восстановления
   "restore_files": "Восстановить файлы",
   "restore_files_desc": "Просмотр и управление файлами резервных копий в Google Drive",
   "view_details": "Просмотреть детали",
-
-  // Google Drive - Список файлов
   "backup_date": "Дата резервной копии",
   "modified": "Изменено",
   "actions": "Действия",
@@ -286,24 +232,14 @@ export default {
   "no_matching_backup_files": "Соответствующие файлы резервных копий не найдены",
   "no_backup_files": "Файлы резервных копий не найдены",
   "items_count": "{count} элементов",
-
-  // Google Drive - Аутентификация
   "logging_in": "Вход в систему...",
   "login_with_google": "Войти через Google",
-
-  // Вид календаря
   "chat_history_desc": "Просмотр и поиск истории чата встреч, организованной по датам",
   "message": "сообщение",
   "messages": "сообщений",
-
-  // Настройки ИИ
   "save_configuration": "Сохранить конфигурацию",
-
-  // Настройки расширения
   "extension_settings_desc": "Настройка специфичных функций и поведения расширения",
   "select_date": "Выбрать дату",
-
-  // Провайдер перевода
   "translation_provider": "Провайдер перевода",
   "translation_provider_desc": "Выберите провайдера службы перевода",
   "provider_google": "Google Переводчик",
@@ -340,7 +276,6 @@ export default {
   "deepl_auth_key_required": "Ключ аутентификации обязателен",
   "save": "Сохранить",
   "translation_provider_set": "Провайдер перевода установлен на {provider}",
-  // AI Settings - Provider UI
   "configuration_removed": "Конфигурация удалена",
   "active_service_changed": "Служба по умолчанию изменена",
   "optional": "Необязательно",
@@ -371,8 +306,6 @@ export default {
   "category_local": "Локальный",
   "category_custom": "Пользовательский",
   "active_badge": "Активен",
-
-  // Summary message UI
   "view_more": "Показать подробности",
   "view_less": "Скрыть подробности",
   "error_request_failed": "Ошибка запроса",
@@ -397,8 +330,6 @@ export default {
   "err_desc_model": "Выбранная модель не найдена. Попробуйте сменить модель в настройках.",
   "err_title_generic": "Что-то пошло не так",
   "err_desc_generic": "Произошла непредвиденная ошибка. Пожалуйста, повторите попытку.",
-
-  // Custom Prompts
   "custom_prompts": "Пользовательские промпты",
   "custom_prompts_desc": "Создавайте многоразовые шаблоны промптов для резюме ИИ.",
   "custom_prompts_empty": "Промптов нет. Нажмите +, чтобы добавить.",
@@ -411,9 +342,6 @@ export default {
   "prompt_content_placeholder": "Введите текст промпта…",
   "select_prompt": "Выбрать промпт",
   "apply_prompts": "Применить ({n} выбрано)",
-  "save": "Сохранить",
-
-  // AI & Translation Tab
   "tab_ai_translation": "Настройки ИИ",
   "tab_ai_translation_desc": "Поставщики ИИ, пользовательские промпты и настройки перевода",
   "tab_ai_models": "Модели сервисов",
@@ -433,8 +361,6 @@ export default {
   "ai_chat_empty_desc": "Выберите диапазон дат, чтобы начать разговор на основе записей встреч за этот период",
   "ai_reading_records": "Чтение записей встреч",
   "ai_found_records": "Найдено: {count}",
-
-  // Popup (additional)
   "extension_name": "Smart Meet",
   "popup_subtitle": "Инструмент улучшения Google Meet",
   "popup_sidepanel": "Боковая панель",
@@ -456,8 +382,6 @@ export default {
   "main_controls": "Основные элементы управления",
   "quick_actions": "Быстрые действия",
   "recommended": "Рекомендуется",
-
-  // AI Chat Panel - Date Range & Input
   "select_date_range": "Выбрать диапазон дат встречи",
   "preset_3d": "Последние 3 дня",
   "preset_7d": "Последняя 1 неделя",
@@ -479,15 +403,11 @@ export default {
   "default_label": "По умолчанию",
   "current_provider": "Текущий: {name}",
   "select_ai": "Выбрать ИИ",
-
-  // Shared UI (General tab)
   "help_and_guide": "Помощь и руководство",
   "open_welcome_guide": "Открыть руководство приветствия",
   "ui_language_selector_desc": "Выберите язык интерфейса расширения",
   "data_management": "Управление данными",
   "highlight_words_section": "Выделение субтитров",
-
-  // Options tabs
   "tab_ai_models_nav": "Модели ИИ",
   "tab_visibility": "Видимость",
   "tab_translation": "Перевод",
@@ -543,14 +463,11 @@ export default {
   "tab_calendar": "Google Calendar",
   "tab_data_sync": "История встреч",
   "tab_google_drive": "Google Drive",
-  // Extension section
   "extension_section": "Расширение",
   "enable_extension": "Включить расширение",
   "extension_active_desc": "Захват субтитров активен в Google Meet",
   "extension_paused_desc": "Расширение приостановлено — субтитры не будут захватываться",
   "extension_toggle_footer": "Переключите, чтобы приостановить или возобновить захват субтитров без удаления расширения.",
-
-  // Popup tabs
   "popup_tab_meetings": "Встречи",
   "popup_tab_live": "В процессе",
   "popup_tab_ai": "ИИ",
@@ -598,14 +515,10 @@ export default {
   "live_open_panel_btn": "Открыть панель прямого эфира",
   "live_hint": "Управление переводом в настройках",
   "live_manage_settings": "Управление в настройках ›",
-
-  // Settings tab
   "settings_open_full": "Открыть полные настройки",
   "settings_connected": "Подключено",
   "settings_not_connected": "Отключено",
   "settings_sync_range": "Диапазон синхронизации",
-
-  // Google Calendar page
   "calendar_page_desc": "Синхронизируйте Google Календарь, чтобы получать расписания встреч и напоминания",
   "calendar_auto_sync": "Автосинхронизация",
   "calendar_sync_frequency": "Частота синхронизации",
@@ -650,7 +563,6 @@ export default {
   "calendar_all_day": "Весь день",
   "settings_local_data": "Локальные данные",
   "settings_local_days": "{n} дней",
-
   "version_label": "v",
   "sidepanel_disabled_title": "Расширение отключено",
   "sidepanel_disabled_desc": "Субтитры не могут быть получены, так как расширение отключено.",
@@ -774,5 +686,5 @@ export default {
   "auto_translate_enabled": "Автоперевод включён",
   "auto_translate_disabled": "Автоперевод выключен",
   "translation_frequency": "Частота перевода",
-  "translation_frequency_label": "{frequency} с",
-};
+  "translation_frequency_label": "{frequency} с"
+}

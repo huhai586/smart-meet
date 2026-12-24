@@ -1,6 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, List, Typography, Space, Spin, Empty, Tag, Avatar } from 'antd';
-import { UserOutlined, ClockCircleOutlined } from '@ant-design/icons';
+import Modal from 'antd/es/modal';
+import List from 'antd/es/list';
+import Typography from 'antd/es/typography';
+import Space from 'antd/es/space';
+import Spin from 'antd/es/spin';
+import Empty from 'antd/es/empty';
+import Tag from 'antd/es/tag';
+import Avatar from 'antd/es/avatar';
+import message from 'antd/es/message';
+import UserOutlined from '@ant-design/icons/es/icons/UserOutlined';
+import ClockCircleOutlined from '@ant-design/icons/es/icons/ClockCircleOutlined';
 import { GoogleDriveService } from '~utils/google-drive';
 import type { DriveFile } from './types';
 import type { Transcript } from '~hooks/useTranscripts';
@@ -45,6 +54,7 @@ const ChatRecordsModal: React.FC<ChatRecordsModalProps> = ({
       }
     } catch (error) {
       console.error('Failed to load chat records:', error);
+      message.error('Failed to download file from Google Drive');
       setRecords([]);
     } finally {
       setLoading(false);

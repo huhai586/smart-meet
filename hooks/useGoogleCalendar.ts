@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { message } from 'antd';
+import message from 'antd/es/message';
 import GoogleCalendarService, { type CalendarUser, type CalendarEvent } from '~utils/google-calendar-service';
 import { getConfigValue, setConfigValue } from '~utils/appConfig';
 import { GoogleStorageKey } from '~utils/google-account';

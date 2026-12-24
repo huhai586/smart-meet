@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
-import { Typography, theme, Button, Modal, Alert, Card } from 'antd';
-import { DeleteOutlined } from '@ant-design/icons';
+import Typography from 'antd/es/typography';
+import theme from 'antd/es/theme';
+import Button from 'antd/es/button';
+import Modal from 'antd/es/modal';
+import Alert from 'antd/es/alert';
+import Card from 'antd/es/card';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
 import useI18n from '~utils/i18n';
 import StyledTitle from '~components/common/StyledTitle';
 import { sendBackgroundMessage } from '~background/message-center';

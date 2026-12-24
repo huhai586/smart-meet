@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Popconfirm, Spin } from 'antd';
-import { CloseCircleFilled, DeleteOutlined, LoadingOutlined, SearchOutlined } from '@ant-design/icons';
+import Popconfirm from 'antd/es/popconfirm';
+import Spin from 'antd/es/spin';
+import CloseCircleFilled from '@ant-design/icons/es/icons/CloseCircleFilled';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
+import LoadingOutlined from '@ant-design/icons/es/icons/LoadingOutlined';
+import SearchOutlined from '@ant-design/icons/es/icons/SearchOutlined';
 import dayjs from 'dayjs';
 import { transcriptReader } from '~shared/transcripts/transcript-reader';
 import type { Transcript } from '~shared/transcripts/types';

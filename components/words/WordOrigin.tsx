@@ -1,5 +1,5 @@
-import { BookOutlined } from '@ant-design/icons';
-import { Typography } from 'antd';
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
+import Typography from 'antd/es/typography';
 import React from 'react';
 import type { WordDetail } from "../utils/types/word"
 import useI18n from "~utils/i18n"

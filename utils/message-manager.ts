@@ -1,5 +1,5 @@
-import { message } from 'antd';
-import { InfoOutlined } from '@ant-design/icons';
+import message from 'antd/es/message';
+import InfoOutlined from '@ant-design/icons/es/icons/InfoOutlined';
 import React from 'react';
 
 /**

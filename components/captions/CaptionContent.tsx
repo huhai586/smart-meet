@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react"
-import { Empty } from 'antd';
-import { ArrowDownOutlined } from '@ant-design/icons';
+import Empty from 'antd/es/empty';
+import ArrowDownOutlined from '@ant-design/icons/es/icons/ArrowDownOutlined';
 import EmptyIllustration, { EmptyKind } from '~components/common/EmptyIllustration';
 import CaptionList from './captionList';
 import type { Dayjs } from 'dayjs';

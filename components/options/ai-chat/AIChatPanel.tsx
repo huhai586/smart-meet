@@ -1,5 +1,7 @@
 import React from 'react';
-import { CalendarOutlined, CloseOutlined, WarningOutlined } from '@ant-design/icons';
+import CalendarOutlined from '@ant-design/icons/es/icons/CalendarOutlined';
+import CloseOutlined from '@ant-design/icons/es/icons/CloseOutlined';
+import WarningOutlined from '@ant-design/icons/es/icons/WarningOutlined';
 import { type Dayjs } from 'dayjs';
 import DateRangeSelector from './DateRangeSelector';
 import ChatMessages from './ChatMessages';

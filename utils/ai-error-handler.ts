@@ -1,4 +1,4 @@
-import { Modal } from 'antd';
+import Modal from 'antd/es/modal';
 import { getTranslation } from './i18n';
 import { getCurrentUILanguage } from '../hooks/useUILanguage';
 import { OptionsRoute } from './options-routes';

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Typography, theme } from 'antd';
+import Typography from 'antd/es/typography';
+import theme from 'antd/es/theme';
 import { ActiveServiceBadge, ConfigButton, DefaultServiceButton } from '~/components/options/ai-settings/components/StyledComponents';
 import { getServiceDisplayName } from '~/components/options/ai-settings/utils/service-helpers';
 import { ApiKeyConfig } from '~/components/options/ai-settings/components/ApiKeyConfig';

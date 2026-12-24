@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { SyncOutlined as ReloadIcon } from '@ant-design/icons';
+import ReloadIcon from '@ant-design/icons/es/icons/SyncOutlined';
 import '~styles/sidebar.scss';
 import useI18n from '~utils/i18n';
 import { GROUP_TITLES, OPTIONS_PAGES, OptionsGroup } from './pages';

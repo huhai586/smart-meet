@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Segmented } from 'antd';
-import { CloudSyncOutlined } from '@ant-design/icons';
+import Segmented from 'antd/es/segmented';
+import CloudSyncOutlined from '@ant-design/icons/es/icons/CloudSyncOutlined';
 import BackupSection from './BackupSection';
 import RestoreSection from './RestoreSection';
 import VocabularyBackup from './VocabularyBackup';

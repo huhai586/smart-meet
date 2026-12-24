@@ -1,4 +1,4 @@
-import { message } from 'antd';
+import message from 'antd/es/message';
 import dayjs from 'dayjs';
 import { GoogleDriveService } from "~utils/google-drive";
 import { transcriptReader } from "~shared/transcripts/transcript-reader";
@@ -37,7 +37,12 @@ export class BackupService {
    * 获取备份文件列表
    */
   private async listBackupFiles(): Promise<gapi.client.drive.File[]> {
-    return await this.driveService.listBackupFiles();
+    try {
+      return await this.driveService.listBackupFiles();
+    } catch (error) {
+      message.error('Failed to list backup files from Google Drive');
+      throw error;
+    }
   }
 
   /**
@@ -104,6 +109,7 @@ export class BackupService {
         message.success('File deleted successfully');
         return true;
       }
+      message.error('Failed to delete file from Google Drive');
       return false;
     } catch (error) {
       console.error('Error deleting file:', error);

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { ConfigProvider, message, Tabs, theme } from "antd";
-import {
-    BookOutlined,
-    SettingOutlined,
-} from '@ant-design/icons';
+import ConfigProvider from "antd/es/config-provider";
+import message from "antd/es/message";
+import Tabs from "antd/es/tabs";
+import theme from "antd/es/theme";
+import BookOutlined from '@ant-design/icons/es/icons/BookOutlined';
+import SettingOutlined from '@ant-design/icons/es/icons/SettingOutlined';
 import './utils/dayjs-config'; // Import global dayjs configuration
 import { useDarkMode } from './hooks/useDarkMode';
 import useLoading from './hooks/useLoading';

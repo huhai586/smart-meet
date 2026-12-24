@@ -10,7 +10,7 @@
  */
 
 import { getConfigValue } from '~utils/appConfig';
-import { getTranslation } from '~utils/i18n';
+import { getTranslation, loadTranslations } from '~utils/i18n';
 import type { CalendarEvent } from '~utils/google-calendar-service';
 import { googleMeetLink } from '~utils/google-meet-link';
 
@@ -80,6 +80,7 @@ export async function scheduleReminderAlarms(): Promise<void> {
 /** Show a system notification for the given event. */
 async function showMeetingNotification(event: CalendarEvent, minutesBefore: number): Promise<void> {
   const langCode = ((await getConfigValue('uiLanguage')) as string | null) ?? 'en';
+  await loadTranslations(langCode);
   const tr = (key: string, params?: Record<string, string>) => getTranslation(key, langCode, params);
 
   const title = event.summary ?? tr('notif_reminder_title');
@@ -152,6 +153,7 @@ export async function sendTestNotification(): Promise<void> {
     getConfigValue('uiLanguage'),
   ]);
   const lang = (langCode as string | null) ?? 'en';
+  await loadTranslations(lang);
   const testTitle = getTranslation('notif_test_title', lang);
 
   const fakeEvent: CalendarEvent = {
