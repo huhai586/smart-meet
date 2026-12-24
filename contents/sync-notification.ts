@@ -1,10 +1,9 @@
 /**
  * 同步通知组件
- * 在 Google Meet 页面上显示同步状态通知（纯 CSS/DOM 实现，不依赖 antd）
+ * 在 Google Meet 页面上显示同步状态通知（纯 CSS/DOM 实现；不用 React，否则每次打开 Meet 都要多加载一份）
  */
 
 import type { PlasmoCSConfig } from "plasmo";
-import { useEffect } from "react";
 
 export const config: PlasmoCSConfig = {
     matches: ["https://meet.google.com/*"],
@@ -93,26 +92,8 @@ function showToast(type: string, title: string, content: string) {
 }
 
 // 监听来自 background 的通知消息
-const SyncNotification = () => {
-    useEffect(() => {
-        console.log('同步通知组件已加载');
-
-        const messageListener = (msg: any) => {
-            if (msg.action === 'show-sync-notification') {
-                const { type, title, content } = msg.data;
-                console.log('收到通知请求:', { type, title, content });
-                showToast(type, title, content);
-            }
-        };
-
-        chrome.runtime.onMessage.addListener(messageListener);
-
-        return () => {
-            chrome.runtime.onMessage.removeListener(messageListener);
-        };
-    }, []);
-
-    return null;
-};
-
-export default SyncNotification;
+chrome.runtime.onMessage.addListener((msg) => {
+    if (msg.action !== 'show-sync-notification') return;
+    const { type, title, content } = msg.data;
+    showToast(type, title, content);
+});
